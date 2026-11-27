@@ -1523,7 +1523,7 @@ body.night-mode .tj-ikhfa{color:#c084fc}
         </select>
       </label>
       <label class="hint-text">الهدف اليومي (أكواب)
-        <input type="number" id="waterGoal" min="1" max="20" aria-label="الهدف اليومي بالأكواب" placeholder="الهدف اليومي (أكواب)">
+        <input type="number" id="waterGoal" min="1" max="50" aria-label="الهدف اليومي بالأكواب" placeholder="الهدف اليومي (أكواب)">
       </label>
     </div>
     <div class="water-modal-actions">
@@ -3967,6 +3967,12 @@ const WATER_COUNT_KEY = 'quran_platform_water_count_v1';
 const WATER_DAILY_REM_KEY = 'quran_platform_water_daily_rem_v1';
 let waterHideTimer = null;
 
+function parseArOrEnInt(raw) {
+  const norm = String(raw || '').trim().replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
+  const n = parseInt(norm, 10);
+  return Number.isFinite(n) ? n : NaN;
+}
+
 function todayKeyStr() {
   return new Date().toLocaleDateString('en-CA');
 }
@@ -4060,9 +4066,10 @@ const WATER_POS_KEY = 'quran_platform_water_pos_v1';
 function waterCfg() {
   let c = {};
   try { c = JSON.parse(safeStorageGet('quran_platform_water_cfg_v1') || '{}') || {}; } catch (e) {}
+  const parsedGoal = parseInt(c.goal, 10);
   return {
     mins: [30, 45, 60, 90, 120].includes(Number(c.mins)) ? Number(c.mins) : 60,
-    goal: Math.min(20, Math.max(1, parseInt(c.goal, 10) || 8))
+    goal: Number.isFinite(parsedGoal) ? Math.min(50, Math.max(1, parsedGoal)) : 8
   };
 }
 
@@ -4235,13 +4242,20 @@ function initWaterReminder() {
   }
   if (wg) {
     wg.value = String(cfg.goal);
-    wg.addEventListener('change', () => {
-      const nextGoal = Math.min(20, Math.max(1, parseInt(wg.value, 10) || 8));
+    const saveGoalInput = () => {
+      const parsed = parseArOrEnInt(wg.value);
+      if (!Number.isFinite(parsed)) {
+        wg.value = String(waterCfg().goal);
+        return;
+      }
+      const nextGoal = Math.min(50, Math.max(1, parsed));
       wg.value = String(nextGoal);
       safeStorageSet('quran_platform_water_cfg_v1', JSON.stringify({ mins: waterCfg().mins, goal: nextGoal }));
       updateWaterBadge();
-      showToast('تم حفظ الهدف اليومي');
-    });
+      showToast('تم حفظ الهدف اليومي (' + toArNum(nextGoal) + ')');
+    };
+    wg.addEventListener('change', saveGoalInput);
+    wg.addEventListener('blur', saveGoalInput);
   }
   document.getElementById('btnOpenWaterModal')?.addEventListener('click', openWaterModal);
   document.getElementById('waterModalClose')?.addEventListener('click', closeWaterModal);
@@ -4249,6 +4263,14 @@ function initWaterReminder() {
     if (e.target.id === 'waterModalBackdrop') closeWaterModal();
   });
   document.getElementById('waterDrinkNowBtn')?.addEventListener('click', () => {
+    if (wg && document.activeElement === wg) {
+      const parsed = parseArOrEnInt(wg.value);
+      if (Number.isFinite(parsed)) {
+        const nextGoal = Math.min(50, Math.max(1, parsed));
+        wg.value = String(nextGoal);
+        safeStorageSet('quran_platform_water_cfg_v1', JSON.stringify({ mins: waterCfg().mins, goal: nextGoal }));
+      }
+    }
     recordWaterDrink(icon);
   });
 
@@ -4360,13 +4382,9 @@ const BUILTIN_SURAHS = {
 
 function applyTajweedHighlights(text) {
   let out = String(text || '');
-  // غنّة مشددة (نّ / مّ)
   out = out.replace(/([نمن])([ّ])/g, '<span class="tj-ghunnah">$1$2</span>');
-  // مدّ (ألف خنجرية أو مدّ متبوع بعلامة مدّ/همزة/سكون)
   out = out.replace(/(ٰ|[اوى][ٰٓء-ئَُِ]?)/g, '<span class="tj-madd">$1</span>');
-  // قلقلة (حروف قطب جد الساكنة)
   out = out.replace(/([قطبجد])(ْ)/g, '<span class="tj-qalqalah">$1$2</span>');
-  // إخفاء / إظهار (نون ساكنة أو تنوين متبوع بحروف الإخفاء/الإظهار)
   out = out.replace(/([نًٌٍْ])(\s*)([تثجدذزسشصضطظفقكءهعغحخ])/g, '<span class="tj-ikhfa">$1$2$3</span>');
   return out;
 }
