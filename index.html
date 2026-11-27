@@ -2679,6 +2679,14 @@ function setStudentWeeklyTime(studentName, timeVal) {
   writeWeeklyScheduleMap(mapObj);
 }
 
+const DEFAULT_SESSION_MIN = 30;
+function addMinutesToTime(t, mins = DEFAULT_SESSION_MIN) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(String(t || ''));
+  if (!m) return '';
+  const total = (Number(m[1]) * 60 + Number(m[2]) + mins) % 1440;
+  return String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+}
+
 function formatTime12Ar(time24) {
   if (!time24 || !time24.includes(':')) return '';
   const parts = time24.split(':');
@@ -2720,11 +2728,14 @@ function confirmStudentWeeklySlot(studentName, chosenTime) {
   if (existingIdx >= 0) {
     apptRows[existingIdx][3] = daysArr[0] || apptRows[existingIdx][3] || '';
     if (daysArr[0]) apptRows[existingIdx][4] = dateForDay;
-    if (targetTime) apptRows[existingIdx][5] = targetTime;
+    if (targetTime) {
+      apptRows[existingIdx][5] = targetTime;
+      if (!apptRows[existingIdx][6] || apptRows[existingIdx][6] <= targetTime) apptRows[existingIdx][6] = addMinutesToTime(targetTime);
+    }
     apptRows[existingIdx][7] = 'مؤكد';
     apptRows[existingIdx][8] = notesText;
   } else {
-    apptRows.push([clean, '', 'حفظ عادي', daysArr[0] || '', dateForDay, targetTime, '', 'مؤكد', notesText]);
+    apptRows.push([clean, '', 'حفظ عادي', daysArr[0] || '', dateForDay, targetTime, addMinutesToTime(targetTime), 'مؤكد', notesText]);
   }
   safeStorageSet(storageKey('appt'), JSON.stringify(apptRows));
 
@@ -2779,7 +2790,7 @@ function syncWeeklyScheduleForToday() {
       const noteStr = slotTime
         ? `من جدول يوم ${todayDay} (الساعة ${formatTime12Ar(slotTime)})`
         : `من جدول يوم ${todayDay}`;
-      addRow('appt', [name, '', 'حفظ عادي', todayDay, todayISO, slotTime, '', 'مؤكد', noteStr], false);
+      addRow('appt', [name, '', 'حفظ عادي', todayDay, todayISO, slotTime, addMinutesToTime(slotTime), 'مؤكد', noteStr], false);
       added += 1;
     }
   });
@@ -2925,7 +2936,8 @@ function renderConfirmedAppointmentsTable() {
   confirmedRows.forEach(r => {
     const tr = tbody.insertRow();
     tr.classList.add('status-done');
-    const timeStr = (r[5] || r[6]) ? `${r[5] || '—'} إلى ${r[6] || '—'}` : 'غير محدد';
+    const endT = r[6] || (r[5] ? addMinutesToTime(r[5]) : '');
+    const timeStr = (r[5] || endT) ? `${r[5] || '—'} إلى ${endT || '—'}` : 'غير محدد';
     tr.innerHTML =
       `<td><div class="readonly-name">${escapeHTML(r[0])}</div></td>` +
       `<td>${escapeHTML(r[1] || '—')}</td>` +
