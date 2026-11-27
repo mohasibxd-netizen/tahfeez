@@ -1458,11 +1458,13 @@ body.night-mode .tj-ikhfa{color:#c084fc}
     </div>
 
     <div class="adhkar-progress" id="adhkarProgress"></div>
-    <div class="adhkar-grid" id="adhkarCardsGrid"></div>
-        <div class="toolbar" id="morningAdhkarBox" style="margin-top:12px">
+        <div class="toolbar" id="morningAdhkarBox" style="margin-top:8px;margin-bottom:10px">
       <label class="pt-notify"><input type="checkbox" id="morningRemEnabled"> تنبيه أذكار الصباح من التطبيق</label>
       <label class="hint-text">الوقت: <input type="time" id="morningRemTime" value="07:00" aria-label="وقت أذكار الصباح"></label>
+      <button type="button" class="secondary" id="btnTestMorningAlert">🔔 تجربة إشعار الصباح</button>
     </div>
+    <div class="adhkar-grid" id="adhkarCardsGrid"></div>
+
     <p class="hint-text">أذكار محفوظة تلقائيًا على جهازك.</p>
   </section>
 
@@ -1553,7 +1555,7 @@ body.night-mode .tj-ikhfa{color:#c084fc}
 </div>
 
 
-<div class="water-modal-backdrop" id="appAlertBackdrop" role="dialog" aria-modal="true" aria-labelledby="appAlertTitle">
+<div class="water-modal-backdrop" id="appAlertBackdrop" style="z-index:999" role="dialog" aria-modal="true" aria-labelledby="appAlertTitle">
   <div class="water-modal">
     <div class="water-modal-top">
       <h3 id="appAlertTitle">🔔 إشعار تِبيان</h3>
@@ -4749,6 +4751,12 @@ function triggerInAppAlert(title, message, targetTab, actionLabel) {
     showToast('تم حفظ وقت أذكار الصباح (' + (mCfg.time || '07:00') + ')');
   });
 
+  document.getElementById('btnTestMorningAlert')?.addEventListener('click', () => {
+    const t = (mInp && mInp.value) || mCfg.time || '07:00';
+    playWaterChime();
+    triggerInAppAlert('🌅 أذكار الصباح', 'تنبيه أذكار الصباح — الوقت المحدد: ' + t, 'adhkarZone', 'فتح الأذكار');
+  });
+
   function checkMorningAdhkarAlert() {
     if (!mCfg.enabled) return;
     const now = new Date();
@@ -4766,7 +4774,7 @@ function triggerInAppAlert(title, message, targetTab, actionLabel) {
   }
 
   checkMorningAdhkarAlert();
-  setInterval(checkMorningAdhkarAlert, 15000);
+  setInterval(checkMorningAdhkarAlert, 5000);
 })();
 
 const ADHAN_SOURCES = {
