@@ -1041,6 +1041,131 @@ body.night-mode .tj-ikhfa{color:#c084fc}
 }
 @media print{.ptr-indicator{display:none !important}}
 
+
+/* تحديث بطاقة تنبيه أذكار الصباح والمظهر العام للتطبيق */
+.morning-rem-card{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:10px 0 14px;
+  padding:14px 16px;
+  border-radius:18px;
+  background:linear-gradient(135deg, var(--surface-2) 0%, var(--accent-soft) 100%);
+  border:1px solid var(--border-strong);
+  box-shadow:var(--shadow-sm);
+}
+.morning-rem-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.morning-rem-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  font-weight:800;
+  color:var(--text);
+  cursor:pointer;
+}
+.morning-rem-toggle input{
+  width:19px;
+  height:19px;
+  min-width:0;
+  accent-color:var(--primary-2);
+  cursor:pointer;
+}
+.morning-rem-controls{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+}
+.morning-rem-time-wrap{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:12px;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+}
+.morning-rem-time-wrap input[type="time"]{
+  border:0;
+  background:transparent;
+  color:var(--primary);
+  font-weight:800;
+  font-size:13.5px;
+  padding:2px 4px;
+  min-width:0;
+  box-shadow:none;
+}
+.morning-rem-test-btn{
+  border-radius:12px !important;
+  font-weight:700 !important;
+}
+
+.panel{
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.dhikr-card{
+  border-radius:18px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.dhikr-card:hover{
+  border-color:var(--border-strong);
+  box-shadow:var(--shadow);
+}
+.seg-nav{
+  border-radius:18px;
+  box-shadow:var(--shadow-sm);
+}
+.seg-tab{
+  border-radius:13px;
+  font-weight:700;
+  transition:background .18s ease, color .18s ease, transform .15s ease;
+}
+.seg-tab.active{
+  box-shadow:0 4px 14px rgba(15, 74, 67, 0.22);
+}
+button, .filebtn{
+  border-radius:13px;
+  transition:transform .14s ease, filter .16s ease, box-shadow .16s ease;
+}
+button:active, .filebtn:active{
+  transform:scale(0.98);
+}
+input, select, textarea{
+  border-radius:13px;
+  transition:border-color .16s ease, box-shadow .16s ease;
+}
+input:focus, select:focus, textarea:focus{
+  outline:none;
+  border-color:var(--primary-2);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+@media (max-width:560px){
+  .morning-rem-card{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .morning-rem-controls{
+    justify-content:space-between;
+  }
+  .morning-rem-time-wrap{
+    flex:1 1 auto;
+    justify-content:space-between;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1509,10 +1634,20 @@ body.night-mode .tj-ikhfa{color:#c084fc}
     </div>
 
     <div class="adhkar-progress" id="adhkarProgress"></div>
-        <div class="toolbar" id="morningAdhkarBox" style="margin-top:8px;margin-bottom:10px">
-      <label class="pt-notify"><input type="checkbox" id="morningRemEnabled"> تنبيه أذكار الصباح من التطبيق</label>
-      <label class="hint-text">الوقت: <input type="time" id="morningRemTime" value="07:00" aria-label="وقت أذكار الصباح"></label>
-      <button type="button" class="secondary" id="btnTestMorningAlert">🔔 تجربة إشعار الصباح</button>
+        <div class="morning-rem-card" id="morningAdhkarBox">
+      <div class="morning-rem-header">
+        <label class="morning-rem-toggle">
+          <input type="checkbox" id="morningRemEnabled">
+          <span>🌅 تنبيه أذكار الصباح من التطبيق</span>
+        </label>
+      </div>
+      <div class="morning-rem-controls">
+        <label class="morning-rem-time-wrap">
+          <span>الوقت</span>
+          <input type="time" id="morningRemTime" value="07:00" aria-label="وقت أذكار الصباح">
+        </label>
+        <button type="button" class="secondary morning-rem-test-btn" id="btnTestMorningAlert">🔔 تجربة الإشعار</button>
+      </div>
     </div>
     <div class="adhkar-grid" id="adhkarCardsGrid"></div>
 
