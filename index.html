@@ -2027,6 +2027,15 @@ function getArabicDayName(dateStr) {
   return arabicMap[dt.getDay()];
 }
 
+function getNextDateForDayName(dayName, refDate = new Date()) {
+  const names = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const target = names.indexOf(dayName);
+  if (target < 0) return getTodayISO(refDate);
+  const d = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate(), 12, 0, 0);
+  d.setDate(d.getDate() + ((target - d.getDay() + 7) % 7));
+  return getTodayISO(d);
+}
+
 function getStartOfCurrentWeekISO(refDate = new Date()) {
   const d = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate(), 12, 0, 0);
   const diff = (d.getDay() + 1) % 7;
@@ -2339,6 +2348,10 @@ function addRow(kind, values = [], focusFirst = false) {
     const handleChange = () => {
       if (field[0] === 'number' && Number(ctrl.value) < 0) {
         ctrl.value = '0';
+      }
+      if (kind === 'appt' && idx === 3 && ctrl.value) {
+        const dateInp = tr.cells[4]?.querySelector('input');
+        if (dateInp) dateInp.value = getNextDateForDayName(ctrl.value);
       }
       if (kind === 'appt' && idx === 4 && ctrl.value) {
         const daySel = tr.cells[3]?.querySelector('select');
@@ -2699,13 +2712,14 @@ function confirmStudentWeeklySlot(studentName, chosenTime) {
   const daysLabel = daysArr.length ? daysArr.join('، ') : (getArabicDayName(getTodayISO()) || 'اليوم');
   const apptRows = readRows('appt');
   const existingIdx = apptRows.findIndex(r => studentKey(r[0]) === key);
-  const dateForDay = getTodayISO();
+  const dateForDay = daysArr[0] ? getNextDateForDayName(daysArr[0]) : getTodayISO();
   const notesText = targetTime
     ? `الأيام: ${daysLabel} — الساعة ${formatTime12Ar(targetTime)}`
     : `الأيام: ${daysLabel}`;
 
   if (existingIdx >= 0) {
     apptRows[existingIdx][3] = daysArr[0] || apptRows[existingIdx][3] || '';
+    if (daysArr[0]) apptRows[existingIdx][4] = dateForDay;
     if (targetTime) apptRows[existingIdx][5] = targetTime;
     apptRows[existingIdx][7] = 'مؤكد';
     apptRows[existingIdx][8] = notesText;
