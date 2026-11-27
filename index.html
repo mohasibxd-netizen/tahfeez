@@ -1453,7 +1453,7 @@ body.night-mode th:first-child, body.night-mode td:first-child{
         <tbody></tbody>
       </table>
     </div>
-    <p class="hint-text">اكتب اسم الطالب واختر الموعد واضغط «تأكيد».</p>
+    <p class="hint-text">اضغط «إضافة طالب» واكتب الاسم واختر الأيام والساعة — وهيتضاف للجدولين تلقائيًا.</p>
 
     <div class="sub-box" id="weeklyScheduleMatrixBox" style="margin-bottom:14px;">
       <div class="sub-box-header">
@@ -2349,6 +2349,7 @@ function addRow(kind, values = [], focusFirst = false) {
       if (field[0] === 'number' && Number(ctrl.value) < 0) {
         ctrl.value = '0';
       }
+      if (kind === 'appt' && idx === 0 && normalizeStudentName(ctrl.value)) unhideRosterStudent(ctrl.value);
       if (kind === 'appt' && idx === 3 && ctrl.value) {
         const dateInp = tr.cells[4]?.querySelector('input');
         if (dateInp) dateInp.value = getNextDateForDayName(ctrl.value);
@@ -2422,7 +2423,13 @@ function addRow(kind, values = [], focusFirst = false) {
     if (nm && !confirm('حذف سجل «' + nm + '»؟ يمكنك التراجع بعدها لمدة 8 ثوانٍ.')) return;
     const vals = getRowControls(tr).map(c => c.value);
     tr.remove();
-    showActionPill('↩ تراجع عن حذف «' + (nm || 'السجل') + '»', () => { addRow(kind, vals, false); saveData(kind); showToast('تم استرجاع السجل'); });
+    let cascade = null;
+    if (kind === 'appt' && nm && ['مؤكد', 'بانتظار التأكيد', ''].includes(vals[7] || '')) {
+      const k = studentKey(nm);
+      const stillHas = readRows('appt').some(r => studentKey(r[0]) === k);
+      if (!stillHas) cascade = purgeStudentSchedule(nm, false);
+    }
+    showActionPill('↩ تراجع عن حذف «' + (nm || 'السجل') + '»', () => { if (cascade) restoreStudentSchedule(cascade); addRow(kind, vals, false); saveData(kind); showToast('تم استرجاع السجل'); });
     saveData(kind);
     showToast('تم حذف السجل');
   });
@@ -2702,6 +2709,7 @@ function formatTime12Ar(time24) {
 function confirmStudentWeeklySlot(studentName, chosenTime) {
   const clean = normalizeStudentName(studentName);
   if (!clean) return;
+  unhideRosterStudent(clean);
   const mapObj = readWeeklyScheduleMap();
   const key = studentKey(clean);
   const cur = mapObj[key] || { name: clean, days: [], time: '', confirmed: false };
@@ -2743,29 +2751,149 @@ function confirmStudentWeeklySlot(studentName, chosenTime) {
   showToast(`تم تأكيد موعد «${clean}» (${daysLabel}${targetTime ? ' — ' + formatTime12Ar(targetTime) : ''})`);
 }
 
+function purgeStudentSchedule(studentName, removeUpcomingAppts) {
+  const clean = normalizeStudentName(studentName);
+  const key = studentKey(clean);
+  const backup = { name: clean, mapEntry: null, rosterItem: null, wasHidden: false, apptRows: [] };
+
+  const mapObj = readWeeklyScheduleMap();
+  if (mapObj[key]) backup.mapEntry = mapObj[key];
+  delete mapObj[key];
+  writeWeeklyScheduleMap(mapObj);
+
+  const roster = readRosterStudents();
+  backup.rosterItem = roster.find(x => studentKey(x.name) === key) || null;
+  writeRosterStudents(roster.filter(x => studentKey(x.name) !== key));
+
+  const hidden = readHiddenRosterNames();
+  backup.wasHidden = hidden.includes(key);
+  if (!backup.wasHidden) { hidden.push(key); writeHiddenRosterNames(hidden); }
+
+  if (removeUpcomingAppts) {
+    const tbody = getTable('appt').tBodies[0];
+    [...tbody.rows].forEach(tr => {
+      const vals = getRowControls(tr).map(c => c.value);
+      if (studentKey(vals[0]) === key && ['مؤكد', 'بانتظار التأكيد', ''].includes(vals[7] || '')) {
+        backup.apptRows.push(vals);
+        tr.remove();
+      }
+    });
+  }
+  return backup;
+}
+
+function restoreStudentSchedule(backup) {
+  const key = studentKey(backup.name);
+  if (backup.mapEntry) {
+    const mapObj = readWeeklyScheduleMap();
+    mapObj[key] = backup.mapEntry;
+    writeWeeklyScheduleMap(mapObj);
+  }
+  if (backup.rosterItem) {
+    const roster = readRosterStudents();
+    roster.push(backup.rosterItem);
+    writeRosterStudents(roster);
+  }
+  if (!backup.wasHidden) unhideRosterStudent(backup.name);
+  backup.apptRows.forEach(v => addRow('appt', v, false));
+  saveData('appt');
+}
+
 function removeStudentWeeklyRow(studentName) {
   const clean = normalizeStudentName(studentName);
   if (!clean) return;
-  const mapObj = readWeeklyScheduleMap();
-  delete mapObj[studentKey(clean)];
-  writeWeeklyScheduleMap(mapObj);
-  renderWeeklyScheduleTable();
-  showToast(`تمت إزالة «${clean}» من جدول الأيام`);
+  if (!confirm('إزالة «' + clean + '» من جدول الأيام والمواعيد القادمة؟ سجل الحضور والتسميع القديم يفضل محفوظ.')) return;
+  const backup = purgeStudentSchedule(clean, true);
+  saveData('appt');
+  showActionPill('↩ تراجع عن إزالة «' + clean + '»', () => { restoreStudentSchedule(backup); showToast('تم استرجاع الطالب'); });
+  showToast(`تمت إزالة «${clean}» نهائيًا من الجدول والمواعيد`);
 }
 
-function promptAddWeeklyStudent() {
-  const raw = window.prompt('اكتب اسم الطالب لإضافته إلى جدول الأيام:');
-  const clean = normalizeStudentName(raw);
-  if (!clean) return;
-  const mapObj = readWeeklyScheduleMap();
-  const key = studentKey(clean);
-  if (!mapObj[key]) {
-    mapObj[key] = { name: clean, days: [], time: '', confirmed: false };
+function openAddStudentDialog() {
+  if (document.getElementById('addStudentOverlay')) return;
+  const ov = document.createElement('div');
+  ov.id = 'addStudentOverlay';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';
+  const card = document.createElement('div');
+  card.className = 'modal-card';
+  card.dir = 'rtl';
+  card.style.cssText = 'background:var(--surface);color:var(--text);width:100%;max-width:420px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto';
+
+  const title = document.createElement('h3');
+  title.textContent = 'إضافة طالب وتحديد موعده';
+  title.style.margin = '0';
+  card.appendChild(title);
+
+  const nameInp = document.createElement('input');
+  nameInp.type = 'text';
+  nameInp.placeholder = 'اسم الطالب';
+  nameInp.setAttribute('list', 'studentsList');
+  card.appendChild(nameInp);
+
+  const daysLbl = document.createElement('div');
+  daysLbl.textContent = 'أيام الحضور:';
+  daysLbl.style.color = 'var(--muted)';
+  card.appendChild(daysLbl);
+
+  const selected = new Set();
+  const chips = document.createElement('div');
+  chips.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
+  DAYS.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'secondary';
+    b.textContent = d;
+    b.addEventListener('click', () => {
+      if (selected.has(d)) { selected.delete(d); b.className = 'secondary'; }
+      else { selected.add(d); b.className = ''; }
+    });
+    chips.appendChild(b);
+  });
+  card.appendChild(chips);
+
+  const timeLbl = document.createElement('div');
+  timeLbl.textContent = 'ساعة الموعد (المدة نص ساعة تلقائيًا):';
+  timeLbl.style.color = 'var(--muted)';
+  card.appendChild(timeLbl);
+  const timeInp = document.createElement('input');
+  timeInp.type = 'time';
+  card.appendChild(timeInp);
+
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:8px;justify-content:flex-start';
+  const save = document.createElement('button');
+  save.type = 'button';
+  save.textContent = 'حفظ وتأكيد';
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.className = 'secondary';
+  cancel.textContent = 'إلغاء';
+  row.appendChild(save); row.appendChild(cancel);
+  card.appendChild(row);
+
+  const close = () => ov.remove();
+  cancel.addEventListener('click', close);
+  ov.addEventListener('click', e => { if (e.target === ov) close(); });
+  save.addEventListener('click', () => {
+    const clean = normalizeStudentName(nameInp.value);
+    if (!clean) { showToast('اكتب اسم الطالب أولًا'); nameInp.focus(); return; }
+    if (!selected.size) { showToast('اختر يومًا واحدًا على الأقل'); return; }
+    unhideRosterStudent(clean);
+    const mapObj = readWeeklyScheduleMap();
+    const key = studentKey(clean);
+    const cur = mapObj[key] || {};
+    mapObj[key] = { ...cur, name: clean, days: DAYS.filter(d => selected.has(d)), time: timeInp.value || '', confirmed: false };
     writeWeeklyScheduleMap(mapObj);
-  }
-  renderWeeklyScheduleTable();
-  showToast(`تمت إضافة «${clean}» — حدّد الأيام والساعة ثم اضغط تأكيد`);
+    confirmStudentWeeklySlot(clean, timeInp.value || '');
+    close();
+  });
+
+  ov.appendChild(card);
+  document.body.appendChild(ov);
+  nameInp.focus();
 }
+
+function promptAddWeeklyStudent() { openAddStudentDialog(); }
 
 function syncWeeklyScheduleForToday() {
   const todayISO = getTodayISO();
@@ -4354,7 +4482,7 @@ function bindEvents() {
     });
   });
 
-  document.getElementById('btnAddAppt')?.addEventListener('click', () => addRow('appt', [], true));
+  document.getElementById('btnAddAppt')?.addEventListener('click', openAddStudentDialog);
   document.getElementById('btnAddWeeklyStudent')?.addEventListener('click', promptAddWeeklyStudent);
   document.getElementById('btnSyncWeeklyToAppt')?.addEventListener('click', syncWeeklyScheduleForToday);
   document.getElementById('btnAddPlan')?.addEventListener('click', () => addRow('plan', [], true));
