@@ -1166,6 +1166,25 @@ input:focus, select:focus, textarea:focus{
   }
 }
 
+
+#statsAdhkar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  max-width:100%;
+}
+#statsAdhkar .stat-pill{
+  font-size:11.5px;
+  padding:4px 9px;
+  white-space:nowrap;
+}
+@media (max-width:560px){
+  #statsAdhkar .stat-pill{
+    font-size:11px;
+    padding:4px 8px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1609,8 +1628,8 @@ input:focus, select:focus, textarea:focus{
     </div>
 
     <div class="toolbar">
-      <button type="button" class="secondary active-filter" data-dhikr-cat="all">الكل</button>
-      <button type="button" class="secondary" data-dhikr-cat="الصباح">🌅 أذكار الصباح</button>
+      
+      <button type="button" class="secondary active-filter" data-dhikr-cat="الصباح">🌅 أذكار الصباح</button>
       <button type="button" class="secondary" data-dhikr-cat="المساء">🌇 أذكار المساء</button>
       <button type="button" class="secondary" data-dhikr-cat="بعد الصلاة">🕌 بعد الصلاة</button>
       <button type="button" class="secondary" data-dhikr-cat="النوم">🌙 النوم</button>
