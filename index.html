@@ -1417,6 +1417,50 @@ body.night-mode th:first-child, body.night-mode td:first-child{
   #weeklyScheduleTable .wk-act .action-group button{flex:1 1 0;min-width:0;padding:9px 6px;font-size:14px;box-sizing:border-box}
   #confirmedApptTable td[data-label]{padding:6px 0 !important}
 }
+
+/* ===== v69: الأوقات لكل يوم + جدول اليوم + التنبيه ===== */
+details.day-times{margin-top:8px;border:1px dashed var(--border);border-radius:12px;padding:6px 10px;text-align:right}
+details.day-times summary{cursor:pointer;color:var(--muted);font-size:13.5px}
+.day-time-row{display:flex;align-items:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap}
+.day-time-row .dt-name{flex:0 0 58px;font-weight:700;padding-bottom:10px}
+.day-time-row label{flex:1 1 90px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
+.day-time-row input[type=time]{width:100%;min-width:0;height:38px}
+.dt-note{font-size:12px;color:var(--muted);margin-top:6px}
+.cf-slot{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.ds-days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.ds-days::-webkit-scrollbar{display:none}
+.ds-day{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:14px;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:700}
+.ds-day small{font-size:11px;color:var(--muted);font-weight:500}
+.ds-day.today{border-color:var(--accent)}
+.ds-day.active{background:var(--accent);color:#fff}
+.ds-day.active small{color:#fff;opacity:.85}
+.ds-summary{margin:4px 2px 10px;color:var(--muted);font-size:14px}
+.ds-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.ds-card{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;border:1px solid var(--border);
+  border-radius:16px;background:var(--surface-2)}
+.ds-card.next{border-color:var(--accent);box-shadow:0 0 0 2px rgba(120,110,200,.25)}
+.ds-card.now{border-color:#2fbf71;box-shadow:0 0 0 2px rgba(47,191,113,.25)}
+.ds-card.past{opacity:.6}
+.ds-time{font-weight:800;font-size:15px;flex:0 0 100%;color:var(--muted)}
+.ds-name{font-weight:800;font-size:18px;flex:1 1 auto}
+.ds-chip{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--border)}
+.ds-chip.soon{color:#f0b429;border-color:#f0b429}
+.ds-chip.now{color:#2fbf71;border-color:#2fbf71}
+.ds-chip.done{color:#2fbf71;border-color:#2fbf71}
+.ds-chip.absent{color:#f26d6d;border-color:#f26d6d}
+.ds-actions{flex:0 0 100%;display:flex;gap:8px;margin-top:4px}
+.ds-actions button{flex:1;padding:8px 6px}
+.ds-tools{flex-wrap:wrap;gap:8px}
+#apptAlertBox{position:fixed;top:10px;left:10px;right:10px;z-index:10000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.appt-alert{pointer-events:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;
+  border-radius:14px;background:#f0b429;color:#2a2000;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.appt-alert button{background:transparent;border:0;color:inherit;font-size:18px;padding:0 4px}
+@media (max-width:720px){
+  #confirmedApptTable td[data-label="الأيام والأوقات"]{display:block !important}
+  #confirmedApptTable td[data-label="الأيام والأوقات"]::before{display:block;margin-bottom:4px}
+  #confirmedApptTable .cf-slot{justify-content:space-between;gap:12px;white-space:nowrap;padding:5px 0;border-top:1px dotted var(--border)}
+}
 </style>
 </head>
 <body>
@@ -1470,6 +1514,7 @@ body.night-mode th:first-child, body.night-mode td:first-child{
 
   <nav class="seg-nav" role="tablist" aria-label="أقسام النظام">
     <button class="seg-tab active" role="tab" aria-selected="true" data-tab="appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>المواعيد</button>
+    <button class="seg-tab" role="tab" aria-selected="false" data-tab="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>جدول اليوم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="recitationPlan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg>تسميع اليوم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>الحضور والمتابعة</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>النسخ والطباعة</button>
@@ -1548,6 +1593,7 @@ body.night-mode th:first-child, body.night-mode td:first-child{
         <div class="stats">
           <span class="stat-pill ok" id="confirmedApptCount">الطلاب المؤكدون: 0</span>
           <button type="button" class="secondary" id="btnExportConfirmedCsv">تصدير المؤكد CSV</button>
+          <button type="button" class="secondary" id="btnExportIcs2">📆 إضافة للتقويم</button>
         </div>
       </div>
       <div class="tablewrap">
@@ -1555,8 +1601,7 @@ body.night-mode th:first-child, body.night-mode td:first-child{
           <thead>
             <tr>
               <th>اسم الطالب</th>
-              <th>الأيام</th>
-              <th>الوقت (من - إلى)</th>
+              <th>الأيام والأوقات</th>
               <th>الحالة</th>
             </tr>
           </thead>
@@ -1567,6 +1612,21 @@ body.night-mode th:first-child, body.night-mode td:first-child{
   </section>
 
   <!-- 2. تسميع اليوم (قرآن أو متن) -->
+  <section id="dailySchedule" class="panel" role="tabpanel">
+    <div class="panel-top">
+      <h2>🕒 جدول اليوم</h2>
+    </div>
+    <div class="ds-days" id="dsDays"></div>
+    <div class="ds-summary" id="dsSummary"></div>
+    <div class="ds-list" id="dsList"></div>
+    <div class="toolbar ds-tools">
+      <button type="button" class="secondary" id="btnAlertToggle">🔔 التنبيه: مفعّل</button>
+      <button type="button" class="secondary" id="btnAlertPerm">إشعارات الجهاز</button>
+      <button type="button" class="secondary" id="btnExportIcs">📆 إضافة للتقويم (تنبيه قبل ١٥ د)</button>
+    </div>
+    <p class="hint-text">التنبيه بيشتغل والتطبيق مفتوح. عشان يرن والتطبيق مقفول اضغط «إضافة للتقويم» وهيتحط تنبيه ١٥ دقيقة قبل كل موعد في تقويم موبايلك.</p>
+  </section>
+
   <section id="recitationPlan" class="panel" role="tabpanel">
     <div class="panel-top">
       <h2>📜 تسميع اليوم (قرآن أو متن)</h2>
@@ -2003,10 +2063,13 @@ body.night-mode th:first-child, body.night-mode td:first-child{
 </div>
 
 <footer id="saveStatus" role="status">يتم الحفظ تلقائيًا.</footer>
+<div id="appVersion" style="text-align:center;font-size:12px;color:var(--muted);padding:2px 0 24px">الإصدار 70</div>
 <div id="toast" class="toast" role="alert"></div>
 
 <script>
 const DAYS = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const DAY_ICS = { 'السبت': 'SA', 'الأحد': 'SU', 'الاثنين': 'MO', 'الثلاثاء': 'TU', 'الأربعاء': 'WE', 'الخميس': 'TH', 'الجمعة': 'FR' };
+let dsSelectedDay = '';
 const MODES = ['أون لاين','أوف لاين'];
 const APPT_TYPES = ['حفظ عادي','حفظ بالإجازة'];
 const APPT_STATUS = ['مؤكد','بانتظار التأكيد','تم','ملغي','غائب'];
@@ -2270,6 +2333,7 @@ function saveData(kind) {
 
 function refreshAllViews() {
   renderWeeklyScheduleTable();
+  renderDailySchedule();
   refreshStudentsDatalist();
   updateRowHighlight('appt');
   updateRowHighlight('plan');
@@ -2761,6 +2825,48 @@ function formatTime12Ar(time24) {
   return `${h}:${m} ${period}`;
 }
 
+function getDaySlot(item, day) {
+  const o = item && item.dayTimes && item.dayTimes[day];
+  return { from: (o && o.from) || (item && item.time) || '', to: (o && o.to) || (item && item.endTime) || '' };
+}
+
+function getSortedDays(item) {
+  const days = Array.isArray(item && item.days) ? item.days : [];
+  return DAYS.filter(d => days.includes(d));
+}
+
+function validateStudentSlots(item) {
+  const days = getSortedDays(item);
+  if (!days.length) return 'اختر يومًا واحدًا على الأقل';
+  for (const d of days) {
+    const sl = getDaySlot(item, d);
+    if (!sl.from || !sl.to) return `حدّد «من» و«إلى» ليوم ${d}`;
+    if (sl.to <= sl.from) return `وقت النهاية لازم يكون بعد البداية في يوم ${d}`;
+  }
+  return '';
+}
+
+function setStudentDayTime(studentName, day, field, val) {
+  const clean = normalizeStudentName(studentName);
+  if (!clean) return;
+  const mapObj = readWeeklyScheduleMap();
+  const key = studentKey(clean);
+  const cur = mapObj[key] || { name: clean, days: [], time: '', endTime: '', confirmed: false };
+  const dayTimes = { ...(cur.dayTimes || {}) };
+  dayTimes[day] = { ...(dayTimes[day] || {}), [field]: val || '' };
+  if (!dayTimes[day].from && !dayTimes[day].to) delete dayTimes[day];
+  mapObj[key] = { ...cur, name: clean, dayTimes, confirmed: false };
+  writeWeeklyScheduleMap(mapObj);
+  renderWeeklyScheduleTable();
+}
+
+function describeStudentSchedule(item) {
+  return getSortedDays(item).map(d => {
+    const sl = getDaySlot(item, d);
+    return sl.from ? `${d} ${formatTime12Ar(sl.from)}${sl.to ? ' - ' + formatTime12Ar(sl.to) : ''}` : d;
+  }).join('، ');
+}
+
 function confirmStudentWeeklySlot(studentName, chosenTime, chosenEnd) {
   const clean = normalizeStudentName(studentName);
   if (!clean) return;
@@ -2769,8 +2875,9 @@ function confirmStudentWeeklySlot(studentName, chosenTime, chosenEnd) {
   const key = studentKey(clean);
   const cur = mapObj[key] || { name: clean, days: [], time: '', confirmed: false };
   const daysArr = Array.isArray(cur.days) ? [...cur.days] : [];
-  const targetTime = chosenTime || cur.time || '';
-  const targetEnd = chosenEnd || cur.endTime || '';
+  const firstSlot = daysArr[0] ? getDaySlot(cur, daysArr[0]) : { from: cur.time || '', to: cur.endTime || '' };
+  const targetTime = firstSlot.from || chosenTime || '';
+  const targetEnd = firstSlot.to || chosenEnd || '';
 
   mapObj[key] = {
     ...cur,
@@ -2786,9 +2893,7 @@ function confirmStudentWeeklySlot(studentName, chosenTime, chosenEnd) {
   const apptRows = readRows('appt');
   const existingIdx = apptRows.findIndex(r => studentKey(r[0]) === key);
   const dateForDay = daysArr[0] ? getNextDateForDayName(daysArr[0]) : getTodayISO();
-  const notesText = targetTime
-    ? `الأيام: ${daysLabel} — من ${formatTime12Ar(targetTime)}${targetEnd ? ' إلى ' + formatTime12Ar(targetEnd) : ''}`
-    : `الأيام: ${daysLabel}`;
+  const notesText = `المواعيد: ${describeStudentSchedule({ ...cur, days: daysArr }) || daysLabel}`;
 
   if (existingIdx >= 0) {
     apptRows[existingIdx][3] = daysArr[0] || apptRows[existingIdx][3] || '';
@@ -2805,7 +2910,7 @@ function confirmStudentWeeklySlot(studentName, chosenTime, chosenEnd) {
   safeStorageSet(storageKey('appt'), JSON.stringify(apptRows));
 
   refreshAllViews();
-  showToast(`تم تأكيد موعد «${clean}» (${daysLabel}${targetTime ? ' — ' + formatTime12Ar(targetTime) + (targetEnd ? ' إلى ' + formatTime12Ar(targetEnd) : '') : ''})`);
+  showToast(`تم تأكيد مواعيد «${clean}»: ${describeStudentSchedule({ ...cur, days: daysArr }) || daysLabel}`);
 }
 
 function purgeStudentSchedule(studentName, removeUpcomingAppts) {
@@ -2908,20 +3013,40 @@ function openAddStudentDialog() {
   });
   card.appendChild(chips);
 
-  const timeLbl = document.createElement('div');
-  timeLbl.textContent = 'من الساعة:';
-  timeLbl.style.color = 'var(--muted)';
-  card.appendChild(timeLbl);
-  const timeInp = document.createElement('input');
-  timeInp.type = 'time';
-  card.appendChild(timeInp);
-  const endLbl = document.createElement('div');
-  endLbl.textContent = 'إلى الساعة:';
-  endLbl.style.color = 'var(--muted)';
-  card.appendChild(endLbl);
-  const endInp = document.createElement('input');
-  endInp.type = 'time';
-  card.appendChild(endInp);
+  const timesBox = document.createElement('div');
+  timesBox.style.cssText = 'display:flex;flex-direction:column;gap:8px';
+  card.appendChild(timesBox);
+  const dayInputs = {};
+  const renderTimesBox = () => {
+    const keep = {};
+    Object.keys(dayInputs).forEach(d => { keep[d] = { from: dayInputs[d].from.value, to: dayInputs[d].to.value }; delete dayInputs[d]; });
+    timesBox.innerHTML = '';
+    const ds = DAYS.filter(d => selected.has(d));
+    if (!ds.length) return;
+    const lbl = document.createElement('div');
+    lbl.textContent = 'ساعة كل يوم (من - إلى):';
+    lbl.style.color = 'var(--muted)';
+    timesBox.appendChild(lbl);
+    ds.forEach((d, i) => {
+      const r = document.createElement('div');
+      r.style.cssText = 'display:flex;align-items:center;gap:8px';
+      const nm = document.createElement('b');
+      nm.textContent = d;
+      nm.style.cssText = 'flex:0 0 64px';
+      const f = document.createElement('input'); f.type = 'time';
+      const t = document.createElement('input'); t.type = 'time';
+      f.style.cssText = t.style.cssText = 'flex:1;min-width:0';
+      if (keep[d]) { f.value = keep[d].from; t.value = keep[d].to; }
+      r.appendChild(nm); r.appendChild(f); r.appendChild(t);
+      timesBox.appendChild(r);
+      dayInputs[d] = { from: f, to: t };
+      if (i === 0) {
+        f.addEventListener('change', () => { ds.slice(1).forEach(x => { if (!dayInputs[x].from.value) dayInputs[x].from.value = f.value; }); });
+        t.addEventListener('change', () => { ds.slice(1).forEach(x => { if (!dayInputs[x].to.value) dayInputs[x].to.value = t.value; }); });
+      }
+    });
+  };
+  chips.querySelectorAll('button').forEach(b => b.addEventListener('click', renderTimesBox));
 
   const row = document.createElement('div');
   row.style.cssText = 'display:flex;gap:8px;justify-content:flex-start';
@@ -2942,15 +3067,21 @@ function openAddStudentDialog() {
     const clean = normalizeStudentName(nameInp.value);
     if (!clean) { showToast('اكتب اسم الطالب أولًا'); nameInp.focus(); return; }
     if (!selected.size) { showToast('اختر يومًا واحدًا على الأقل'); return; }
-    if (!timeInp.value || !endInp.value) { showToast('حدّد وقت البداية والنهاية'); return; }
-    if (endInp.value <= timeInp.value) { showToast('وقت النهاية لازم يكون بعد وقت البداية'); return; }
+    const dayTimes = {};
+    for (const d of DAYS.filter(x => selected.has(x))) {
+      const f = dayInputs[d]?.from.value, t = dayInputs[d]?.to.value;
+      if (!f || !t) { showToast(`حدّد «من» و«إلى» ليوم ${d}`); return; }
+      if (t <= f) { showToast(`وقت النهاية لازم يكون بعد البداية في يوم ${d}`); return; }
+      dayTimes[d] = { from: f, to: t };
+    }
+    const firstDay = DAYS.find(x => selected.has(x));
     unhideRosterStudent(clean);
     const mapObj = readWeeklyScheduleMap();
     const key = studentKey(clean);
     const cur = mapObj[key] || {};
-    mapObj[key] = { ...cur, name: clean, days: DAYS.filter(d => selected.has(d)), time: timeInp.value, endTime: endInp.value, confirmed: false };
+    mapObj[key] = { ...cur, name: clean, days: DAYS.filter(d => selected.has(d)), time: dayTimes[firstDay].from, endTime: dayTimes[firstDay].to, dayTimes, confirmed: false };
     writeWeeklyScheduleMap(mapObj);
-    confirmStudentWeeklySlot(clean, timeInp.value, endInp.value);
+    confirmStudentWeeklySlot(clean, dayTimes[firstDay].from, dayTimes[firstDay].to);
     close();
   });
 
@@ -2980,8 +3111,9 @@ function syncWeeklyScheduleForToday() {
   let added = 0;
   matching.forEach(name => {
     if (!existingNames.has(studentKey(name))) {
-      const slotTime = mapObj[studentKey(name)]?.time || '';
-      const slotEnd = mapObj[studentKey(name)]?.endTime || '';
+      const slotObj = getDaySlot(mapObj[studentKey(name)], todayDay);
+      const slotTime = slotObj.from;
+      const slotEnd = slotObj.to;
       const noteStr = slotTime
         ? `من جدول يوم ${todayDay} (الساعة ${formatTime12Ar(slotTime)})`
         : `من جدول يوم ${todayDay}`;
@@ -3013,6 +3145,7 @@ function renderWeeklyScheduleTable() {
         days: Array.isArray(item.days) ? item.days : [],
         time: item.time || '',
         endTime: item.endTime || '',
+        dayTimes: item.dayTimes || {},
         confirmed: Boolean(item.confirmed)
       });
     }
@@ -3102,6 +3235,44 @@ function renderWeeklyScheduleTable() {
     }
     timeTd.appendChild(timeWrap);
 
+    const actDays = DAYS.filter(d => st.days.includes(d));
+    if (actDays.length) {
+      const det = document.createElement('details');
+      det.className = 'day-times';
+      const sm = document.createElement('summary');
+      sm.textContent = 'وقت مختلف لكل يوم';
+      det.appendChild(sm);
+      actDays.forEach(d => {
+        const sl = getDaySlot(st, d);
+        const hasOverride = Boolean(st.dayTimes && st.dayTimes[d]);
+        const row = document.createElement('div');
+        row.className = 'day-time-row';
+        const nm = document.createElement('span');
+        nm.className = 'dt-name';
+        nm.textContent = d;
+        row.appendChild(nm);
+        [['من', 'from'], ['إلى', 'to']].forEach(([lab, f]) => {
+          const inp = document.createElement('input');
+          inp.type = 'time';
+          inp.value = (st.dayTimes && st.dayTimes[d] && st.dayTimes[d][f]) || '';
+          inp.setAttribute('aria-label', `${lab} ${d} لـ ${st.name}`);
+          inp.title = `${lab} (فاضي = نفس الوقت العام)`;
+          inp.addEventListener('change', () => setStudentDayTime(st.name, d, f, inp.value));
+          const l = document.createElement('label');
+          l.textContent = lab;
+          l.appendChild(inp);
+          row.appendChild(l);
+        });
+        det.appendChild(row);
+        if (hasOverride) det.open = true;
+      });
+      const note = document.createElement('div');
+      note.className = 'dt-note';
+      note.textContent = 'اترك الخانة فاضية ليأخذ اليوم الوقت العام فوق.';
+      det.appendChild(note);
+      timeTd.appendChild(det);
+    }
+
     const actTd = tr.insertCell();
     actTd.className = 'wk-act';
     const grp = document.createElement('div');
@@ -3112,9 +3283,11 @@ function renderWeeklyScheduleTable() {
     confirmBtn.className = st.confirmed ? 'confirm-btn confirmed' : 'confirm-btn';
     confirmBtn.textContent = st.confirmed ? '✅ مؤكد' : 'تأكيد';
     confirmBtn.addEventListener('click', () => {
-      if (!timePick.value || !endPick.value) { showToast('حدّد وقت البداية والنهاية أولًا'); return; }
-      if (endPick.value <= timePick.value) { showToast('وقت النهاية لازم يكون بعد وقت البداية'); return; }
-      confirmStudentWeeklySlot(st.name, timePick.value, endPick.value);
+      const fresh = readWeeklyScheduleMap()[studentKey(st.name)] || { days: [], time: timePick.value, endTime: endPick.value };
+      const merged = { ...fresh, time: timePick.value || fresh.time || '', endTime: endPick.value || fresh.endTime || '' };
+      const err = validateStudentSlots(merged);
+      if (err) { showToast(err); return; }
+      confirmStudentWeeklySlot(st.name, merged.time, merged.endTime);
     });
 
     const delBtn = document.createElement('button');
@@ -3131,14 +3304,11 @@ function renderWeeklyScheduleTable() {
 
 function getConfirmedWeeklyList() {
   const hiddenSet = new Set(readHiddenRosterNames());
-  const dayOrder = d => DAYS.indexOf(d);
   return Object.values(readWeeklyScheduleMap())
     .filter(it => it && it.confirmed && normalizeStudentName(it.name) && !hiddenSet.has(studentKey(it.name)))
     .map(it => ({
       name: normalizeStudentName(it.name),
-      days: (Array.isArray(it.days) ? [...it.days] : []).sort((x, y) => dayOrder(x) - dayOrder(y)),
-      from: it.time || '',
-      to: it.endTime || ''
+      slots: getSortedDays(it).map(d => ({ day: d, ...getDaySlot(it, d) }))
     }));
 }
 
@@ -3153,18 +3323,20 @@ function renderConfirmedAppointmentsTable() {
 
   if (list.length === 0) {
     const tr = tbody.insertRow();
-    tr.innerHTML = `<td colspan="4" style="color:var(--muted);padding:14px">لا توجد مواعيد مؤكدة بعد — اضغط «إضافة طالب» أو أكّد موعد طالب من الجدول.</td>`;
+    tr.innerHTML = `<td colspan="3" style="color:var(--muted);padding:14px">لا توجد مواعيد مؤكدة بعد — اضغط «إضافة طالب» أو أكّد موعد طالب من الجدول.</td>`;
     return;
   }
 
   list.forEach(st => {
     const tr = tbody.insertRow();
     tr.classList.add('status-done');
-    const timeStr = st.from ? `${formatTime12Ar(st.from)} إلى ${st.to ? formatTime12Ar(st.to) : '—'}` : 'غير محدد';
+    const slotsHtml = st.slots.map(sl => {
+      const t = sl.from ? `${formatTime12Ar(sl.from)} إلى ${sl.to ? formatTime12Ar(sl.to) : '—'}` : 'غير محدد';
+      return `<div class="cf-slot"><b>${escapeHTML(sl.day)}</b> <span>${escapeHTML(t)}</span></div>`;
+    }).join('') || '—';
     tr.innerHTML =
       `<td class="cf-name"><div class="readonly-name">${escapeHTML(st.name)}</div></td>` +
-      `<td data-label="الأيام">${escapeHTML(st.days.join('، ') || '—')}</td>` +
-      `<td data-label="الوقت">${escapeHTML(timeStr)}</td>` +
+      `<td data-label="الأيام والأوقات">${slotsHtml}</td>` +
       `<td data-label="الحالة"><span class="badge ok">✅ مؤكد</span></td>`;
   });
 }
@@ -4309,10 +4481,11 @@ function exportCSV(kind) {
 }
 
 function exportConfirmedApptCSV() {
-  const rows = getConfirmedWeeklyList().map(st => [
-    st.name, st.days.join('، '), st.from ? formatTime12Ar(st.from) : '', st.to ? formatTime12Ar(st.to) : '', 'مؤكد'
-  ]);
-  const headers = ['اسم الطالب', 'الأيام', 'من الساعة', 'إلى الساعة', 'الحالة'];
+  const rows = [];
+  getConfirmedWeeklyList().forEach(st => st.slots.forEach(sl => {
+    rows.push([st.name, sl.day, sl.from ? formatTime12Ar(sl.from) : '', sl.to ? formatTime12Ar(sl.to) : '', 'مؤكد']);
+  }));
+  const headers = ['اسم الطالب', 'اليوم', 'من الساعة', 'إلى الساعة', 'الحالة'];
   downloadBlob(
     new Blob([toCSVString([headers, ...rows])], { type: 'text/csv;charset=utf-8;' }),
     'المواعيد_المؤكدة.csv'
@@ -4621,7 +4794,235 @@ initPalette();
 updateLiveDateAndTime();
 loadKind('appt');
 loadKind('plan');
+
+/* ===== جدول اليوم + التنبيهات + التقويم (v69) ===== */
+
+function timeToMin(t) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(String(t || ''));
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+
+function getSessionsForDay(dayName) {
+  const out = [];
+  getConfirmedWeeklyList().forEach(st => {
+    const sl = st.slots.find(x => x.day === dayName);
+    if (sl) out.push({ name: st.name, from: sl.from, to: sl.to });
+  });
+  return out.sort((a, b) => (timeToMin(a.from) ?? 9999) - (timeToMin(b.from) ?? 9999));
+}
+
+function getTodayApptStatus(name) {
+  const iso = getTodayISO();
+  const k = studentKey(name);
+  const r = readRows('appt').find(x => studentKey(x[0]) === k && x[4] === iso);
+  return r ? (r[7] || '') : '';
+}
+
+function markTodayStatus(name, from, to, status) {
+  const iso = getTodayISO();
+  const k = studentKey(name);
+  const rows = readRows('appt');
+  const idx = rows.findIndex(x => studentKey(x[0]) === k && x[4] === iso);
+  if (idx >= 0) rows[idx][7] = status;
+  else rows.push([name, '', 'حفظ عادي', getArabicDayName(iso), iso, from || '', to || '', status, 'من جدول اليوم']);
+  safeStorageSet(storageKey('appt'), JSON.stringify(rows));
+  refreshAllViews();
+  showToast(`«${name}»: ${status}`);
+}
+
+function renderDailySchedule() {
+  const daysEl = document.getElementById('dsDays');
+  const sumEl = document.getElementById('dsSummary');
+  const listEl = document.getElementById('dsList');
+  if (!daysEl || !sumEl || !listEl) return;
+
+  const todayName = getArabicDayName(getTodayISO());
+  if (!dsSelectedDay) dsSelectedDay = todayName;
+  const isToday = dsSelectedDay === todayName;
+
+  daysEl.innerHTML = '';
+  DAYS.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ds-day' + (d === dsSelectedDay ? ' active' : '') + (d === todayName ? ' today' : '');
+    const cnt = getSessionsForDay(d).length;
+    b.innerHTML = `<span>${escapeHTML(d)}</span><small>${cnt ? cnt + ' طالب' : '—'}</small>`;
+    b.addEventListener('click', () => { dsSelectedDay = d; renderDailySchedule(); });
+    daysEl.appendChild(b);
+  });
+
+  const sessions = getSessionsForDay(dsSelectedDay);
+  const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+  sumEl.textContent = sessions.length
+    ? `يوم ${dsSelectedDay}${isToday ? ' (النهارده)' : ''}: ${sessions.length} موعد`
+    : `لا توجد مواعيد مؤكدة ليوم ${dsSelectedDay}`;
+
+  listEl.innerHTML = '';
+  let nextMarked = false;
+  sessions.forEach(se => {
+    const card = document.createElement('div');
+    card.className = 'ds-card';
+    const f = timeToMin(se.from), t = timeToMin(se.to);
+    let chip = '', chipCls = '';
+    if (isToday && f !== null) {
+      if (t !== null && nowMin >= t) { chip = 'انتهى'; chipCls = 'past'; card.classList.add('past'); }
+      else if (nowMin >= f) { chip = 'الآن'; chipCls = 'now'; card.classList.add('now'); }
+      else {
+        const diff = f - nowMin;
+        chip = diff >= 60 ? `بعد ${Math.floor(diff / 60)} س ${diff % 60 ? 'و ' + (diff % 60) + ' د' : ''}` : `بعد ${diff} دقيقة`;
+        chipCls = 'soon';
+        if (!nextMarked) { card.classList.add('next'); nextMarked = true; }
+      }
+    }
+    const st = isToday ? getTodayApptStatus(se.name) : '';
+    const timeTxt = se.from ? `${formatTime12Ar(se.from)}${se.to ? ' – ' + formatTime12Ar(se.to) : ''}` : 'بدون وقت';
+    card.innerHTML =
+      `<div class="ds-time">${escapeHTML(timeTxt)}</div>` +
+      `<div class="ds-name">${escapeHTML(se.name)}</div>` +
+      (chip ? `<span class="ds-chip ${chipCls}">${escapeHTML(chip)}</span>` : '') +
+      (st === 'تم' ? '<span class="ds-chip done">✅ تم</span>' : st === 'غائب' ? '<span class="ds-chip absent">❌ غائب</span>' : '');
+    if (isToday) {
+      const act = document.createElement('div');
+      act.className = 'ds-actions';
+      const ok = document.createElement('button');
+      ok.type = 'button'; ok.textContent = 'تم';
+      ok.addEventListener('click', () => markTodayStatus(se.name, se.from, se.to, 'تم'));
+      const ab = document.createElement('button');
+      ab.type = 'button'; ab.className = 'danger'; ab.textContent = 'غائب';
+      ab.addEventListener('click', () => markTodayStatus(se.name, se.from, se.to, 'غائب'));
+      act.appendChild(ok); act.appendChild(ab);
+      card.appendChild(act);
+    }
+    listEl.appendChild(card);
+  });
+
+  const tog = document.getElementById('btnAlertToggle');
+  if (tog) tog.textContent = alertsEnabled() ? '🔔 التنبيه: مفعّل' : '🔕 التنبيه: متوقف';
+}
+
+/* --- التنبيه قبل الموعد بـ 15 دقيقة --- */
+function alertsEnabled() { return safeStorageGet('tibyan_alerts_off') !== '1'; }
+
+function playAlertBeep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    [0, 0.25].forEach(off => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + off);
+      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + off + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + off + 0.2);
+      o.start(ctx.currentTime + off); o.stop(ctx.currentTime + off + 0.22);
+    });
+    setTimeout(() => ctx.close && ctx.close(), 900);
+  } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+}
+
+function showApptAlertBanner(msg) {
+  let box = document.getElementById('apptAlertBox');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'apptAlertBox';
+    document.body.appendChild(box);
+  }
+  const item = document.createElement('div');
+  item.className = 'appt-alert';
+  const t = document.createElement('span');
+  t.textContent = msg;
+  const x = document.createElement('button');
+  x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'إغلاق');
+  x.addEventListener('click', () => item.remove());
+  item.appendChild(t); item.appendChild(x);
+  box.appendChild(item);
+}
+
+function checkUpcomingAlerts() {
+  if (!alertsEnabled()) return;
+  const now = new Date();
+  const iso = getTodayISO(now);
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const sessions = getSessionsForDay(getArabicDayName(iso));
+  if (!sessions.length) return;
+  const nk = 'tibyan_notified_' + iso;
+  let done = [];
+  try { done = JSON.parse(safeStorageGet(nk) || '[]'); } catch (e) { done = []; }
+  let changed = false;
+  sessions.forEach(se => {
+    const f = timeToMin(se.from);
+    if (f === null) return;
+    const diff = f - nowMin;
+    const key = se.name + '|' + se.from;
+    if (diff > 0 && diff <= 15 && !done.includes(key)) {
+      done.push(key); changed = true;
+      const msg = `⏰ موعد «${se.name}» بعد ${diff} دقيقة (${formatTime12Ar(se.from)})`;
+      showApptAlertBanner(msg);
+      showToast(msg);
+      playAlertBeep();
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          const opts = { body: msg, tag: nk + key, icon: 'icon-192.png', dir: 'rtl', lang: 'ar' };
+          if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+            navigator.serviceWorker.ready.then(r => r.showNotification('تبيان — موعد قريب', opts)).catch(() => new Notification('تبيان — موعد قريب', opts));
+          } else { new Notification('تبيان — موعد قريب', opts); }
+        }
+      } catch (e) {}
+    }
+  });
+  if (changed) safeStorageSet(nk, JSON.stringify(done));
+}
+
+/* --- تصدير التقويم (.ics) مع تنبيه قبل 15 دقيقة --- */
+function exportScheduleICS() {
+  const list = getConfirmedWeeklyList();
+  const pad = n => String(n).padStart(2, '0');
+  const stamp = (() => { const d = new Date(); return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`; })();
+  const esc = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tibyan//Schedule//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:مواعيد تبيان'];
+  let count = 0;
+  list.forEach((st, i) => st.slots.forEach(sl => {
+    if (!sl.from || !sl.to) return;
+    const date = getNextDateForDayName(sl.day).replace(/-/g, '');
+    const hm = t => t.replace(':', '').slice(0, 4) + '00';
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:tibyan-${i}-${DAY_ICS[sl.day]}-${stamp}@tibyan`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART:${date}T${hm(sl.from)}`,
+      `DTEND:${date}T${hm(sl.to)}`,
+      `RRULE:FREQ=WEEKLY;BYDAY=${DAY_ICS[sl.day]}`,
+      `SUMMARY:${esc('موعد ' + st.name)}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc('موعد ' + st.name + ' بعد ١٥ دقيقة')}`, 'TRIGGER:-PT15M', 'END:VALARM',
+      'END:VEVENT'
+    );
+    count += 1;
+  }));
+  lines.push('END:VCALENDAR');
+  if (!count) { showToast('لا توجد مواعيد مؤكدة لتصديرها'); return; }
+  downloadBlob(new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' }), 'مواعيد_تبيان.ics');
+  showToast(`تم تجهيز ${count} موعد — افتح الملف لإضافته للتقويم`);
+}
+
+function initDailyAndAlerts() {
+  document.getElementById('btnExportIcs')?.addEventListener('click', exportScheduleICS);
+  document.getElementById('btnExportIcs2')?.addEventListener('click', exportScheduleICS);
+  document.getElementById('btnAlertToggle')?.addEventListener('click', () => {
+    safeStorageSet('tibyan_alerts_off', alertsEnabled() ? '1' : '0');
+    renderDailySchedule();
+    showToast(alertsEnabled() ? 'تم تفعيل التنبيه قبل الموعد' : 'تم إيقاف التنبيه');
+  });
+  document.getElementById('btnAlertPerm')?.addEventListener('click', () => {
+    if (!('Notification' in window)) { showToast('المتصفح لا يدعم إشعارات الجهاز'); return; }
+    Notification.requestPermission().then(p => showToast(p === 'granted' ? 'تم تفعيل إشعارات الجهاز' : 'لم يتم السماح بالإشعارات'));
+  });
+  checkUpcomingAlerts();
+  setInterval(() => { checkUpcomingAlerts(); if (document.getElementById('dailySchedule')?.classList.contains('active')) renderDailySchedule(); }, 30000);
+}
+
 refreshAllViews();
+initDailyAndAlerts();
 
 const WATER_INTERVAL_MS = 60 * 60 * 1000;
 const WATER_AUTOHIDE_MS = 2 * 60 * 1000;
