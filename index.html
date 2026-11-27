@@ -1424,17 +1424,17 @@ body.night-mode th:first-child, body.night-mode td:first-child{
   <!-- 1. تسجيل المواعيد -->
   <section id="appointments" class="panel active" role="tabpanel">
     <div class="panel-top">
-      <h2>📅 تسجيل مواعيد الطلاب</h2>
-      <div class="stats" id="statsAppt"></div>
+      <h2>📅 مواعيد الطلاب الثابتة</h2>
+      <div class="stats" id="statsAppt" style="display:none"></div>
     </div>
 
     <div class="toolbar">
       <button type="button" id="btnAddAppt">＋ إضافة طالب</button>
-      <input id="searchAppt" class="search-box" type="search" placeholder="بحث باسم الطالب، نوع الحفظ، الحالة، أو ملاحظة...">
-      <span class="counter" id="countAppt"></span>
+      <input id="searchAppt" class="search-box" style="display:none" type="search" placeholder="بحث باسم الطالب، نوع الحفظ، الحالة، أو ملاحظة...">
+      <span class="counter" id="countAppt" style="display:none"></span>
     </div>
 
-    <div class="tablewrap">
+    <div class="tablewrap" id="apptTableWrap" style="display:none">
       <table id="apptTable">
         <thead>
           <tr>
@@ -1453,16 +1453,16 @@ body.night-mode th:first-child, body.night-mode td:first-child{
         <tbody></tbody>
       </table>
     </div>
-    <p class="hint-text">اضغط «إضافة طالب» واكتب الاسم واختر الأيام والساعة — وهيتضاف للجدولين تلقائيًا.</p>
+    <p class="hint-text">اضغط «إضافة طالب» واكتب الاسم واختر أيام الأسبوع والساعة — الموعد بيتكرر كل أسبوع في نفس الأيام.</p>
 
     <div class="sub-box" id="weeklyScheduleMatrixBox" style="margin-bottom:14px;">
       <div class="sub-box-header">
         <h3>🗓️ جدول أيام الأسبوع الثابت / الدوري للطلاب</h3>
         <div class="stats">
-          <button type="button" class="secondary" id="btnSyncWeeklyToAppt">↙️ تحميل طلاب اليوم الحالي للمواعيد</button>
+          <button type="button" class="secondary" id="btnSyncWeeklyToAppt">↙️ تحميل طلاب اليوم للحضور</button>
         </div>
       </div>
-      <p class="hint-text" style="margin-top:0;margin-bottom:10px;">حدّد أيام حضور كل طالب.</p>
+      <p class="hint-text" style="margin-top:0;margin-bottom:10px;">اضغط على اليوم لتفعيله أو إلغائه، وعدّل الساعة ثم اضغط «تأكيد».</p>
       <div class="tablewrap">
         <table id="weeklyScheduleTable" style="min-width:980px;">
           <thead>
@@ -1486,9 +1486,9 @@ body.night-mode th:first-child, body.night-mode td:first-child{
 
     <div class="sub-box">
       <div class="sub-box-header">
-        <h3>📋 سجل المواعيد المؤكدة والمسجلة (مربوط تلقائيًا)</h3>
+        <h3>📋 المواعيد المؤكدة</h3>
         <div class="stats">
-          <span class="stat-pill ok" id="confirmedApptCount">المواعيد المؤكدة: 0</span>
+          <span class="stat-pill ok" id="confirmedApptCount">الطلاب المؤكدون: 0</span>
           <button type="button" class="secondary" id="btnExportConfirmedCsv">تصدير المؤكد CSV</button>
         </div>
       </div>
@@ -1497,13 +1497,9 @@ body.night-mode th:first-child, body.night-mode td:first-child{
           <thead>
             <tr>
               <th>اسم الطالب</th>
-              <th>نظام الحضور</th>
-              <th>نوع الحفظ</th>
-              <th>اليوم</th>
-              <th>التاريخ</th>
+              <th>الأيام</th>
               <th>الوقت (من - إلى)</th>
               <th>الحالة</th>
-              <th>ملاحظات</th>
             </tr>
           </thead>
           <tbody id="confirmedApptBody"></tbody>
@@ -3012,7 +3008,7 @@ function renderWeeklyScheduleTable() {
     if (st.confirmed && st.time) {
       const badge = document.createElement('span');
       badge.className = 'badge ok';
-      badge.textContent = `✅ ${formatTime12Ar(st.time)}`;
+      badge.textContent = `✅ ${formatTime12Ar(st.time)} – ${formatTime12Ar(addMinutesToTime(st.time))}`;
       timeWrap.appendChild(badge);
     }
     timeTd.appendChild(timeWrap);
@@ -3041,40 +3037,43 @@ function renderWeeklyScheduleTable() {
   });
 }
 
+function getConfirmedWeeklyList() {
+  const hiddenSet = new Set(readHiddenRosterNames());
+  const dayOrder = d => DAYS.indexOf(d);
+  return Object.values(readWeeklyScheduleMap())
+    .filter(it => it && it.confirmed && normalizeStudentName(it.name) && !hiddenSet.has(studentKey(it.name)))
+    .map(it => ({
+      name: normalizeStudentName(it.name),
+      days: (Array.isArray(it.days) ? [...it.days] : []).sort((x, y) => dayOrder(x) - dayOrder(y)),
+      from: it.time || '',
+      to: it.time ? addMinutesToTime(it.time) : ''
+    }));
+}
+
 function renderConfirmedAppointmentsTable() {
   const tbody = document.getElementById('confirmedApptBody');
   const countPill = document.getElementById('confirmedApptCount');
   if (!tbody || !countPill) return;
 
-  const confirmedRows = readRows('appt').filter(r => {
-    const hasName = normalizeStudentName(r[0]).length > 0;
-    const st = r[7] || '';
-    return hasName && (st === 'مؤكد' || st === 'تم');
-  });
-
-  countPill.textContent = `المواعيد المؤكدة: ${confirmedRows.length}`;
+  const list = getConfirmedWeeklyList();
+  countPill.textContent = `الطلاب المؤكدون: ${list.length}`;
   tbody.innerHTML = '';
 
-  if (confirmedRows.length === 0) {
+  if (list.length === 0) {
     const tr = tbody.insertRow();
-    tr.innerHTML = `<td colspan="8" style="color:var(--muted);padding:14px">لا توجد مواعيد مؤكدة بعد — أضف اسم الطالب واضغط «تأكيد» ليظهر هنا مباشرة.</td>`;
+    tr.innerHTML = `<td colspan="4" style="color:var(--muted);padding:14px">لا توجد مواعيد مؤكدة بعد — اضغط «إضافة طالب» أو أكّد موعد طالب من الجدول.</td>`;
     return;
   }
 
-  confirmedRows.forEach(r => {
+  list.forEach(st => {
     const tr = tbody.insertRow();
     tr.classList.add('status-done');
-    const endT = r[6] || (r[5] ? addMinutesToTime(r[5]) : '');
-    const timeStr = (r[5] || endT) ? `${r[5] || '—'} إلى ${endT || '—'}` : 'غير محدد';
+    const timeStr = st.from ? `${formatTime12Ar(st.from)} إلى ${formatTime12Ar(st.to)}` : 'غير محدد';
     tr.innerHTML =
-      `<td><div class="readonly-name">${escapeHTML(r[0])}</div></td>` +
-      `<td>${escapeHTML(r[1] || '—')}</td>` +
-      `<td>${escapeHTML(r[2] || '—')}</td>` +
-      `<td>${escapeHTML(r[3] || '—')}</td>` +
-      `<td>${escapeHTML(r[4] || '—')}</td>` +
+      `<td><div class="readonly-name">${escapeHTML(st.name)}</div></td>` +
+      `<td>${escapeHTML(st.days.join('، ') || '—')}</td>` +
       `<td>${escapeHTML(timeStr)}</td>` +
-      `<td><span class="badge ok">✅ ${escapeHTML(r[7])}</span></td>` +
-      `<td>${escapeHTML(r[8] || '—')}</td>`;
+      `<td><span class="badge ok">✅ مؤكد</span></td>`;
   });
 }
 
@@ -4218,10 +4217,12 @@ function exportCSV(kind) {
 }
 
 function exportConfirmedApptCSV() {
-  const confirmed = readRows('appt').filter(r => normalizeStudentName(r[0]).length > 0 && (r[7] === 'مؤكد' || r[7] === 'تم'));
-  const headers = ['اسم الطالب','نظام الحضور','نوع الحفظ','اليوم','التاريخ','من الساعة','إلى الساعة','الحالة','ملاحظات'];
+  const rows = getConfirmedWeeklyList().map(st => [
+    st.name, st.days.join('، '), st.from ? formatTime12Ar(st.from) : '', st.to ? formatTime12Ar(st.to) : '', 'مؤكد'
+  ]);
+  const headers = ['اسم الطالب', 'الأيام', 'من الساعة', 'إلى الساعة', 'الحالة'];
   downloadBlob(
-    new Blob([toCSVString([headers, ...confirmed])], { type: 'text/csv;charset=utf-8;' }),
+    new Blob([toCSVString([headers, ...rows])], { type: 'text/csv;charset=utf-8;' }),
     'المواعيد_المؤكدة.csv'
   );
   showToast('تم تصدير المواعيد المؤكدة CSV');
