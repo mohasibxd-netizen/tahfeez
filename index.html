@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0d3b35">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>منصة إدارة حلقات التحفيظ</title>
+<meta name="theme-color" content="#c2467d">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
+<title>تِبيان</title>
 <style>
 
 :root{
@@ -49,8 +49,8 @@ body{
   margin:0;
   min-height:100vh;
   background:
-    radial-gradient(circle at top right, rgba(30, 142, 126, 0.12), transparent 36%),
-    radial-gradient(circle at top left, rgba(15, 76, 92, 0.12), transparent 40%),
+    radial-gradient(circle at top right, var(--ring-soft,rgba(30, 142, 126, 0.12)), transparent 36%),
+    radial-gradient(circle at top left, var(--ring-soft,rgba(15, 76, 92, 0.12)), transparent 40%),
     var(--bg);
   color:var(--text);
   font-family:"Tahoma","Segoe UI",Arial,sans-serif;
@@ -632,12 +632,12 @@ body.night-mode{background:var(--bg)}
 /* الشريط العلوي: سطر واحد هادئ */
 .app-header{
   position:sticky;top:0;z-index:40;
-  background:linear-gradient(135deg,#0d3b35 0%,#145348 100%);
+  background:linear-gradient(135deg,var(--hdr1,#0d3b35) 0%,var(--hdr2,#145348) 100%);
   color:#fff;
   border-bottom:1px solid rgba(255,255,255,.08);
   box-shadow:0 4px 16px rgba(10,40,35,.16);
 }
-body.night-mode .app-header{background:linear-gradient(135deg,#08201c 0%,#0e342d 100%)}
+body.night-mode .app-header{background:linear-gradient(135deg,var(--hdr1,#08201c) 0%,var(--hdr2,#0e342d) 100%)}
 .app-header-inner{
   max-width:1540px;margin:0 auto;
   padding:9px 16px;
@@ -720,7 +720,7 @@ button.confirm-btn{background:var(--ok)}
 body.night-mode button.confirm-btn{color:#06260f}
 input,select,textarea{border-color:var(--border-strong);border-radius:10px}
 body.night-mode input,body.night-mode select,body.night-mode textarea{background:var(--bg)}
-input:focus,select:focus,textarea:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(26,154,133,.18)}
+input:focus,select:focus,textarea:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px var(--ring-soft,rgba(26,154,133,.18))}
 
 /* الجداول */
 .tablewrap{border-radius:14px}
@@ -854,14 +854,14 @@ body.night-mode .water-fab{border-color:#38bdf8;box-shadow:0 10px 26px rgba(0,0,
 .app-header{
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 4l4.2 7.8L34 8l-3.8 7.8L38 20l-7.8 4.2L34 32l-7.8-3.8L22 36l-4.2-7.8L10 32l3.8-7.8L6 20l7.8-4.2L10 8l7.8 3.8z' fill='none' stroke='%23e6c987' stroke-opacity='.09' stroke-width='1'/%3E%3C/svg%3E"),
-    linear-gradient(135deg,#0d3b35 0%,#145348 100%);
+    linear-gradient(135deg,var(--hdr1,#0d3b35) 0%,var(--hdr2,#145348) 100%);
 }
 body.night-mode .app-header{
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 4l4.2 7.8L34 8l-3.8 7.8L38 20l-7.8 4.2L34 32l-7.8-3.8L22 36l-4.2-7.8L10 32l3.8-7.8L6 20l7.8-4.2L10 8l7.8 3.8z' fill='none' stroke='%23e6c987' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E"),
-    linear-gradient(135deg,#08201c 0%,#0e342d 100%);
+    linear-gradient(135deg,var(--hdr1,#08201c) 0%,var(--hdr2,#0e342d) 100%);
 }
-:focus-visible{outline:3px solid rgba(26,154,133,.55);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ring,rgba(26,154,133,.55));outline-offset:2px}
 .seg-tab:focus-visible,.icon-btn:focus-visible{outline-offset:-3px}
 tbody tr:hover td{background:var(--accent-soft)}
 tbody tr:hover td:first-child{background:var(--accent-soft)}
@@ -880,8 +880,8 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 
 /* ===== مواقيت الصلاة ===== */
 .pt-hero{position:relative;overflow:hidden;border-radius:22px;padding:20px 20px 18px;color:#fff;
-  background:linear-gradient(150deg,#0d3b35 0%,#16665a 100%);display:grid;gap:10px;margin-bottom:14px}
-body.night-mode .pt-hero{background:linear-gradient(150deg,#08201c 0%,#0f4a42 100%)}
+  background:linear-gradient(150deg,var(--hdr1,#0d3b35) 0%,var(--hero2,#16665a) 100%);display:grid;gap:10px;margin-bottom:14px}
+body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0%,var(--hero2,#0f4a42) 100%)}
 .pt-arc{position:absolute;inset-inline-start:4px;top:6px;width:210px;height:107px;opacity:.9;direction:ltr}
 .pt-head{display:flex;flex-direction:column;gap:2px;align-items:flex-start;position:relative;padding-top:6px}
 .pt-label{font-size:12.5px;color:rgba(255,255,255,.72)}
@@ -931,6 +931,16 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,#08201c 0%,#0f4a42 10
 .water-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#0ea5e9);transition:width .5s ease}
 .pt-hijri{font-size:12.5px;color:rgba(255,255,255,.72)}
 @media print{.action-pill{display:none !important}}
+
+/* ===== ثيمات ===== */
+.theme-card{grid-column:1/-1}
+.pal-row{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.pal-dot{width:46px;height:46px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--border-strong);cursor:pointer;padding:0;position:relative;transition:transform .15s}
+.pal-dot:active{transform:scale(.92)}
+.pal-dot.sel{box-shadow:0 0 0 3px var(--primary-2)}
+.pal-dot.sel::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:20px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.pal-custom{display:flex;align-items:center;gap:10px;margin-top:6px}
+.pal-custom input[type=color]{width:56px;height:40px;padding:2px;border-radius:10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -942,7 +952,7 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,#08201c 0%,#0f4a42 10
         <svg viewBox="0 0 24 24"><path d="M12 6.6C10.5 5.4 8.3 4.8 5 4.8v12.4c3.3 0 5.5.6 7 1.8 1.5-1.2 3.7-1.8 7-1.8V4.8c-3.3 0-5.5.6-7 1.8z"/><path d="M12 6.6V19"/></svg>
       </div>
       <div class="brand-text">
-        <span class="brand-title">منصة إدارة حلقات التحفيظ</span>
+        <span class="brand-title">تِبيان</span>
         <span class="brand-verse" id="quranVerseBanner" aria-label="آية قرآنية">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</span>
       </div>
     </div>
@@ -1203,6 +1213,12 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,#08201c 0%,#0f4a42 10
 
     <p class="hint-text backup-last" id="backupLastInfo"></p>
     <div class="backup-grid">
+      <div class="backup-card theme-card">
+        <h4>🎀 ألوان التطبيق</h4>
+        <p class="hint-text">اختاري الثيم اللي يعجبك، أو اختاري لون مخصص من الدائرة الأخيرة. الاختيار بيتحفظ.</p>
+        <div class="pal-row" id="palRow" role="radiogroup" aria-label="ثيمات الألوان"></div>
+        <div class="pal-custom"><input type="color" id="palCustom" value="#e75480" aria-label="لون مخصص"><span class="hint-text">لون مخصص</span></div>
+      </div>
       <div class="backup-card" id="reportCard">
         <h4>📄 تقرير شهري لطالب</h4>
         <p class="hint-text">حضور وغياب وتسميع الشهر في صفحة جاهزة للطباعة أو الحفظ PDF لإرسالها لولي الأمر.</p>
@@ -3642,6 +3658,7 @@ function applyTheme(mode, notify = false) {
     btn.title = isNight ? 'الوضع النهاري' : 'الوضع الليلي';
   }
   safeStorageSet(themeStorageKey(), isNight ? 'night' : 'day');
+  if (typeof applyPalette === 'function') applyPalette(safeStorageGet(palStorageKey()) || 'rose');
   renderStudentsTotalTable();
   if (notify) {
     showToast(isNight ? 'تم تفعيل الوضع الليلي' : 'تم تفعيل الوضع النهاري');
@@ -3655,6 +3672,89 @@ function initTheme() {
   } else {
     applyTheme('day', false);
   }
+}
+
+/* ===== ثيمات الألوان ===== */
+const PALETTES = {
+  rose:{name:'وردي',h:338,s:62},
+  lavender:{name:'لافندر',h:262,s:48},
+  mauve:{name:'موف',h:300,s:34},
+  peach:{name:'خوخي',h:16,s:78},
+  sage:{name:'ميرمية',h:150,s:26},
+  teal:{name:'الأخضر الأصلي',h:170,s:68}
+};
+function palStorageKey(){ return 'quran_platform_palette_v1'; }
+function hsl(h,s,l,a){ return a==null ? `hsl(${h} ${s}% ${l}%)` : `hsl(${h} ${s}% ${l}% / ${a})`; }
+function applyPalette(pal){
+  const b=document.body, st=b.style;
+  let h,s;
+  if(pal && pal.startsWith('#')){
+    const m=/^#([0-9a-f]{6})$/i.exec(pal); if(!m) return;
+    const n=parseInt(m[1],16), r=(n>>16)/255, g=((n>>8)&255)/255, bl=(n&255)/255;
+    const mx=Math.max(r,g,bl), mn=Math.min(r,g,bl), d=mx-mn;
+    h=0; if(d){ h = mx===r ? ((g-bl)/d)%6 : mx===g ? (bl-r)/d+2 : (r-g)/d+4; h=Math.round(h*60); if(h<0) h+=360; }
+    s=Math.max(30,Math.min(75,Math.round(d/(1-Math.abs(mx+mn-1)||1)*100)));
+  } else {
+    const P=PALETTES[pal]; if(!P||pal==='teal'){ clearPalette(); return; }
+    h=P.h; s=P.s;
+  }
+  const night=b.classList.contains('night-mode');
+  const v = night ? {
+    '--primary':hsl(h,s+10,78),'--primary-2':hsl(h,s-8,52),'--accent':hsl(h,s,62),
+    '--accent-soft':hsl(h,s,62,.13),'--gold':hsl(h,40,78),'--gold-soft':hsl(h,40,78,.12),
+    '--bg':hsl(h,22,9),'--surface':hsl(h,18,13),'--surface-2':hsl(h,18,16),
+    '--border':hsl(h,16,22),'--border-strong':hsl(h,16,30),'--text':hsl(h,25,92),'--muted':hsl(h,12,66),
+    '--th-bg':hsl(h,18,18),'--th-text':hsl(h,s,80),'--row-alt':hsl(h,18,15),
+    '--btn2-bg':hsl(h,18,19),'--btn2-border':hsl(h,16,28),'--toast-bg':hsl(h,25,20),
+    '--hdr1':hsl(h,35,14),'--hdr2':hsl(h,32,22),'--hero2':hsl(h,30,26)
+  } : {
+    '--primary':hsl(h,s,34),'--primary-2':hsl(h,s-4,46),'--accent':hsl(h,s+4,56),
+    '--accent-soft':hsl(h,70,95),'--gold':hsl(h,45,58),'--gold-soft':hsl(h,60,94),
+    '--bg':hsl(h,50,97),'--surface':'#ffffff','--surface-2':hsl(h,45,98),
+    '--border':hsl(h,35,90),'--border-strong':hsl(h,30,82),'--text':hsl(h,28,16),'--muted':hsl(h,10,43),
+    '--th-bg':hsl(h,45,94),'--th-text':hsl(h,s,30),'--row-alt':hsl(h,45,98),
+    '--btn2-bg':hsl(h,40,94),'--btn2-border':hsl(h,30,86),'--toast-bg':hsl(h,35,18),
+    '--hdr1':hsl(h,s-6,38),'--hdr2':hsl(h,s,52),'--hero2':hsl(h,s,56)
+  };
+  v['--ring']=hsl(h,s,55,.55); v['--ring-soft']=hsl(h,s,55,.16);
+  for(const k in v) st.setProperty(k,v[k]);
+  const tc=document.querySelector('meta[name="theme-color"]');
+  if(tc) tc.setAttribute('content', night ? hsl(h,35,14) : hsl(h,s-6,38));
+  markPalette(pal);
+}
+function clearPalette(){
+  const st=document.body.style;
+  ['--primary','--primary-2','--accent','--accent-soft','--gold','--gold-soft','--bg','--surface','--surface-2','--border','--border-strong','--text','--muted','--th-bg','--th-text','--row-alt','--btn2-bg','--btn2-border','--toast-bg','--hdr1','--hdr2','--hero2','--ring','--ring-soft'].forEach(k=>st.removeProperty(k));
+  const tc=document.querySelector('meta[name="theme-color"]');
+  if(tc) tc.setAttribute('content', document.body.classList.contains('night-mode') ? '#08201c' : '#0d3b35');
+  markPalette('teal');
+}
+function markPalette(pal){
+  document.querySelectorAll('.pal-dot').forEach(d=>d.classList.toggle('sel', d.dataset.pal===pal));
+}
+function setPalette(pal, notify){
+  safeStorageSet(palStorageKey(), pal);
+  applyPalette(pal);
+  if(notify) showToast('تم تغيير الثيم');
+}
+function initPalette(){
+  const row=document.getElementById('palRow');
+  if(row){
+    row.innerHTML='';
+    Object.keys(PALETTES).forEach(k=>{
+      const P=PALETTES[k];
+      const b=document.createElement('button');
+      b.type='button'; b.className='pal-dot'; b.dataset.pal=k; b.title=P.name; b.setAttribute('aria-label',P.name);
+      b.style.background = k==='teal' ? 'linear-gradient(135deg,#0d3b35,#1a9a85)' : `linear-gradient(135deg,${hsl(P.h,P.s-6,38)},${hsl(P.h,P.s,64)})`;
+      b.addEventListener('click',()=>setPalette(k,true));
+      row.appendChild(b);
+    });
+  }
+  const pc=document.getElementById('palCustom');
+  if(pc) pc.addEventListener('change',()=>setPalette(pc.value,true));
+  const saved=safeStorageGet(palStorageKey());
+  applyPalette(saved || 'rose');
+  if(saved && saved.startsWith('#') && pc) pc.value=saved;
 }
 
 function bindEvents() {
@@ -3722,6 +3822,7 @@ function bindEvents() {
 
 bindEvents();
 initTheme();
+initPalette();
 updateLiveDateAndTime();
 loadKind('appt');
 loadKind('plan');
