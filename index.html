@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#c2467d">
-<link rel="apple-touch-icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=4">
 <title>تِبيان</title>
 <style>
 
@@ -941,6 +941,18 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
 .pal-dot.sel::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:20px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .pal-custom{display:flex;align-items:center;gap:10px;margin-top:6px}
 .pal-custom input[type=color]{width:56px;height:40px;padding:2px;border-radius:10px;cursor:pointer}
+
+.pin-lock{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:linear-gradient(160deg,var(--hdr1,#0d3b35),var(--hdr2,#145348));color:#fff}
+.pin-lock.show{display:flex}
+.pin-lock h2{margin:0;font-size:28px}.pin-lock p{margin:0;color:rgba(255,255,255,.75);font-size:14px}
+.pin-dots{display:flex;gap:14px;margin:6px 0}.pin-dots i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}.pin-dots i.on{background:#fff}
+.pin-pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}
+.pin-pad button{width:72px;height:72px;border-radius:50%;padding:0;font-size:26px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.pin-pad button:active{background:rgba(255,255,255,.28);transform:none}
+.pin-lock.bad .pin-dots{animation:pinShake .35s}
+.pin-hint{font-size:12.5px;max-width:300px;text-align:center}
+@keyframes pinShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media print{.pin-lock{display:none !important}}
 </style>
 </head>
 <body>
@@ -1219,6 +1231,14 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
         <div class="pal-row" id="palRow" role="radiogroup" aria-label="ثيمات الألوان"></div>
         <div class="pal-custom"><input type="color" id="palCustom" value="#e75480" aria-label="لون مخصص"><span class="hint-text">لون مخصص</span></div>
       </div>
+      <div class="backup-card" id="pinCard">
+        <h4>🔒 قفل التطبيق</h4>
+        <p class="hint-text" id="pinState"></p>
+        <input type="password" id="pinNew" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="رقم سري من 4 أرقام" aria-label="الرقم السري">
+        <button type="button" id="btnPinSet">تفعيل القفل</button>
+        <button type="button" class="secondary" id="btnPinRemove">إلغاء القفل</button>
+        <p class="hint-text">قفل بسيط يمنع من يمسك الموبايل من فتح بيانات الطلاب. مش تشفير كامل. لو نسيتِ الرقم الحل الوحيد مسح بيانات الموقع وتفقدين البيانات، فحمّلي نسخة احتياطية أولًا.</p>
+      </div>
       <div class="backup-card" id="reportCard">
         <h4>📄 تقرير شهري لطالب</h4>
         <p class="hint-text">حضور وغياب وتسميع الشهر في صفحة جاهزة للطباعة أو الحفظ PDF لإرسالها لولي الأمر.</p>
@@ -1399,6 +1419,13 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
     <rect x="10" y="10" width="1" height="1" fill="#e0f2fe"/>
   </svg>
 </button>
+
+<div class="pin-lock" id="pinLock" role="dialog" aria-label="قفل التطبيق">
+  <h2>تِبيان</h2><p>أدخلي الرقم السري</p>
+  <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+  <div class="pin-pad" id="pinPad"></div>
+  <p class="pin-hint">نسيتِ الرقم؟ مسح بيانات الموقع من إعدادات المتصفح يفتح التطبيق، لكن يمسح البيانات غير المحفوظة في نسخة احتياطية.</p>
+</div>
 
 <footer id="saveStatus" role="status">يتم حفظ البيانات تلقائيًا على هذا الجهاز. يُنصح بفتح الملف في متصفح كامل (Chrome / Safari).</footer>
 <div id="toast" class="toast" role="alert"></div>
@@ -3540,7 +3567,7 @@ function exportAttendanceCSV() {
 }
 
 const LAST_BACKUP_KEY = 'quran_platform_last_backup_v1';
-const BACKUP_SKIP = ['quran_platform_water_pos_v1', 'quran_platform_last_water_alert_v1', 'quran_platform_water_count_v1', LAST_BACKUP_KEY, 'quran_platform_theme_v1'];
+const BACKUP_SKIP = ['quran_platform_water_pos_v1', 'quran_platform_last_water_alert_v1', 'quran_platform_water_count_v1', LAST_BACKUP_KEY, 'quran_platform_theme_v1', 'quran_platform_pin_v1'];
 
 function collectAppStorage() {
   const out = {};
@@ -4227,6 +4254,66 @@ function initExtras() {
 }
 function rosterHiddenKeyFix() { return 'quran_platform_hidden_roster_v1'; }
 initExtras();
+
+// ===== قفل التطبيق (رقم سري) =====
+const PIN_KEY = 'quran_platform_pin_v1';
+function pinHash(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+function pinRead() { try { return JSON.parse(safeStorageGet(PIN_KEY) || 'null'); } catch (e) { return null; } }
+function pinCheck(pin) { const r = pinRead(); return !!r && pinHash(r.s + pin) === r.h; }
+function pinSetState() {
+  const el = document.getElementById('pinState'); if (!el) return;
+  const on = !!pinRead();
+  el.textContent = on ? 'القفل مفعّل: التطبيق بيطلب الرقم السري عند الفتح وبعد دقيقتين من الابتعاد عنه.' : 'القفل غير مفعّل.';
+  document.getElementById('btnPinRemove').style.display = on ? '' : 'none';
+  document.getElementById('btnPinSet').textContent = on ? 'تغيير الرقم' : 'تفعيل القفل';
+}
+function initPinLock() {
+  const lock = document.getElementById('pinLock'), dots = [...document.querySelectorAll('#pinDots i')], pad = document.getElementById('pinPad');
+  if (!lock || !pad) return;
+  let entered = '', hiddenAt = 0;
+  const AR = d => '٠١٢٣٤٥٦٧٨٩'[d];
+  pad.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(k => k === '' ? '<span></span>' : `<button type="button" data-k="${k}">${typeof k === 'number' ? AR(k) : k}</button>`).join('');
+  const paint = () => dots.forEach((d, i) => d.classList.toggle('on', i < entered.length));
+  const open = () => { entered = ''; paint(); lock.classList.add('show'); };
+  const press = k => {
+    if (!lock.classList.contains('show')) return;
+    if (k === '⌫') entered = entered.slice(0, -1); else if (entered.length < 4) entered += k;
+    paint();
+    if (entered.length === 4) {
+      if (pinCheck(entered)) { lock.classList.remove('show'); entered = ''; paint(); }
+      else { lock.classList.add('bad'); setTimeout(() => { lock.classList.remove('bad'); entered = ''; paint(); }, 380); }
+    }
+  };
+  pad.addEventListener('click', e => { const b = e.target.closest('button'); if (b) press(b.dataset.k); });
+  document.addEventListener('keydown', e => { if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (pinRead() && hiddenAt && Date.now() - hiddenAt > 120000) open();
+  });
+  document.getElementById('btnPinSet')?.addEventListener('click', () => {
+    const inp = document.getElementById('pinNew'), v = inp.value.trim();
+    if (!/^\d{4}$/.test(v)) { showToast('اكتبي 4 أرقام فقط'); return; }
+    if (pinRead()) { const cur = prompt('أدخلي الرقم السري الحالي'); if (cur === null) return; if (!pinCheck(cur.trim())) { showToast('الرقم الحالي غير صحيح'); return; } }
+    const s = Math.random().toString(36).slice(2, 10);
+    safeStorageSet(PIN_KEY, JSON.stringify({ s, h: pinHash(s + v) }));
+    inp.value = ''; pinSetState(); showToast('تم حفظ الرقم السري');
+  });
+  document.getElementById('btnPinRemove')?.addEventListener('click', () => {
+    const cur = prompt('أدخلي الرقم السري لإلغاء القفل');
+    if (cur === null) return;
+    if (!pinCheck(cur.trim())) { showToast('الرقم غير صحيح'); return; }
+    safeStorageSet(PIN_KEY, ''); pinSetState(); showToast('تم إلغاء القفل');
+  });
+  pinSetState();
+  if (pinRead()) open();
+}
+initPinLock();
 
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
