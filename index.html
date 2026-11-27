@@ -247,7 +247,7 @@ table{
   border-spacing:0;
   min-width:1280px;
 }
-#confirmedApptTable{min-width:980px}
+#confirmedApptTable{min-width:0}
 #attTable{min-width:1300px}
 
 th, td{
@@ -1359,6 +1359,37 @@ body.night-mode th:first-child, body.night-mode td:first-child{
   }
 }
 
+
+/* ===== v67: عرض الجداول كبطاقات على الموبايل ===== */
+@media (max-width:720px){
+  #weeklyScheduleTable, #confirmedApptTable{min-width:0 !important;display:block;width:100%}
+  #weeklyScheduleTable thead, #confirmedApptTable thead{display:none}
+  #weeklyScheduleTable tbody, #confirmedApptTable tbody{display:flex;flex-direction:column;gap:12px;padding:10px}
+  #weeklyScheduleTable tr, #confirmedApptTable tr{
+    border:1px solid var(--border);border-radius:16px;background:var(--surface-2);padding:12px
+  }
+  #weeklyScheduleTable td, #confirmedApptTable td{
+    display:block;border:0 !important;padding:0 !important;background:transparent !important;
+    box-shadow:none !important;position:static !important;min-width:0 !important;width:auto !important
+  }
+  #weeklyScheduleTable tr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
+  #weeklyScheduleTable td[colspan], #confirmedApptTable td[colspan]{grid-column:1/-1;padding:16px 8px !important}
+  #weeklyScheduleTable .wk-name, #weeklyScheduleTable .wk-time, #weeklyScheduleTable .wk-act{grid-column:1/-1}
+  #weeklyScheduleTable .wk-name .readonly-name{font-size:18px;font-weight:800;text-align:right;
+    background:transparent;border:0;padding:0 0 4px;box-shadow:none}
+  #weeklyScheduleTable .wk-day{text-align:center}
+  #weeklyScheduleTable .wk-day::before{content:attr(data-label);display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  #weeklyScheduleTable .wk-time > div{justify-content:flex-start !important;gap:10px !important}
+  #weeklyScheduleTable .wk-time label{flex:1 1 120px;font-size:12.5px}
+  #weeklyScheduleTable .wk-time input[type=time]{width:100%;min-width:0}
+  #weeklyScheduleTable .wk-act .action-group{display:flex;gap:10px}
+  #weeklyScheduleTable .wk-act .action-group button{flex:1}
+  #confirmedApptTable .cf-name .readonly-name{font-size:18px;font-weight:800;text-align:right;
+    background:transparent;border:0;padding:0 0 6px;box-shadow:none}
+  #confirmedApptTable td[data-label]{display:flex !important;justify-content:space-between;align-items:center;
+    gap:12px;padding:7px 0 !important;border-top:1px dashed var(--border) !important;text-align:left}
+  #confirmedApptTable td[data-label]::before{content:attr(data-label);color:var(--muted);font-size:13px;flex:none}
+}
 </style>
 </head>
 <body>
@@ -2992,10 +3023,13 @@ function renderWeeklyScheduleTable() {
   rowsList.forEach(st => {
     const tr = tbody.insertRow();
     const nameTd = tr.insertCell();
+    nameTd.className = 'wk-name';
     nameTd.innerHTML = `<div class="readonly-name">${escapeHTML(st.name)}</div>`;
 
     DAYS.forEach(day => {
       const td = tr.insertCell();
+      td.className = 'wk-day';
+      td.dataset.label = day;
       const active = st.days.includes(day);
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -3007,6 +3041,7 @@ function renderWeeklyScheduleTable() {
     });
 
     const timeTd = tr.insertCell();
+    timeTd.className = 'wk-time';
     const timeWrap = document.createElement('div');
     timeWrap.style.display = 'flex';
     timeWrap.style.alignItems = 'center';
@@ -3040,6 +3075,7 @@ function renderWeeklyScheduleTable() {
     timeTd.appendChild(timeWrap);
 
     const actTd = tr.insertCell();
+    actTd.className = 'wk-act';
     const grp = document.createElement('div');
     grp.className = 'action-group';
 
@@ -3098,10 +3134,10 @@ function renderConfirmedAppointmentsTable() {
     tr.classList.add('status-done');
     const timeStr = st.from ? `${formatTime12Ar(st.from)} إلى ${st.to ? formatTime12Ar(st.to) : '—'}` : 'غير محدد';
     tr.innerHTML =
-      `<td><div class="readonly-name">${escapeHTML(st.name)}</div></td>` +
-      `<td>${escapeHTML(st.days.join('، ') || '—')}</td>` +
-      `<td>${escapeHTML(timeStr)}</td>` +
-      `<td><span class="badge ok">✅ مؤكد</span></td>`;
+      `<td class="cf-name"><div class="readonly-name">${escapeHTML(st.name)}</div></td>` +
+      `<td data-label="الأيام">${escapeHTML(st.days.join('، ') || '—')}</td>` +
+      `<td data-label="الوقت">${escapeHTML(timeStr)}</td>` +
+      `<td data-label="الحالة"><span class="badge ok">✅ مؤكد</span></td>`;
   });
 }
 
