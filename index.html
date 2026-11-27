@@ -1461,6 +1461,253 @@ details.day-times summary{cursor:pointer;color:var(--muted);font-size:13.5px}
   #confirmedApptTable td[data-label="الأيام والأوقات"]::before{display:block;margin-bottom:4px}
   #confirmedApptTable .cf-slot{justify-content:space-between;gap:12px;white-space:nowrap;padding:5px 0;border-top:1px dotted var(--border)}
 }
+
+/* ===== v71: تحسينات المظهر وتجربة الموبايل (الخط، الهيدر، جدول اليوم، التسميع، والبطاقات) ===== */
+body {
+  font-family: "Tajawal", "Cairo", "Tahoma", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.num-box,
+.clock-time,
+.pt-count,
+.dhikr-count-badge,
+.counter,
+.stat-pill,
+.ayah-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* الشريط العلوي والتنقل */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding-top: env(safe-area-inset-top, 0px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.seg-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.seg-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.seg-tab {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 13px;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  min-height: 40px;
+}
+
+/* البطاقات وشريط المقياس */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.panel-top h2 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+}
+
+.scale-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 12.5px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+/* جدول اليوم */
+.ds-days {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px 2px 10px;
+  scrollbar-width: none;
+}
+
+.ds-days::-webkit-scrollbar {
+  display: none;
+}
+
+.ds-day {
+  flex: 0 0 auto;
+  min-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 14px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.ds-day.active {
+  background: var(--primary-2);
+  border-color: var(--primary-2);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(15, 74, 67, 0.22);
+}
+
+.ds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ds-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 13px 15px;
+  border-radius: 17px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.ds-time {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.ds-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  flex: 1 1 auto;
+}
+
+.ds-actions {
+  flex: 0 0 100%;
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.ds-actions button {
+  flex: 1;
+  min-height: 40px;
+  font-size: 14px;
+}
+
+/* الجداول والتمرير السلس على الموبايل */
+.tablewrap {
+  border-radius: 15px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 12px 10px calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .panel {
+    padding: 14px 12px;
+    border-radius: 18px;
+  }
+
+  .panel-top {
+    padding-bottom: 11px;
+    margin-bottom: 12px;
+  }
+
+  .panel-top h2 {
+    font-size: 16.5px;
+  }
+
+  .seg-nav {
+    padding: 5px;
+    gap: 5px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
+
+  .seg-tab {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-height: 38px;
+  }
+
+  .toolbar button,
+  .toolbar .filebtn {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .scale-bar {
+    font-size: 12px;
+    padding: 9px 11px;
+  }
+
+  .action-group {
+    gap: 5px;
+  }
+
+  .action-group button {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2063,7 +2310,7 @@ details.day-times summary{cursor:pointer;color:var(--muted);font-size:13.5px}
 </div>
 
 <footer id="saveStatus" role="status">يتم الحفظ تلقائيًا.</footer>
-<div id="appVersion" style="text-align:center;font-size:12px;color:var(--muted);padding:2px 0 24px">الإصدار 70</div>
+<div id="appVersion" style="text-align:center;font-size:12px;color:var(--muted);padding:2px 0 24px">الإصدار 71</div>
 <div id="toast" class="toast" role="alert"></div>
 
 <script>
@@ -6134,7 +6381,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     showToast('جاري تحديث البيانات...');
     setTimeout(() => {
       try {
-        if (typeof renderAll === 'function') renderAll();
+        if (typeof refreshAllViews === 'function') refreshAllViews();
         if (typeof updateWaterBadge === 'function') updateWaterBadge();
         if (typeof ptTick === 'function') ptTick();
         if (typeof updateLiveDateAndTime === 'function') updateLiveDateAndTime();
