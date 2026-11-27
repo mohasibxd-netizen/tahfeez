@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#c2467d">
-<link rel="apple-touch-icon" href="icon-192.png?v=4">
+<link rel="apple-touch-icon" href="icon-192.png?v=5">
 <title>تِبيان</title>
 <style>
 
@@ -953,6 +953,10 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
 .pin-hint{font-size:12.5px;max-width:300px;text-align:center}
 @keyframes pinShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media print{.pin-lock{display:none !important}}
+.pal-pop{position:fixed;z-index:60;top:calc(58px + env(safe-area-inset-top,0px));left:10px;width:min(340px,calc(100vw - 20px));display:none}
+.pal-pop.open{display:block;animation:waterPop .2s ease-out}
+.pal-pop .theme-card{margin:0;box-shadow:0 14px 34px rgba(0,0,0,.28);border:1px solid var(--border)}
+@media print{.pal-pop{display:none !important}}
 </style>
 </head>
 <body>
@@ -973,6 +977,7 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
         <span class="clock-time" id="liveTimeBanner">--:--</span>
         <span class="clock-date" id="liveDateBanner">...</span>
       </div>
+      <button type="button" class="icon-btn" id="btnPalette" title="ألوان التطبيق" aria-label="ألوان التطبيق" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.2" r="1"/><circle cx="14.5" cy="7.2" r="1"/></svg></button>
       <button type="button" class="icon-btn" id="btnToggleTheme" title="الوضع الليلي" aria-label="تبديل الوضع الليلي والنهاري">
         <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>
@@ -980,6 +985,14 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
     </div>
   </div>
 </header>
+<div class="pal-pop" id="palPop">
+      <div class="backup-card theme-card">
+        <h4>🎀 ألوان التطبيق</h4>
+        <p class="hint-text">اختار الثيم اللي يعجبك، أو اختار لون مخصص من الدائرة الأخيرة. الاختيار بيتحفظ.</p>
+        <div class="pal-row" id="palRow" role="radiogroup" aria-label="ثيمات الألوان"></div>
+        <div class="pal-custom"><input type="color" id="palCustom" value="#e75480" aria-label="لون مخصص"><span class="hint-text">لون مخصص</span></div>
+      </div>
+</div>
 
 <main>
   <datalist id="studentsList"></datalist>
@@ -1225,19 +1238,13 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
 
     <p class="hint-text backup-last" id="backupLastInfo"></p>
     <div class="backup-grid">
-      <div class="backup-card theme-card">
-        <h4>🎀 ألوان التطبيق</h4>
-        <p class="hint-text">اختاري الثيم اللي يعجبك، أو اختاري لون مخصص من الدائرة الأخيرة. الاختيار بيتحفظ.</p>
-        <div class="pal-row" id="palRow" role="radiogroup" aria-label="ثيمات الألوان"></div>
-        <div class="pal-custom"><input type="color" id="palCustom" value="#e75480" aria-label="لون مخصص"><span class="hint-text">لون مخصص</span></div>
-      </div>
       <div class="backup-card" id="pinCard">
         <h4>🔒 قفل التطبيق</h4>
         <p class="hint-text" id="pinState"></p>
         <input type="password" id="pinNew" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="رقم سري من 4 أرقام" aria-label="الرقم السري">
         <button type="button" id="btnPinSet">تفعيل القفل</button>
         <button type="button" class="secondary" id="btnPinRemove">إلغاء القفل</button>
-        <p class="hint-text">قفل بسيط يمنع من يمسك الموبايل من فتح بيانات الطلاب. مش تشفير كامل. لو نسيتِ الرقم الحل الوحيد مسح بيانات الموقع وتفقدين البيانات، فحمّلي نسخة احتياطية أولًا.</p>
+        <p class="hint-text">قفل بسيط يمنع من يمسك الموبايل من فتح بيانات الطلاب. مش تشفير كامل. لو نسيت الرقم الحل الوحيد مسح بيانات الموقع وتفقد البيانات، فحمّل نسخة احتياطية أولًا.</p>
       </div>
       <div class="backup-card" id="reportCard">
         <h4>📄 تقرير شهري لطالب</h4>
@@ -1360,9 +1367,8 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
       <select id="ptMethod" aria-label="طريقة الحساب"><option value="egypt">الهيئة المصرية العامة للمساحة</option><option value="ummqura">أم القرى</option><option value="mwl">رابطة العالم الإسلامي</option></select>
       <label class="pt-notify"><input type="checkbox" id="ptNotify"> نغمة عند دخول الوقت</label>
       <label class="pt-notify"><input type="checkbox" id="ptPre"> تنبيه قبل الصلاة بـ١٠ دقائق</label>
-      <label class="pt-notify">تعديل المواقيت <input type="number" id="ptOffset" min="-15" max="15" step="1" style="width:68px;min-width:0"> دقيقة</label>
     </div>
-    <p class="hint-text">المواقيت محسوبة على جهازك بدون إنترنت وتقريبية (قد تختلف دقيقة أو دقيقتين عن التقويم الرسمي لبلدك). النغمة تعمل والصفحة مفتوحة فقط.</p>
+    <p class="hint-text" id="ptSource"></p>
   </section>
 
   <section id="adhkarZone" class="panel" role="tabpanel">
@@ -1421,10 +1427,10 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
 </button>
 
 <div class="pin-lock" id="pinLock" role="dialog" aria-label="قفل التطبيق">
-  <h2>تِبيان</h2><p>أدخلي الرقم السري</p>
+  <h2>تِبيان</h2><p>أدخل الرقم السري</p>
   <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
   <div class="pin-pad" id="pinPad"></div>
-  <p class="pin-hint">نسيتِ الرقم؟ مسح بيانات الموقع من إعدادات المتصفح يفتح التطبيق، لكن يمسح البيانات غير المحفوظة في نسخة احتياطية.</p>
+  <p class="pin-hint">نسيت الرقم؟ مسح بيانات الموقع من إعدادات المتصفح يفتح التطبيق، لكن يمسح البيانات غير المحفوظة في نسخة احتياطية.</p>
 </div>
 
 <footer id="saveStatus" role="status">يتم حفظ البيانات تلقائيًا على هذا الجهاز. يُنصح بفتح الملف في متصفح كامل (Chrome / Safari).</footer>
@@ -3567,7 +3573,7 @@ function exportAttendanceCSV() {
 }
 
 const LAST_BACKUP_KEY = 'quran_platform_last_backup_v1';
-const BACKUP_SKIP = ['quran_platform_water_pos_v1', 'quran_platform_last_water_alert_v1', 'quran_platform_water_count_v1', LAST_BACKUP_KEY, 'quran_platform_theme_v1', 'quran_platform_pin_v1'];
+const BACKUP_SKIP = ['quran_platform_water_pos_v1', 'quran_platform_last_water_alert_v1', 'quran_platform_water_count_v1', LAST_BACKUP_KEY, 'quran_platform_theme_v1', 'quran_platform_pin_v1', 'quran_platform_ptcache_v1'];
 
 function collectAppStorage() {
   const out = {};
@@ -4072,18 +4078,61 @@ function ptCompute(loc, mt, y, m, d) {
     isha: at(mt.im ? set + mt.im / 60 : noon + T(mt.i)) };
 }
 
-function ptDay(k) {
-  const loc = ptLoc(), mt = PT_METHODS[ptState.method] || PT_METHODS.egypt;
-  const p = new Intl.DateTimeFormat('en-CA', { timeZone: loc.tz }).format(new Date(Date.now() + k * 864e5)).split('-').map(Number);
-  const r = ptCompute(loc, mt, p[0], p[1], p[2]), o = (ptState.offset || 0) * 60000;
-  if (o) Object.keys(r).forEach(k => { r[k] = new Date(+r[k] + o); });
-  return r;
+const PT_CACHE_KEY = 'quran_platform_ptcache_v1';
+const PT_API_METHOD = { egypt: 5, ummqura: 4, mwl: 3 };
+const PT_KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+let ptCache = {}, ptFetching = false;
+try { ptCache = JSON.parse(safeStorageGet(PT_CACHE_KEY) || '{}') || {}; } catch (e) {}
+function ptYMD(loc, k) { return new Intl.DateTimeFormat('en-CA', { timeZone: loc.tz }).format(new Date(Date.now() + k * 864e5)).split('-').map(Number); }
+function ptCacheKey(loc, p) { return loc.lat.toFixed(3) + ',' + loc.lng.toFixed(3) + '|' + ptState.method + '|' + p.join('-'); }
+function ptLocalToDate(y, m, d, hh, mm, tz) {
+  const off = t => {
+    const q = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(t)).forEach(x => { q[x.type] = +x.value; });
+    return Date.UTC(q.year, q.month - 1, q.day, q.hour, q.minute) - Math.floor(t / 60000) * 60000;
+  };
+  const g = Date.UTC(y, m - 1, d, hh, mm); let t = g - off(g); t = g - off(t);
+  return new Date(t);
 }
+function ptDay(k) {
+  const loc = ptLoc(), mt = PT_METHODS[ptState.method] || PT_METHODS.egypt, p = ptYMD(loc, k), hit = ptCache[ptCacheKey(loc, p)];
+  if (hit) { const r = {}; PT_KEYS.forEach(n => { r[n] = new Date(hit[n]); }); return r; }
+  return ptCompute(loc, mt, p[0], p[1], p[2]);
+}
+function ptSourceUpdate() {
+  const el = document.getElementById('ptSource'); if (!el) return;
+  const loc = ptLoc(), online = !!ptCache[ptCacheKey(loc, ptYMD(loc, 0))];
+  el.textContent = online ? '🌐 المواقيت محدّثة من الإنترنت حسب طريقة الحساب المختارة، وبتتحفظ للاستخدام بدون إنترنت.' : '📱 المواقيت محسوبة على جهازك بدون إنترنت (تقريبية). لما يتوفر إنترنت بتتحدّث تلقائيًا.';
+}
+async function ptFetchOnline() {
+  if (ptFetching || !navigator.onLine) { ptSourceUpdate(); return; }
+  ptFetching = true;
+  const loc = ptLoc(); let changed = false;
+  try {
+    for (const k of [-1, 0, 1]) {
+      const p = ptYMD(loc, k), key = ptCacheKey(loc, p);
+      if (ptCache[key]) continue;
+      const url = 'https://api.aladhan.com/v1/timings/' + String(p[2]).padStart(2, '0') + '-' + String(p[1]).padStart(2, '0') + '-' + p[0] + '?latitude=' + loc.lat + '&longitude=' + loc.lng + '&method=' + (PT_API_METHOD[ptState.method] || 5);
+      const j = await (await fetch(url)).json(), t = j.data.timings, tz = (j.data.meta && j.data.meta.timezone) || loc.tz;
+      const at = n => { const m = /(\d{1,2}):(\d{2})/.exec(t[n]); return ptLocalToDate(p[0], p[1], p[2], +m[1], +m[2], tz).toISOString(); };
+      ptCache[key] = { fajr: at('Fajr'), sunrise: at('Sunrise'), dhuhr: at('Dhuhr'), asr: at('Asr'), maghrib: at('Maghrib'), isha: at('Isha') };
+      changed = true;
+    }
+  } catch (e) {}
+  ptFetching = false;
+  if (changed) {
+    const keys = Object.keys(ptCache); keys.slice(0, Math.max(0, keys.length - 15)).forEach(x => delete ptCache[x]);
+    safeStorageSet(PT_CACHE_KEY, JSON.stringify(ptCache)); ptDays = null; ptTick();
+  }
+  ptSourceUpdate();
+}
+window.addEventListener('online', () => { ptDays = null; ptTick(); });
 
 const ptAr = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const ptFmt = d => new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: ptLoc().tz }).format(d);
 
 function ptBuild() {
+  ptFetchOnline();
   ptDays = { y: ptDay(-1), t: ptDay(0), n: ptDay(1) };
   ptBuiltDay = new Intl.DateTimeFormat('en-CA', { timeZone: ptLoc().tz }).format(new Date());
   document.getElementById('ptList').innerHTML = PT_ROWS.map(([k, n]) =>
@@ -4137,7 +4186,6 @@ function ptFillCities() {
   document.getElementById('ptMethod').value = ptState.method;
   document.getElementById('ptNotify').checked = !!ptState.notify;
   document.getElementById('ptPre').checked = !!ptState.pre;
-  document.getElementById('ptOffset').value = ptState.offset || 0;
 }
 function initPrayerTimes() {
   ptFillCities();
@@ -4145,7 +4193,6 @@ function initPrayerTimes() {
   document.getElementById('ptMethod').addEventListener('change', e => { ptState.method = e.target.value; ptSave(); });
   document.getElementById('ptNotify').addEventListener('change', e => { ptState.notify = e.target.checked; ptSave(); if (e.target.checked) playWaterChime(); });
   document.getElementById('ptPre').addEventListener('change', e => { ptState.pre = e.target.checked; ptSave(); });
-  document.getElementById('ptOffset').addEventListener('change', e => { ptState.offset = Math.max(-15, Math.min(15, parseInt(e.target.value, 10) || 0)); ptSave(); });
   document.getElementById('ptGeo').addEventListener('click', () => {
     if (!navigator.geolocation) { showToast('المتصفح لا يدعم تحديد الموقع'); return; }
     navigator.geolocation.getCurrentPosition(pos => {
@@ -4298,14 +4345,14 @@ function initPinLock() {
   });
   document.getElementById('btnPinSet')?.addEventListener('click', () => {
     const inp = document.getElementById('pinNew'), v = inp.value.trim();
-    if (!/^\d{4}$/.test(v)) { showToast('اكتبي 4 أرقام فقط'); return; }
-    if (pinRead()) { const cur = prompt('أدخلي الرقم السري الحالي'); if (cur === null) return; if (!pinCheck(cur.trim())) { showToast('الرقم الحالي غير صحيح'); return; } }
+    if (!/^\d{4}$/.test(v)) { showToast('اكتب 4 أرقام فقط'); return; }
+    if (pinRead()) { const cur = prompt('أدخل الرقم السري الحالي'); if (cur === null) return; if (!pinCheck(cur.trim())) { showToast('الرقم الحالي غير صحيح'); return; } }
     const s = Math.random().toString(36).slice(2, 10);
     safeStorageSet(PIN_KEY, JSON.stringify({ s, h: pinHash(s + v) }));
     inp.value = ''; pinSetState(); showToast('تم حفظ الرقم السري');
   });
   document.getElementById('btnPinRemove')?.addEventListener('click', () => {
-    const cur = prompt('أدخلي الرقم السري لإلغاء القفل');
+    const cur = prompt('أدخل الرقم السري لإلغاء القفل');
     if (cur === null) return;
     if (!pinCheck(cur.trim())) { showToast('الرقم غير صحيح'); return; }
     safeStorageSet(PIN_KEY, ''); pinSetState(); showToast('تم إلغاء القفل');
@@ -4315,6 +4362,14 @@ function initPinLock() {
 }
 initPinLock();
 
+(function () {
+  const btn = document.getElementById('btnPalette'), pop = document.getElementById('palPop');
+  if (!btn || !pop) return;
+  const set = o => { pop.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+  btn.addEventListener('click', e => { e.stopPropagation(); set(!pop.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!pop.contains(e.target) && !btn.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 </script>
