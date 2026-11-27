@@ -1413,6 +1413,14 @@ body.night-mode .tj-ikhfa{color:#c084fc}
       </select>
       <button type="button" class="secondary" id="ptTestAdhan">🔊 تجربة الأذان</button>
       <label class="pt-notify"><input type="checkbox" id="ptPre"> تنبيه قبل الصلاة بـ١٠ دقائق</label>
+    <div class="toolbar pt-per-prayer" id="ptPerPrayerBox" aria-label="تنبيه كل صلاة">
+      <span class="hint-text">تنبيه الصلوات:</span>
+      <label class="pt-notify"><input type="checkbox" data-pt-key="fajr"> الفجر</label>
+      <label class="pt-notify"><input type="checkbox" data-pt-key="dhuhr"> الظهر</label>
+      <label class="pt-notify"><input type="checkbox" data-pt-key="asr"> العصر</label>
+      <label class="pt-notify"><input type="checkbox" data-pt-key="maghrib"> المغرب</label>
+      <label class="pt-notify"><input type="checkbox" data-pt-key="isha"> العشاء</label>
+    </div>
     </div>
     <audio id="ptAdhanAudio" preload="none"></audio>
     <p class="hint-text" id="ptSource"></p>
@@ -1451,6 +1459,10 @@ body.night-mode .tj-ikhfa{color:#c084fc}
 
     <div class="adhkar-progress" id="adhkarProgress"></div>
     <div class="adhkar-grid" id="adhkarCardsGrid"></div>
+        <div class="toolbar" id="morningAdhkarBox" style="margin-top:12px">
+      <label class="pt-notify"><input type="checkbox" id="morningRemEnabled"> تنبيه أذكار الصباح من التطبيق</label>
+      <label class="hint-text">الوقت: <input type="time" id="morningRemTime" value="07:00" aria-label="وقت أذكار الصباح"></label>
+    </div>
     <p class="hint-text">أذكار محفوظة تلقائيًا على جهازك.</p>
   </section>
 
@@ -1536,6 +1548,21 @@ body.night-mode .tj-ikhfa{color:#c084fc}
     </div>
     <div class="water-modal-actions">
       <button type="button" id="waterDrinkNowBtn">＋ تسجيل كوب الآن</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="water-modal-backdrop" id="appAlertBackdrop" role="dialog" aria-modal="true" aria-labelledby="appAlertTitle">
+  <div class="water-modal">
+    <div class="water-modal-top">
+      <h3 id="appAlertTitle">🔔 إشعار تِبيان</h3>
+      <button type="button" class="water-close-btn" id="appAlertClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="appAlertBody" style="font-size:15px;font-weight:700;line-height:1.7;margin-bottom:14px"></div>
+    <div class="water-modal-actions">
+      <button type="button" id="appAlertActionBtn">فتح القسم</button>
+      <button type="button" class="secondary" id="appAlertDismissBtn">إغلاق</button>
     </div>
   </div>
 </div>
@@ -4643,9 +4670,104 @@ function ptTick() {
   const justEntered = now - +prev[1] < 2500 && now >= +prev[1] && ptLastNotified !== +prev[1];
   if (justEntered) {
     ptLastNotified = +prev[1];
-    if (ptState.notify) { playAdhanSound(false); showToast('حان الآن موعد صلاة ' + name(prev[0]) + ' 🕌'); }
+    const prayerAllowed = ptPrayerEnabled(prev[0]);
+    if (ptState.notify && prayerAllowed) {
+      playAdhanSound(false);
+      triggerInAppAlert('🕌 موعد الصلاة', 'حان الآن موعد صلاة ' + name(prev[0]), 'prayerTimes', 'الذهاب للصلاة');
+    }
   }
 }
+
+function ptPrayerEnabled(k) {
+  if (!ptState.prayers || typeof ptState.prayers !== 'object') return true;
+  if (Object.prototype.hasOwnProperty.call(ptState.prayers, k)) return !!ptState.prayers[k];
+  return true;
+}
+
+let alertTargetTab = null;
+function triggerInAppAlert(title, message, targetTab, actionLabel) {
+  const bd = document.getElementById('appAlertBackdrop');
+  const tEl = document.getElementById('appAlertTitle');
+  const bEl = document.getElementById('appAlertBody');
+  const aBtn = document.getElementById('appAlertActionBtn');
+  if (tEl) tEl.textContent = title || '🔔 إشعار تِبيان';
+  if (bEl) bEl.textContent = message || '';
+  alertTargetTab = targetTab || null;
+  if (aBtn) {
+    aBtn.textContent = actionLabel || 'فتح القسم';
+    aBtn.style.display = alertTargetTab ? '' : 'none';
+  }
+  showToast(message || title);
+  if (bd) bd.classList.add('open');
+}
+
+(function initInAppAlertAndMorningAdhkar() {
+  const bd = document.getElementById('appAlertBackdrop');
+  const closeFn = () => bd && bd.classList.remove('open');
+  document.getElementById('appAlertClose')?.addEventListener('click', closeFn);
+  document.getElementById('appAlertDismissBtn')?.addEventListener('click', closeFn);
+  bd?.addEventListener('click', e => { if (e.target.id === 'appAlertBackdrop') closeFn(); });
+  document.getElementById('appAlertActionBtn')?.addEventListener('click', () => {
+    const tab = alertTargetTab;
+    closeFn();
+    if (tab) {
+      document.querySelector('.seg-tab[data-tab="' + tab + '"]')?.click();
+    }
+  });
+
+  // ربط أزرار تنبيه كل صلاة
+  if (!ptState.prayers) ptState.prayers = { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true };
+  document.querySelectorAll('#ptPerPrayerBox input[data-pt-key]').forEach(cb => {
+    const k = cb.dataset.ptKey;
+    cb.checked = ptPrayerEnabled(k);
+    cb.addEventListener('change', () => {
+      if (!ptState.prayers) ptState.prayers = {};
+      ptState.prayers[k] = cb.checked;
+      ptSave();
+    });
+  });
+
+  // إعداد وقت أذكار الصباح وإشعارها من التطبيق
+  const MORN_KEY = 'quran_platform_morning_adhkar_v1';
+  const MORN_FIRED_KEY = 'quran_platform_morning_adhkar_fired_v1';
+  let mCfg = { enabled: false, time: '07:00' };
+  try { mCfg = Object.assign(mCfg, JSON.parse(safeStorageGet(MORN_KEY) || '{}')); } catch (e) {}
+  const mChk = document.getElementById('morningRemEnabled');
+  const mInp = document.getElementById('morningRemTime');
+  if (mChk) mChk.checked = !!mCfg.enabled;
+  if (mInp) mInp.value = mCfg.time || '07:00';
+  const saveMCfg = () => {
+    mCfg = { enabled: !!(mChk && mChk.checked), time: (mInp && mInp.value) || '07:00' };
+    safeStorageSet(MORN_KEY, JSON.stringify(mCfg));
+  };
+  mChk?.addEventListener('change', () => {
+    saveMCfg();
+    if (mChk.checked) showToast('تم تفعيل تنبيه أذكار الصباح الساعة ' + (mCfg.time || '07:00'));
+  });
+  mInp?.addEventListener('change', () => {
+    saveMCfg();
+    showToast('تم حفظ وقت أذكار الصباح (' + (mCfg.time || '07:00') + ')');
+  });
+
+  function checkMorningAdhkarAlert() {
+    if (!mCfg.enabled) return;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const curHM = hh + ':' + mm;
+    const targetHM = mCfg.time || '07:00';
+    const dayStr = now.toLocaleDateString('en-CA');
+    const firedTag = dayStr + '@' + targetHM;
+    if (curHM === targetHM && safeStorageGet(MORN_FIRED_KEY) !== firedTag) {
+      safeStorageSet(MORN_FIRED_KEY, firedTag);
+      playWaterChime();
+      triggerInAppAlert('🌅 أذكار الصباح', 'حان وقت أذكار الصباح (' + targetHM + ')', 'adhkarZone', 'فتح الأذكار');
+    }
+  }
+
+  checkMorningAdhkarAlert();
+  setInterval(checkMorningAdhkarAlert, 15000);
+})();
 
 const ADHAN_SOURCES = {
   makkah: [
