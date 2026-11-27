@@ -1198,10 +1198,12 @@ input:focus, select:focus, textarea:focus{
   min-width:0;
 }
 .brand-verse{
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-  max-width:44vw;
+  overflow:visible;
+  text-overflow:clip;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  max-width:none;
 }
 .seg-nav{
   display:flex;
@@ -1332,8 +1334,9 @@ body.night-mode th:first-child, body.night-mode td:first-child{
 /* 6. ضبط الاستجابة للشاشات الصغيرة دون زحام */
 @media (max-width:560px){
   .brand-verse{
-    max-width:34vw;
-    font-size:12px;
+    max-width:none;
+    font-size:12.5px;
+    line-height:1.5;
   }
   .adhkar-grid{
     grid-template-columns:1fr;
