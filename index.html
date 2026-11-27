@@ -1404,9 +1404,17 @@ body.night-mode .tj-ikhfa{color:#c084fc}
       <select id="ptCity" aria-label="المدينة"></select>
       <button type="button" class="secondary" id="ptGeo">📍 موقعي</button>
       <select id="ptMethod" aria-label="طريقة الحساب"><option value="egypt">الهيئة المصرية العامة للمساحة</option><option value="ummqura">أم القرى</option><option value="mwl">رابطة العالم الإسلامي</option></select>
-      <label class="pt-notify"><input type="checkbox" id="ptNotify"> نغمة عند دخول الوقت</label>
+      <label class="pt-notify"><input type="checkbox" id="ptNotify"> تشغيل الأذان عند دخول الوقت</label>
+      <select id="ptAdhanVoice" aria-label="صوت الأذان">
+        <option value="makkah">أذان الحرم المكي</option>
+        <option value="madinah">أذان المسجد النبوي</option>
+        <option value="egypt">أذان مصري (الشيخ محمد رفعت)</option>
+        <option value="chime">نغمة تنبيه هادئة</option>
+      </select>
+      <button type="button" class="secondary" id="ptTestAdhan">🔊 تجربة الأذان</button>
       <label class="pt-notify"><input type="checkbox" id="ptPre"> تنبيه قبل الصلاة بـ١٠ دقائق</label>
     </div>
+    <audio id="ptAdhanAudio" preload="none"></audio>
     <p class="hint-text" id="ptSource"></p>
   </section>
 
@@ -4512,7 +4520,7 @@ const PT_CITIES = {
 };
 const PT_METHODS = { egypt: { f: 19.5, i: 17.5 }, ummqura: { f: 18.5, im: 90 }, mwl: { f: 18, i: 17 } };
 const PT_ROWS = [['fajr', 'الفجر'], ['sunrise', 'الشروق'], ['dhuhr', 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
-let ptState = { city: 'cairo', method: 'egypt', notify: false, geo: null };
+let ptState = { city: 'cairo', method: 'egypt', notify: false, adhan: 'makkah', geo: null };
 try { ptState = Object.assign(ptState, JSON.parse(safeStorageGet(PT_KEY) || '{}')); } catch (e) {}
 let ptBuiltDay = '', ptDays = null, ptLastNotified = 0, ptPreNotified = 0;
 
@@ -4632,11 +4640,72 @@ function ptTick() {
     ptPreNotified = +next[1];
     playWaterChime(); showToast('باقي ١٠ دقائق على صلاة ' + name(next[0]));
   }
-  const justEntered = now - +prev[1] < 1500 && now >= +prev[1] && ptLastNotified !== +prev[1];
+  const justEntered = now - +prev[1] < 2500 && now >= +prev[1] && ptLastNotified !== +prev[1];
   if (justEntered) {
     ptLastNotified = +prev[1];
-    if (ptState.notify) { playWaterChime(); showToast('حان الآن موعد صلاة ' + name(prev[0]) + ' 🕌'); }
+    if (ptState.notify) { playAdhanSound(false); showToast('حان الآن موعد صلاة ' + name(prev[0]) + ' 🕌'); }
   }
+}
+
+const ADHAN_SOURCES = {
+  makkah: [
+    'https://www.islamcan.com/audio/adhan/azan1.mp3',
+    'https://media.sd.ultralinks.org/adhan/makkah.mp3'
+  ],
+  madinah: [
+    'https://www.islamcan.com/audio/adhan/azan2.mp3',
+    'https://www.islamcan.com/audio/adhan/azan1.mp3'
+  ],
+  egypt: [
+    'https://www.islamcan.com/audio/adhan/azan15.mp3',
+    'https://www.islamcan.com/audio/adhan/azan1.mp3'
+  ]
+};
+
+function updateAdhanTestBtn(playing) {
+  const btn = document.getElementById('ptTestAdhan');
+  if (!btn) return;
+  btn.textContent = playing ? '⏹ إيقاف الأذان' : '🔊 تجربة الأذان';
+}
+
+function stopAdhanSound() {
+  const aud = document.getElementById('ptAdhanAudio');
+  if (aud) {
+    aud.pause();
+    aud.currentTime = 0;
+  }
+  updateAdhanTestBtn(false);
+}
+
+function playAdhanSound(isTest = false) {
+  const voice = ptState.adhan || 'makkah';
+  const aud = document.getElementById('ptAdhanAudio');
+  if (voice === 'chime' || !aud) {
+    playWaterChime();
+    if (isTest) showToast('تم تشغيل نغمة التنبيه');
+    return;
+  }
+  if (isTest && !aud.paused) {
+    stopAdhanSound();
+    return;
+  }
+  const urls = ADHAN_SOURCES[voice] || ADHAN_SOURCES.makkah;
+  let idx = 0;
+  const tryPlay = () => {
+    if (idx >= urls.length) {
+      updateAdhanTestBtn(false);
+      playWaterChime();
+      showToast('تعذّر تحميل ملف الأذان حاليًا، تم تشغيل نغمة بديلة');
+      return;
+    }
+    aud.src = urls[idx++];
+    aud.currentTime = 0;
+    updateAdhanTestBtn(true);
+    aud.play().catch(() => tryPlay());
+  };
+  aud.onended = () => updateAdhanTestBtn(false);
+  aud.onerror = () => tryPlay();
+  tryPlay();
 }
 
 function ptSave() { safeStorageSet(PT_KEY, JSON.stringify(ptState)); ptDays = null; ptFillCities(); ptTick(); }
@@ -4647,13 +4716,17 @@ function ptFillCities() {
   sel.innerHTML = html; sel.value = (ptState.city === 'geo' && !ptState.geo) ? 'cairo' : ptState.city;
   document.getElementById('ptMethod').value = ptState.method;
   document.getElementById('ptNotify').checked = !!ptState.notify;
+  const av = document.getElementById('ptAdhanVoice');
+  if (av) av.value = ptState.adhan || 'makkah';
   document.getElementById('ptPre').checked = !!ptState.pre;
 }
 function initPrayerTimes() {
   ptFillCities();
   document.getElementById('ptCity').addEventListener('change', e => { ptState.city = e.target.value; ptSave(); });
   document.getElementById('ptMethod').addEventListener('change', e => { ptState.method = e.target.value; ptSave(); });
-  document.getElementById('ptNotify').addEventListener('change', e => { ptState.notify = e.target.checked; ptSave(); if (e.target.checked) playWaterChime(); });
+  document.getElementById('ptNotify').addEventListener('change', e => { ptState.notify = e.target.checked; ptSave(); if (e.target.checked) showToast('تم تفعيل الأذان عند دخول وقت الصلاة'); });
+  document.getElementById('ptAdhanVoice')?.addEventListener('change', e => { ptState.adhan = e.target.value; stopAdhanSound(); ptSave(); });
+  document.getElementById('ptTestAdhan')?.addEventListener('click', () => playAdhanSound(true));
   document.getElementById('ptPre').addEventListener('change', e => { ptState.pre = e.target.checked; ptSave(); });
   document.getElementById('ptGeo').addEventListener('click', () => {
     if (!navigator.geolocation) { showToast('المتصفح لا يدعم تحديد الموقع'); return; }
