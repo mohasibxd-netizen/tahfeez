@@ -1551,6 +1551,7 @@ button:active:not(:disabled){transform:scale(.97)}
   background:var(--surface);border-radius:24px 24px 0 0;border:1px solid var(--border);box-shadow:0 -10px 30px rgba(0,0,0,.18);animation:tibIn .22s ease both}
 .bn-sheet-title{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:12px;padding-inline:4px}
 .bn-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){#recitationPlan .tablewrap{overflow:visible}#recitationPlan table{display:block;min-width:0!important;width:100%!important}#recitationPlan thead{display:none}#recitationPlan tbody,#recitationPlan tr,#recitationPlan td{display:block;width:100%!important;min-width:0!important;max-width:100%!important;position:static!important;left:auto!important;right:auto!important;box-sizing:border-box}#recitationPlan tr{border:1px solid var(--border-strong,#ccc);border-radius:16px;padding:10px;margin:10px 0;background:var(--surface-2)}#recitationPlan td{border:0!important;padding:4px 0!important}#recitationPlan td input,#recitationPlan td select{max-width:100%}}
 .bn-more-item{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:14px;border-radius:16px;background:var(--surface-2);
   color:var(--text);border:1px solid var(--border);box-shadow:none;font-size:14px;font-weight:700}
 .bn-more-item svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1741,6 +1742,8 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="studentsOverview"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.3.2 3.8 1.7 4.2 4"/></svg>الطلاب</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg>النقاط</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M5 20.5h14M6.5 20.5v-6.2a5.5 5.5 0 0 1 11 0v6.2M10.6 20.5v-3a1.4 1.4 0 0 1 2.8 0v3"/></svg>الصلاة</button>
+    <button class="seg-tab" role="tab" aria-selected="false" data-tab="curriculaZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M9 8h6M9 12h6"/></svg>المناهج</button>
+    <button class="seg-tab" role="tab" aria-selected="false" data-tab="teacherZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg>المعلم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg>الأذكار</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg>المصحف</button>
   </nav>
@@ -1764,7 +1767,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 
     <div class="hm-grid">
       <div class="hm-card hm-mini">
-        <div class="hm-card-head"><span class="hm-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>أذكار المساء</span></div>
+        <div class="hm-card-head"><span class="hm-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span id="hmAdhkarTitle">أذكار المساء</span></span></div>
         <div class="hm-mini-val" id="hmAdhkarVal">—</div>
         <button type="button" class="secondary hm-mini-btn" id="hmAdhkarBtn">ابدأ الأذكار</button>
       </div>
@@ -2176,6 +2179,18 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     <p class="hint-text" id="ptSource"></p>
   </section>
 
+  <section id="curriculaZone" class="panel" role="tabpanel">
+    <h2>المناهج</h2>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="cuTabs"></div>
+    <select id="cuStudent" style="width:100%;margin-bottom:10px"></select>
+    <div id="cuBody"></div>
+  </section>
+
+  <section id="teacherZone" class="panel" role="tabpanel">
+    <h2>المعلم</h2>
+    <div id="teacherBody"></div>
+  </section>
+
   <section id="adhkarZone" class="panel" role="tabpanel">
     <div class="panel-top">
       <h2>📿 الأذكار (قسم مستقل)</h2>
@@ -2274,7 +2289,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <div class="bn-backdrop" id="bnBackdrop" hidden></div>
 <div class="bn-sheet" id="bnSheet" role="dialog" aria-label="المزيد" hidden>
   <div class="bn-sheet-title">المزيد</div>
-  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg><span>النقاط والألعاب</span></button><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M5 20.5h14M6.5 20.5v-6.2a5.5 5.5 0 0 1 11 0v6.2M10.6 20.5v-3a1.4 1.4 0 0 1 2.8 0v3"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>الأذكار</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button><button type="button" class="bn-more-item" data-go="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg><span>المحذوفات</span></button></div>
+  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg><span>النقاط والألعاب</span></button><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M5 20.5h14M6.5 20.5v-6.2a5.5 5.5 0 0 1 11 0v6.2M10.6 20.5v-3a1.4 1.4 0 0 1 2.8 0v3"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="curriculaZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M9 8h6M9 12h6"/></svg><span>المناهج</span></button><button type="button" class="bn-more-item" data-go="teacherZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg><span>المعلم</span></button><button type="button" class="bn-more-item" data-go="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>الأذكار</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button><button type="button" class="bn-more-item" data-go="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg><span>المحذوفات</span></button></div>
 </div>
 <nav class="bottom-nav" id="bottomNav" aria-label="التنقل السفلي"><button type="button" class="bn-item active" data-go="homeScreen" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button><button type="button" class="bn-item" data-go="appointments" aria-label="المواعيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>المواعيد</span></button><button type="button" class="bn-item" data-go="recitationPlan" aria-label="التسميع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg><span>التسميع</span></button><button type="button" class="bn-item" data-go="studentsOverview" aria-label="الطلاب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.3.2 3.8 1.7 4.2 4"/></svg><span>الطلاب</span></button><button type="button" class="bn-item" id="bnMore" aria-haspopup="dialog" aria-expanded="false" aria-label="المزيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>المزيد</span><i class="bn-dot" hidden></i></button></nav>
 
@@ -6545,6 +6560,7 @@ svg.tibyan-empty-icon {
 </style></head><body>
 <h1>تقرير الطالب: ${E(name)}</h1><div class="sub">${E(monthLabel)}</div>
 <div class="box"><div>مواعيد الشهر<b>${appts.length}</b></div><div>مرات التسميع<b>${heard}</b> <small>من ${plans.length}</small></div><div>أيام الغياب<b>${absDates.size}</b></div><div>متوسط الحفظ<b>${avg(6)}</b></div><div>متوسط التجويد<b>${avg(7)}</b></div></div>
+${window.cuReportHtml ? window.cuReportHtml(name) : ''}
 <table><thead><tr><th>التاريخ</th><th>المقرر</th><th>الحالة</th><th>الإتقان</th><th>الحفظ</th><th>التجويد</th></tr></thead><tbody>${rows}</tbody></table>
 <div class="abs">${absDates.size ? 'أيام الغياب: ' + [...absDates].sort().map(E).join('، ') : ''}</div>
 <button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></body></html>`;
@@ -7268,10 +7284,21 @@ function renderHomeToday() {
     return '<div class="hm-row"><span class="hm-time">' + escapeHTML(time) + '</span><span class="hm-name">' + escapeHTML(se.name) + '</span><span class="hm-st ' + cls + '">' + escapeHTML(label) + '</span></div>';
   }).join('') + (sessions.length > MAX ? '<div class="hm-more">+ ' + toArNum(sessions.length - MAX) + ' مواعيد أخرى</div>' : '');
 }
+function adhkarCatNow() {
+  let nx = null; try { nx = hmNextPrayer(); } catch (e) {}
+  const k = nx && nx.key, h = new Date().getHours();
+  const morning = () => { const l = readAdhkarList().filter(x => x.category === 'الصباح' && x.target > 0); return l.length && l.some(x => x.count < x.target); };
+  if (k === 'dhuhr') return 'الصباح';
+  if (k === 'asr') return morning() ? 'الصباح' : 'المساء';
+  if (k) return 'المساء';
+  return h >= 4 && h < 15 ? 'الصباح' : 'المساء';
+}
 function renderHomeWidgets() {
   const ad = document.getElementById('hmAdhkarVal');
   if (ad) {
-    const l = readAdhkarList().filter(x => x.category === 'المساء' && x.target > 0);
+    const cat = adhkarCatNow();
+    const tt = document.getElementById('hmAdhkarTitle'); if (tt) tt.textContent = 'أذكار ' + cat;
+    const l = readAdhkarList().filter(x => x.category === cat && x.target > 0);
     const done = l.filter(x => x.count >= x.target).length;
     ad.textContent = !l.length ? '—' : done === 0 ? 'لم تبدأ بعد' : done >= l.length ? 'تم بحمد الله' : toArNum(done) + ' من ' + toArNum(l.length);
   }
@@ -7289,7 +7316,7 @@ function renderHome() { renderHomePrayer(); renderHomeToday(); renderHomeWidgets
   hero?.addEventListener('click', () => goTab('prayerTimes'));
   hero?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTab('prayerTimes'); } });
   document.getElementById('hmAll')?.addEventListener('click', () => goTab('dailySchedule'));
-  document.getElementById('hmAdhkarBtn')?.addEventListener('click', () => { goTab('adhkarZone'); try { setDhikrCategory('المساء'); } catch (e) {} });
+  document.getElementById('hmAdhkarBtn')?.addEventListener('click', () => { goTab('adhkarZone'); try { setDhikrCategory(adhkarCatNow()); } catch (e) {} });
   document.getElementById('hmWaterBtn')?.addEventListener('click', () => { recordWaterDrink(null); renderHomeWidgets(); });
   document.getElementById('hmAddStudent')?.addEventListener('click', () => openAddStudentDialog());
   document.getElementById('hmAbsent')?.addEventListener('click', () => { goTab('attendance'); setTimeout(() => document.getElementById('quickAbsentName')?.focus(), 250); });
@@ -7660,6 +7687,7 @@ function pxGamesView(stu) {
       '<button type="button" class="gm-tile" data-gm="mem">' + gmIcons.mem + '<b>لعبة الذاكرة</b><span>طابق اسم السورة برقمها</span></button>' +
       '<button type="button" class="gm-tile" data-gm="ord">' + gmIcons.ord + '<b>رتّب السور</b><span>رتّب ٤ سور حسب ترتيبها في المصحف</span></button>' +
       '<button type="button" class="gm-tile" data-gm="hl">' + gmIcons.hl + '<b>أيهما أكثر آيات؟</b><span>سلسلة صح متتالية، ٥ تكسب</span></button>' +
+      '<button type="button" class="gm-tile" data-gm="duel">' + gmIcons.hl + '<b>تحدي العجلة</b><span>طالبين، ٥ لفّات لكل واحد</span></button>' +
       '<button type="button" class="gm-tile" data-gm="scr">' + gmIcons.scr + '<b>حروف مبعثرة</b><span>ركّب اسم السورة من حروفها</span></button>' +
       '<button type="button" class="gm-tile" data-gm="team">' + gmIcons.team + '<b>سباق الفرق</b><span>لوحة نقاط لفريقين في الحلقة</span></button>' +
       '<button type="button" class="gm-tile wide" data-gm="pick">' + gmIcons.pick + '<b>مين الدور عليه؟</b><span>اختيار عشوائي لطالب من الحلقة (قارئ اليوم)</span></button></div>' +
@@ -7701,10 +7729,18 @@ function pxGamesView(stu) {
     return back + '<span class="px-badge">جولة ' + toArNum(g.i + 1) + ' من ' + toArNum(g.rounds.length) + ' · الصح ' + toArNum(g.score) + '</span></div><div class="px-bar"><i style="width:' + Math.round(g.i / g.rounds.length * 100) + '%"></i></div><p class="gm-q">اضغط السور من الأولى في المصحف للأخيرة</p><div class="gm-opts">' +
       r.items.map(x => '<button type="button" class="gm-opt' + (g.done.includes(x[0]) ? ' right' : g.bad === x[0] ? ' wrong' : '') + '" data-ord="' + x[0] + '"' + (g.done.includes(x[0]) || g.lock ? ' disabled' : '') + '>' + escapeHTML(x[1]) + (g.lock ? ' <small>(' + toArNum(x[0]) + ')</small>' : '') + '</button>').join('') + '</div>';
   }
+  if (m === 'duel') return gmDuelHtml(back, stu);
+  if (m === 'setup') {
+    const cf = pxG.cfg = pxG.cfg || { t: 10 }, names = allStudentNames();
+    return back + '<span class="px-badge">قبل ما نبدأ</span></div><p class="gm-q">مين يبدأ؟</p><div class="gm-opts">' +
+      (names.length ? names.map(n => '<button type="button" class="gm-opt' + (pxG.stu === n ? ' right' : '') + '" data-gfirst="' + escapeHTML(n) + '">' + escapeHTML(n) + '</button>').join('') : '<p class="px-empty">أضف طلابًا أولًا</p>') +
+      '</div><p class="gm-q">وقت السؤال</p><div class="gm-opts">' + [5, 10, 15, 0].map(t => '<button type="button" class="gm-opt' + (cf.t === t ? ' right' : '') + '" data-gtime="' + t + '">' + (t ? toArNum(t) + ' ثانية' : 'بدون وقت') + '</button>').join('') +
+      '</div><button type="button" id="gmGoStart">ابدأ</button>';
+  }
   if (m === 'hl') {
     const g = pxG.hl;
-    if (g.over) { const win = g.streak >= 5; return back + '<span class="px-badge info">انتهت</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.streak) + '</div><div class="px-sub">إجابات صح متتالية' + (g.last ? ' · ' + escapeHTML(g.last) : '') + '</div></div>' + (win ? gmAwardBtn(stu, 'أيهما أكثر آيات') : '') + '<button type="button" class="secondary" data-gm="hl">العب تاني</button>'; }
-    return back + '<span class="px-badge">السلسلة ' + toArNum(g.streak) + ' (الهدف ٥)</span></div><p class="gm-q">أيهما أكثر آيات؟</p><div class="gm-opts">' +
+    if (g.over && !g.show) { const win = g.streak >= 5; return back + '<span class="px-badge info">انتهت</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.streak) + '</div><div class="px-sub">إجابات صح متتالية' + (g.last ? ' · ' + escapeHTML(g.last) : '') + '</div></div>' + (win ? gmAwardBtn(stu, 'أيهما أكثر آيات') : '') + '<button type="button" class="secondary" data-gm="hl">العب تاني</button>'; }
+    return back + '<span class="px-badge">السلسلة ' + toArNum(g.streak) + ' · ٥ تكسب مكافأة</span></div><p class="gm-q">أيهما أكثر آيات؟</p><div class="gm-opts">' +
       g.pair.map((x, i) => '<button type="button" class="gm-opt' + (g.show ? (x[2] === Math.max(g.pair[0][2], g.pair[1][2]) ? ' right' : ' wrong') : '') + '" data-hl="' + i + '"' + (g.show ? ' disabled' : '') + '>' + escapeHTML(x[1]) + (g.show ? '<br><small>' + toArNum(x[2]) + ' آية</small>' : '') + '</button>').join('') + '</div>';
   }
   if (m === 'scr') {
@@ -7733,6 +7769,7 @@ function gmStart(mode) {
     const rounds = []; for (let k = 0; k < 5; k++) rounds.push({ items: gmShuffle(gmShuffle(ALL_114_SURAHS).slice(0, 4)) });
     pxG.ord = { rounds, i: 0, score: 0, done: [], bad: null, lock: false };
   }
+  if (mode === 'duel') { pxG.duel = { a: '', b: '', sa: 0, sb: 0, n: 0, turn: 0, cur: null, spin: false, phase: 'pick' }; }
   if (mode === 'hl') { pxG.hl = { streak: 0, over: false, show: false, last: '', pair: gmPair() }; }
   if (mode === 'scr') {
     const pool = gmShuffle(ALL_114_SURAHS.filter(x => !x[1].includes(' ') && x[1].length >= 4 && x[1].length <= 7)).slice(0, 5);
@@ -7791,7 +7828,7 @@ function gmHL(i) {
   if (win) g.streak++; else { g.over = true; g.last = ''; }
   if (win && g.streak >= 10) { g.over = true; g.last = 'خلصتها'; }
   renderPoints();
-  setTimeout(() => { if (pxG.mode !== 'hl') return; g.show = false; if (!g.over) g.pair = gmPair(); renderPoints(); }, 1000);
+  setTimeout(() => { if (pxG.mode !== 'hl') return; g.show = false; if (!g.over) g.pair = gmPair(); renderPoints(); }, 1700);
 }
 function gmLet(k) {
   const g = pxG.scr, w = g.words[g.i]; if (g.st || g.built.includes(k)) return;
@@ -7883,7 +7920,14 @@ function renderPoints() {
       c.session = n('pxCs'); c.recite = n('pxCr'); c.penalty = n('pxCp'); c.start = document.getElementById('pxCd').value || c.start;
       pxWrite(PX.cfg, { session: c.session, recite: c.recite, penalty: c.penalty, start: c.start }); showToast('تم حفظ الإعدادات'); renderPoints(); return;
     }
-    const gb = t.closest('[data-gm]'); if (gb) { gb.dataset.gm === 'hub' ? (pxG.mode = 'hub', renderPoints()) : gmStart(gb.dataset.gm); return; }
+    const gb = t.closest('[data-gm]'); if (gb) { gb.dataset.gm === 'hub' ? (gmClearTimer(), pxG.mode = 'hub', renderPoints()) : gmGo(gb.dataset.gm); return; }
+    const ds = t.closest('[data-dsel]'); if (ds) { const d = pxG.duel, k = ds.dataset.dsel; if (d.a === k) d.a = ''; else if (d.b === k) d.b = ''; else if (!d.a) d.a = k; else if (!d.b) d.b = k; renderPoints(); return; }
+    if (t.id === 'duelStart') { pxG.duel.phase = 'play'; renderPoints(); return; }
+    if (t.id === 'duelSpin') { gmDuelSpin(); return; }
+    const dr = t.closest('[data-dres]'); if (dr) { gmDuelRes(dr.dataset.dres === '1'); return; }
+    const gf = t.closest('[data-gfirst]'); if (gf) { pxG.stu = gf.dataset.gfirst; renderPoints(); return; }
+    const gtm = t.closest('[data-gtime]'); if (gtm) { (pxG.cfg = pxG.cfg || {}).t = Number(gtm.dataset.gtime); renderPoints(); return; }
+    if (t.id === 'gmGoStart') { pxG.cfgOk = true; gmGo(pxG.pending); return; }
     const ga = t.closest('[data-ans]'); if (ga) { gmAnswer(ga.dataset.ans); return; }
     const gc = t.closest('[data-card]'); if (gc) { gmFlip(Number(gc.dataset.card)); return; }
     const gw = t.closest('[data-vw]'); if (gw) { gmVW(Number(gw.dataset.vw)); return; }
@@ -7910,6 +7954,172 @@ function renderPoints() {
     else if (e.target.id === 'gmStuSel') { pxG.stu = e.target.value; renderPoints(); }
   });
   setTimeout(() => { try { renderPostponed(); } catch (e) {} }, 500);
+})();
+
+/* ===== المناهج: نور البيان، تحفة الأطفال، الجزرية، آداب ===== */
+(function(){
+  const KEY='quran_platform_curricula';
+  const CU={
+    nb:{t:'نور البيان',step:1,cum:0,d:['الحروف الهجائية','الحركات: الفتحة والضمة والكسرة','التنوين','السكون','الشدة','المد بالألف','المد بالياء','المد بالواو','ال الشمسية والقمرية','التاء المربوطة والمفتوحة']},
+    tuhfa:{t:'تحفة الأطفال',step:2,cum:8,d:["يَقُولُ رَاجِي رَحْمَةَ الْغَفُورِ … دَوْمًا سُلَيْمَانُ هُوَ الْجَمْزُورِي", "الْحَمْدُ لِلَّهِ مُصَلِّيًا عَلَى … مُحَمَّدٍ وَآلِهِ وَمَنْ تَلَا", "وَبَعْدُ هَذَا النَّظْمُ لِلْمُرِيدِ … فِي النُّونِ وَالتَّنْوِينِ وَالْمَدُودِ", "سَمَّيْتُهُ بِتُحْفَةِ الْأَطْفَالِ … عَنْ شَيْخِنَا الْمِيهِي ذِي الْكَمَالِ", "أَرْجُو بِهِ أَنْ يَنْتَفِعَ الطُّلَّابَا … وَالْأَجْرَ وَالْقَبُولَ وَالثَّوَابَا", "لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ … أَرْبَعُ أَحْكَامٍ فَخُذْ تَبْيِينِي", "فَالْأَوَّلُ الْإِظْهَارُ قَبْلَ أَحْرُفِ … لِلْحَلْقِ سِتٍّ رُتِّبَتْ فَلْتَعْرِفِ", "هَمْزٌ فَهَاءٌ ثُمَّ عَيْنٌ حَاءُ … مُهْمَلَتَانِ ثُمَّ غَيْنٌ خَاءُ", "وَالثَّانِ إِدْغَامٌ بِسِتَّةٍ أَتَتْ … فِي يَرْمَلُونَ عِنْدَهُمْ قَدْ ثَبَتَتْ", "لَكِنَّهَا قِسْمَانِ قِسْمٌ يُدْغَمَا … فِيهِ بِغُنَّةٍ بِيَنْمُو عُلِمَا", "إِلَّا إِذَا كَانَا بِكِلْمَةٍ فَلَا … تُدْغِمْ كَدُنْيَا ثُمَّ صِنْوَانٍ تَلَا", "وَالثَّانِ إِدْغَامٌ بِغَيْرِ غُنَّةْ … فِي اللَّامِ وَالرَّا ثُمَّ كَرِّرَنَّهْ", "وَالثَّالِثُ الْإِقْلَابُ عِنْدَ الْبَاءِ … مِيمًا بِغُنَّةٍ مَعَ الْإِخْفَاءِ", "وَالرَّابِعُ الْإِخْفَاءُ عِنْدَ الْفَاضِلِ … مِنَ الْحُرُوفِ وَاجِبٌ لِلْفَاضِلِ", "فِي خَمْسَةٍ مِنْ بَعْدِ عَشْرٍ رَمْزُهَا … فِي كِلْمِ هَذَا الْبَيْتِ قَدْ ضَمَّنْتُهَا", "صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا … دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا", "وَغُنَّ مِيمًا ثُمَّ نُونًا شُدِّدَا … وَسَمِّ كُلًّا حَرْفَ غُنَّةٍ بَدَا", "وَالْمِيمُ إِنْ تَسْكُنْ تَجِي قَبْلَ الْهِجَا … لَا أَلِفٍ لَيِّنَةٍ لِذِي الْحِجَا", "أَحْكَامُهَا ثَلَاثَةٌ لِمَنْ ضَبَطْ … إِخْفَاءٌ ادْغَامٌ وَإِظْهَارٌ فَقَطْ", "فَالْأَوَّلُ الْإِخْفَاءُ عِنْدَ الْبَاءِ … وَسَمِّهِ الشَّفْوِيَّ لِلْقُرَّاءِ", "وَالثَّانِ إِدْغَامٌ بِمِثْلِهَا أَتَى … وَسَمِّ إِدْغَامًا صَغِيرًا يَا فَتَى", "وَالثَّالِثُ الْإِظْهَارُ فِي الْبَقِيَّةِ … مِنْ أَحْرُفٍ وَسَمِّهَا شَفْوِيَّةْ", "وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي … لِقُرْبِهَا وَلِاتِّحَادٍ فَاعْرِفِ", "لَامَ أَلْ حَالَانِ قَبْلَ الْأَحْرُفِ … أُولَاهُمَا إِظْهَارُهَا فَلْتَعْرِفِ", "قَبْلَ ارْبَعٍ مَعْ عَشْرَةٍ خُذْ عِلْمَهُ … مِنْ ابْغِ حَجَّكَ وَخَفْ عَقِيمَهُ", "ثَانِيهِمَا إِدْغَامُهَا فِي أَرْبَعِ … وَعَشْرَةٍ أَيْضًا وَرَمْزُهَا فَعِ", "طِبْ ثُمَّ صِلْ رُحْمًا تَفُزْ ضِفْ ذَا نِعَمْ … دَعْ سُوءَ ظَنٍّ زُرْ شَرِيفًا لِلْكَرَمْ", "وَاللَّامَ الْأُولَى سَمِّهَا قَمَرِيَّهْ … وَاللَّامَ الْأُخْرَى سَمِّهَا شَمْسِيَّهْ", "وَأَظْهِرَنَّ لَامَ فِعْلٍ مُطْلَقَا … فِي نَحْوِ قُلْ نَعَمْ وَقُلْنَا وَالْتَقَى", "وَإِنْ فِي الصِّفَاتِ وَالْمَخَارِجِ اتَّفَقْ … حَرْفَانِ فَالْمِثْلَانِ فِيهِمَا أَحَقّْ", "وَإِنْ يَكُونَا مَخْرَجًا تَقَارَبَا … وَفِي الصِّفَاتِ اخْتَلَفَا يُلَقَّبَا", "مُتَقَارِبَيْنِ أَوْ يَكُونَا اتَّفَقَا … فِي مَخْرَجٍ دُونَ الصِّفَاتِ حُقِّقَا", "بِالْمُتَجَانِسَيْنِ ثُمَّ إِنْ سَكَنْ … أَوَّلُ كُلٍّ فَالصَّغِيرَ سَمِّيَنْ", "أَوْ حُرِّكَ الْحَرْفَانِ فِي كُلٍّ فَقُلْ … كُلٌّ كَبِيرٌ وَافْهَمَنْهُ بِالْمُثُلْ", "وَالْمَدُّ أَصْلِيٌّ وَفَرْعِيٌّ لَهُ … وَسَمِّ أَوَّلًا طَبِيعِيًّا وَهُوَ", "مَا لَا تَوَقُّفٌ لَهُ عَلَى سَبَبْ … وَلَا بِدُونِهِ الْحُرُوفُ تُجْتَلَبْ", "بَلْ أَيُّ حَرْفٍ غَيْرِ هَمْزٍ أَوْ سُكُونْ … جَا بَعْدَ مَدٍّ فَالطَّبِيعِيَّ يَكُونْ", "وَالْآخَرُ الْفَرْعِيُّ مَوْقُوفٌ عَلَى … سَبَبْ كَهَمْزٍ أَوْ سُكُونٍ مُسَجَّلَا", "حُرُوفُهُ ثَلَاثَةٌ فَعِيهَا … مِنْ لَفْظِ وَايٍ وَهْيَ فِي نُوحِيهَا", "وَالْكَسْرُ قَبْلَ الْيَا وَقَبْلَ الْوَاوِ ضَمّْ … شَرْطٌ وَفَتْحٌ قَبْلَ أَلِفٍ يُلْتَزَمْ", "وَاللِّينُ مِنْهَا الْيَا وَوَاوٌ سُكِّنَا … إِنِ انْفِتَاحٌ قَبْلَ كُلٍّ أُعْلِنَا", "لِلْمَدِّ أَحْكَامٌ ثَلَاثَةٌ تَدُومْ … وَهْيَ الْوُجُوبُ وَالْجَوَازُ وَاللُّزُومْ", "فَوَاجِبٌ إِنْ جَاءَ هَمْزٌ بَعْدَ مَدّْ … فِي كَلِمَةٍ وَذَا بِمُتَّصِلٍ يُعَدّْ", "وَجَائِزٌ مَدٌّ وَقَصْرٌ إِنْ فُصِلْ … كُلٌّ بِكِلْمَةٍ وَهَذَا الْمُنْفَصِلْ", "وَمِثْلُ ذَا إِنْ عَرَضَ السُّكُونُ … وَقْفًا كَتَعْلَمُونَ نَسْتَعِينُ", "أَوْ قُدِّمَ الْهَمْزُ عَلَى الْمَدِّ وَذَا … بَدَلْ كَآمَنُوا وَإِيمَانًا خُذَا", "وَلَازِمٌ إِنِ السُّكُونُ أُصِّلَا … وَصْلًا وَوَقْفًا بَعْدَ مَدٍّ طُوِّلَا", "أَقْسَامُ لَازِمٍ لَدَيْهِمْ أَرْبَعَهْ … وَتِلْكَ كِلْمِيٌّ وَحَرْفِيٌّ مَعَهْ", "كِلَاهُمَا مُخَفَّفٌ مُثَقَّلُ … فَهَذِهِ أَرْبَعَةٌ تُفَصَّلُ", "فَإِنْ بِكِلْمَةٍ سُكُونٌ اجْتَمَعْ … مَعْ حَرْفِ مَدٍّ فَهْوَ كِلْمِيٌّ وَقَعْ", "أَوْ فِي ثُلَاثِيِّ الْحُرُوفِ وُجِدَا … وَالْمَدُّ وَسْطُهُ فَحَرْفِيٌّ بَدَا", "كِلَاهُمَا مُثَقَّلٌ إِنْ أُدْغِمَا … مُخَفَّفٌ كُلٌّ إِذَا لَمْ يُدْغَمَا", "وَاللَّازِمُ الْحَرْفِيُّ أَوَّلَ السُّوَرْ … وُجُودُهُ وَفِي ثَمَانٍ انْحَصَرْ", "يَجْمَعُهَا حُرُوفُ كَمْ عَسَلْ نَقَصْ … وَعَيْنُ ذُو وَجْهَيْنِ وَالطُّولُ أَخَصّْ", "وَمَا سِوَى الْحَرْفِ الثُّلَاثِيِّ لَا أَلِفْ … فَمَدُّهُ مَدًّا طَبِيعِيًّا أُلِفْ", "وَذَاكَ أَيْضًا فِي فَوَاتِحِ السُّوَرْ … فِي لَفْظِ حَيٍّ طَاهِرٍ قَدِ انْحَصَرْ", "وَيَجْمَعُ الْفَوَاتِحَ الْأَرْبَعْ عَشَرْ … صِلْهُ سُحَيْرًا مَنْ قَطَعْكَ ذَا اشْتَهَرْ", "وَتَمَّ ذَا النَّظْمُ بِحَمْدِ اللَّهِ … عَلَى تَمَامِهِ بِلَا تَنَاهِي", "أَبْيَاتُهُ نَدٌّ بَدَا لِذِي النُّهَى … تَارِيخُهَا بُشْرَى لِمَنْ يُتْقِنُهَا", "ثُمَّ الصَّلَاةُ وَالسَّلَامُ أَبَدَا … عَلَى خِتَامِ الْأَنْبِيَاءِ أَحْمَدَا", "وَالْآلِ وَالصَّحْبِ وَكُلِّ تَابِعِ … وَكُلِّ قَارِئٍ وَكُلِّ سَامِعِ"]},
+    jaz:{t:'الجزرية',step:2,cum:8,d:[]},
+    adab:{t:'آداب',step:1,cum:0,d:['السلام','الطعام والشراب','دخول البيت والخروج منه','النوم','المسجد','الاستئذان','بر الوالدين','آداب الكلام']}
+  };
+  const empty=()=>({lists:{},pos:{},log:[]});
+  let st; try{st=JSON.parse(safeStorageGet(KEY)||'')||empty();}catch(e){st=empty();}
+  st.lists=st.lists||{};st.pos=st.pos||{};st.log=st.log||[];
+  let cur='nb', stu='', view='study';
+  const fmt=x=>{const a=x.split(' | ');return '<b>'+escapeHTML(a[0])+'</b>'+(a.length>1?'<br><span style="font-size:.9em">'+escapeHTML(a.slice(1).join(' | '))+'</span>':'');};
+  const save=()=>safeStorageSet(KEY,JSON.stringify(st));
+  const items=k=>(st.lists[k]&&st.lists[k].length?st.lists[k]:CU[k].d);
+  const E=escapeHTML;
+  function render(){
+    const tabs=document.getElementById('cuTabs'), sel=document.getElementById('cuStudent'), body=document.getElementById('cuBody');
+    if(!tabs)return;
+    tabs.innerHTML=Object.keys(CU).map(k=>'<button type="button" class="'+(k===cur?'':'secondary')+'" data-cu="'+k+'">'+CU[k].t+'</button>').join('');
+    const names=allStudentNames();
+    if(!names.includes(stu))stu=names[0]||'';
+    sel.innerHTML=names.map(n=>'<option'+(n===stu?' selected':'')+'>'+E(n)+'</option>').join('');
+    const c=CU[cur], L=items(cur);
+    if(!stu){body.innerHTML='<p>أضف طالبًا أولًا.</p>';return;}
+    const pk=cur+'|'+stu, p=st.pos[pk]||0;
+    let h='<div style="display:flex;gap:8px;margin-bottom:8px"><button type="button" class="'+(view==='study'?'':'secondary')+'" data-v="study" style="flex:1">الحصة</button><button type="button" class="'+(view==='read'?'':'secondary')+'" data-v="read" style="flex:1">📖 قراءة الكتاب</button></div>';
+    h+='<p>'+E(stu)+' وصل: <b>'+Math.min(p,L.length)+'</b> من '+L.length+'</p>';
+    if(view==='read'&&L.length){
+      h+='<p style="font-size:.85em">اضغط على أي سطر لتبدأ '+E(stu)+' منه.</p><div class="mushaf-page" dir="rtl">'+L.map((x,i)=>'<div data-line="'+i+'" style="padding:8px 10px;border-radius:10px;margin:4px 0;line-height:2;'+(i>=p&&i<p+c.step?'background:var(--accent-soft);':'')+(i<p?'opacity:.55;':'')+'">'+(i<p?'✓ ':'')+fmt(x)+'</div>').join('')+'</div>';
+      body.innerHTML=h;return;
+    }
+    if(!L.length){h+='<p>ألصق نص '+c.t+' تحت، كل بيت أو درس في سطر.</p>';}
+    else if(p>=L.length){h+='<p>أتمّ '+c.t+' بحمد الله 🎉</p>';}
+    else{
+      const nw=L.slice(p,p+c.step);
+      h+='<div style="background:var(--surface-2);border-radius:14px;padding:12px;margin:8px 0"><b>الجديد</b><br>'+nw.map(fmt).join('<br>')+'</div>';
+      if(c.cum&&p>0){const rv=L.slice(Math.max(0,p-c.cum),p);h+='<div style="background:var(--surface-2);border-radius:14px;padding:12px;margin:8px 0"><b>مراجعة تراكمية (آخر '+rv.length+')</b><br>'+rv.map(x=>E(x.split(' | ')[0])).join('<br>')+'</div>';}
+      h+='<input id="cuNote" placeholder="ملاحظة (اختياري)" style="width:100%;margin:6px 0"><div style="display:flex;gap:8px"><button type="button" data-do="ok" style="flex:1">متقن، التالي</button><button type="button" class="secondary" data-do="re" style="flex:1">محتاج إعادة</button></div>';
+    }
+    const mine=st.log.filter(x=>x.s===stu&&x.c===cur);
+    h+='<p style="margin-top:12px;font-size:.9em">تقرير: متقن '+mine.filter(x=>x.r==='ok').length+' | إعادة '+mine.filter(x=>x.r==='re').length+'</p>';
+    h+='<details style="margin-top:8px"><summary>إضافة / تعديل نص الكتاب</summary><p style="font-size:.85em">سطر لكل بيت أو درس. للدرس بشرح: العنوان | الشرح. أو اختر ملف نص (.txt).</p><input type="file" id="cuFile" accept=".txt,text/plain"><textarea id="cuText" rows="8" style="width:100%">'+E(L.join('\n'))+'</textarea><button type="button" class="secondary" data-do="saveText">حفظ النص</button></details>';
+    body.innerHTML=h;
+  }
+  document.addEventListener('click',e=>{
+    const z=document.getElementById('curriculaZone'); if(!z||!z.contains(e.target))return;
+    const vb=e.target.closest('[data-v]'); if(vb){view=vb.dataset.v;render();return;}
+    const ln=e.target.closest('[data-line]'); if(ln){if(confirm('تبدأ '+stu+' من هنا؟')){st.pos[cur+'|'+stu]=+ln.dataset.line;save();view='study';render();}return;}
+    const t=e.target.closest('[data-cu]'); if(t){cur=t.dataset.cu;render();return;}
+    const b=e.target.closest('[data-do]'); if(!b)return;
+    const L=items(cur), pk=cur+'|'+stu, p=st.pos[pk]||0, a=b.dataset.do;
+    if(a==='saveText'){st.lists[cur]=document.getElementById('cuText').value.split('\n').map(x=>x.trim()).filter(Boolean);save();render();return;}
+    st.log.push({c:cur,s:stu,i:p,r:a,n:(document.getElementById('cuNote')||{}).value||'',d:getTodayISO()});
+    if(a==='ok')st.pos[pk]=Math.min(L.length,p+CU[cur].step);
+    save();render();
+  });
+  document.addEventListener('change',e=>{if(e.target.id!=='cuFile'||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{document.getElementById('cuText').value=String(r.result).replace(/\r/g,'');};r.readAsText(e.target.files[0],'utf-8');});
+  document.getElementById('cuStudent')?.addEventListener('change',e=>{stu=e.target.value;render();});
+  document.querySelector('.seg-tab[data-tab="curriculaZone"]')?.addEventListener('click',render);
+  document.querySelector('[data-go="curriculaZone"]')?.addEventListener('click',()=>setTimeout(render,50));
+  window.cuReportHtml=function(name){const r=Object.keys(CU).map(k=>{const L=items(k),p=st.pos[k+'|'+name],lg=st.log.filter(x=>x.s===name&&x.c===k);if(p==null&&!lg.length)return '';return '<div>'+CU[k].t+'<b>'+(p||0)+'/'+L.length+'</b> <small>إعادة '+lg.filter(x=>x.r==='re').length+'</small></div>';}).join('');return r?'<h3>المناهج</h3><div class="box">'+r+'</div>':'';};
+})();
+
+/* ===== إعداد الألعاب: اللاعب الأول والتايمر ===== */
+const GM_SETUP = ['quiz', 'vc', 'vs', 'hl'];
+let gmTm = { key: '', id: 0 };
+function gmGo(m) {
+  if (GM_SETUP.includes(m) && !pxG.cfgOk) { pxG.pending = m; pxG.mode = 'setup'; renderPoints(); return; }
+  pxG.cfgOk = false; gmStart(m);
+}
+function gmClearTimer() { clearInterval(gmTm.id); gmTm = { key: '', id: 0 }; }
+function gmTick() {
+  const t = pxG.cfg && pxG.cfg.t; let key = '';
+  if (t && pxG.mode === 'quiz' && pxG.quiz && pxG.quiz.i < pxG.quiz.qs.length && pxG.quiz.pick == null) key = 'q' + pxG.quiz.i + pxG.quiz.qs.length + pxG.quiz.score;
+  if (t && pxG.mode === 'hl' && pxG.hl && !pxG.hl.over && !pxG.hl.show) key = 'h' + pxG.hl.streak + pxG.hl.pair[0][0] + pxG.hl.pair[1][0];
+  if (!key) { gmClearTimer(); return; }
+  const q = document.querySelector('#pointsZone .gm-q'); if (!q) return;
+  if (!document.getElementById('gmTimerBar')) q.insertAdjacentHTML('beforebegin', '<div class="px-bar" style="margin:6px 0"><i id="gmTimerBar" style="width:100%"></i></div>');
+  if (gmTm.key === key) return;
+  gmClearTimer(); gmTm.key = key; const end = Date.now() + t * 1000;
+  gmTm.id = setInterval(() => {
+    const left = end - Date.now(), b = document.getElementById('gmTimerBar');
+    if (b) b.style.width = Math.max(0, left / (t * 1000) * 100) + '%';
+    if (left > 0) return;
+    gmClearTimer(); showToast('انتهى الوقت');
+    if (pxG.mode === 'quiz') gmAnswer('__timeout__');
+    else if (pxG.mode === 'hl') { const g = pxG.hl; gmHL(g.pair[0][2] > g.pair[1][2] ? 1 : 0); }
+  }, 200);
+}
+(function () { const _rp = renderPoints; renderPoints = function () { _rp.apply(this, arguments); gmTick(); }; })();
+
+/* ===== تحدي العجلة بين طالبين ===== */
+function gmDuelHtml(back, stu) {
+  const d = pxG.duel, nm = k => (stu.get(k) || {}).name || '', E = escapeHTML;
+  const L = [...stu.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+  if (d.phase === 'pick') return back + '<span class="px-badge">اختر اللاعبين</span></div><p class="gm-q">اختر طالبين</p><div class="gm-opts">' + L.map(x => '<button type="button" class="gm-opt' + (d.a === x.key || d.b === x.key ? ' right' : '') + '" data-dsel="' + E(x.key) + '">' + E(x.name) + '</button>').join('') + '</div><button type="button" id="duelStart"' + (d.a && d.b ? '' : ' disabled') + '>ابدأ التحدي</button>';
+  if (d.phase === 'end') { const w = d.sa > d.sb ? d.a : d.b; pxG.stu = w; return back + '<span class="px-badge info">النتيجة</span></div><div class="px-card gm-res"><div class="big">' + toArNum(d.sa) + ' : ' + toArNum(d.sb) + '</div><div class="px-sub">الفائز: ' + E(nm(w)) + '</div></div>' + gmAwardBtn(stu, 'تحدي العجلة') + '<button type="button" class="secondary" data-gm="duel">تحدي جديد</button>'; }
+  const pk = d.turn ? d.b : d.a;
+  return back + '<span class="px-badge">' + E(nm(d.a)) + ' ' + toArNum(d.sa) + ' : ' + toArNum(d.sb) + ' ' + E(nm(d.b)) + '</span></div><p class="gm-q">الدور على ' + E(nm(pk)) + ' · لفّة ' + toArNum(Math.floor(d.n / 2) + 1) + (d.n >= 10 ? ' (إضافية)' : ' من ٥') + '</p><div class="gm-spin' + (d.spin ? ' go' : '') + '" id="gmSpin">' + E(d.cur ? d.cur[1] : '؟') + '</div>' +
+    (d.cur && !d.spin ? '<p class="px-note">يسمّع سورة ' + E(d.cur[1]) + '</p><div class="gm-opts"><button type="button" class="gm-opt right" data-dres="1">أجاب صح</button><button type="button" class="gm-opt wrong" data-dres="0">غلط</button></div>' : '<button type="button" id="duelSpin"' + (d.spin ? ' disabled' : '') + '>لفّ</button>');
+}
+function gmDuelSpin() {
+  const d = pxG.duel; if (d.spin) return; d.spin = true; d.cur = null; renderPoints();
+  const S = ALL_114_SURAHS, fin = S[Math.floor(Math.random() * S.length)]; let n = 0; const tot = 14 + Math.floor(Math.random() * 5);
+  (function tick() {
+    const el = document.getElementById('gmSpin');
+    if (n >= tot) { d.cur = fin; d.spin = false; if (pxG.mode === 'duel') renderPoints(); return; }
+    if (el) el.textContent = S[Math.floor(Math.random() * S.length)][1]; n++;
+    setTimeout(tick, 60 + n * n * 1.2);
+  })();
+}
+function gmDuelRes(ok) {
+  const d = pxG.duel; if (ok) { d.turn ? d.sb++ : d.sa++; }
+  d.n++; d.turn = 1 - d.turn; d.cur = null;
+  if (d.n >= 10 && d.n % 2 === 0 && d.sa !== d.sb) d.phase = 'end';
+  renderPoints();
+}
+
+/* ===== المعلم: نقاط ومكافآت شخصية ===== */
+(function () {
+  const K = 'quran_platform_teacher'; let T; try { T = JSON.parse(safeStorageGet(K) || '') || {}; } catch (e) { T = {}; }
+  T.log = T.log || []; T.rw = T.rw || [{ n: 'شاي أو قهوة مميزة', c: 20 }, { n: 'كتاب جديد', c: 100 }];
+  const bal = () => T.log.reduce((a, x) => a + x.p, 0), save = () => safeStorageSet(K, JSON.stringify(T)), E = escapeHTML;
+  const ACT = [['حضرت الحصة', 5], ['أذكار الصباح والمساء', 3], ['راجعت الحفظ', 3], ['جهّزت الدرس', 2], ['ورد القرآن', 5]];
+  function render() {
+    const z = document.getElementById('teacherBody'); if (!z) return; const today = getTodayISO();
+    z.innerHTML = '<div class="px-card px-center"><div class="gm-res"><div class="big">' + toArNum(bal()) + '</div><div class="px-sub">رصيد نقاط المعلم</div></div></div><h3>سجّل إنجاز اليوم</h3><div class="gm-opts">' +
+      ACT.map((a, i) => { const dn = T.log.some(x => x.d === today && x.w === a[0]); return '<button type="button" class="gm-opt' + (dn ? ' right' : '') + '" data-ta="' + i + '"' + (dn ? ' disabled' : '') + '>' + a[0] + ' +' + toArNum(a[1]) + '</button>'; }).join('') +
+      '</div><h3>مكافآتي</h3>' + T.rw.map((r, i) => '<div class="px-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0"><span>' + E(r.n) + ' · ' + toArNum(r.c) + ' نقطة</span><button type="button" data-tr="' + i + '"' + (bal() >= r.c ? '' : ' disabled') + '>استبدل</button></div>').join('') +
+      '<details style="margin-top:8px"><summary>إضافة مكافأة</summary><input id="trName" placeholder="اسم المكافأة" style="width:100%;margin:6px 0"><input id="trCost" type="number" placeholder="التكلفة بالنقاط" style="width:100%;margin-bottom:6px"><button type="button" id="trAdd">إضافة</button></details>';
+  }
+  document.addEventListener('click', e => {
+    const z = document.getElementById('teacherZone'); if (!z || !z.contains(e.target)) return;
+    const a = e.target.closest('[data-ta]'), r = e.target.closest('[data-tr]');
+    if (a) { const x = ACT[+a.dataset.ta]; T.log.push({ w: x[0], p: x[1], d: getTodayISO() }); save(); showToast('+' + x[1] + ' نقاط'); render(); }
+    else if (r) { const x = T.rw[+r.dataset.tr]; if (bal() >= x.c) { T.log.push({ w: 'استبدال: ' + x.n, p: -x.c, d: getTodayISO() }); save(); showToast('بالهنا والشفا'); render(); } }
+    else if (e.target.id === 'trAdd') { const n = document.getElementById('trName').value.trim(), c = +document.getElementById('trCost').value; if (n && c > 0) { T.rw.push({ n, c }); save(); render(); } }
+  });
+  document.querySelector('.seg-tab[data-tab="teacherZone"]')?.addEventListener('click', render);
+})();
+
+/* ===== تقسيم «المزيد» لمجموعات + الأكثر استخدامًا ===== */
+(function () {
+  const g = document.querySelector('#bnSheet .bn-more-grid'); if (!g) return;
+  const it = {}; g.querySelectorAll('.bn-more-item').forEach(b => it[b.dataset.go] = b);
+  const G = [['الحلقة', ['pointsZone', 'curriculaZone', 'attendance', 'dailySchedule'], true], ['العبادة', ['prayerTimes', 'adhkarZone', 'mushafZone'], false], ['أدوات', ['teacherZone', 'backupTools', 'trashZone'], false]];
+  const FK = 'quran_platform_morefav'; let fav; try { fav = JSON.parse(safeStorageGet(FK) || '{}') || {}; } catch (e) { fav = {}; }
+  const wrap = document.createElement('div'); wrap.id = 'bnFav'; wrap.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px';
+  g.innerHTML = ''; g.style.display = 'block'; g.appendChild(wrap);
+  G.forEach(([t, ks, open]) => {
+    const d = document.createElement('details'); d.open = open; d.style.cssText = 'margin-bottom:8px';
+    d.innerHTML = '<summary style="font-weight:700;padding:8px 4px;cursor:pointer">' + t + '</summary><div class="bn-more-grid"></div>';
+    ks.forEach(k => it[k] && d.querySelector('.bn-more-grid').appendChild(it[k])); g.appendChild(d);
+  });
+  Object.keys(it).forEach(k => { if (!it[k].parentNode.closest('details')) g.appendChild(it[k]); });
+  function favs() {
+    const top = Object.keys(fav).filter(k => it[k]).sort((a, b) => fav[b] - fav[a]).slice(0, 3);
+    wrap.innerHTML = top.length ? '<span style="width:100%;font-size:.85em;opacity:.8">الأكثر استخدامًا</span>' : '';
+    top.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'secondary'; b.textContent = it[k].textContent.trim(); b.onclick = () => it[k].click(); wrap.appendChild(b); });
+  }
+  Object.keys(it).forEach(k => it[k].addEventListener('click', () => { fav[k] = (fav[k] || 0) + 1; safeStorageSet(FK, JSON.stringify(fav)); favs(); }));
+  favs();
 })();
 </script>
 </body>
