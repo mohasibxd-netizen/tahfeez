@@ -1,6 +1,6 @@
 {
-  "name": "تِبيان — متابعة الطلاب والجدول (v74)",
-  "short_name": "تِبيان v74",
+  "name": "تِبيان",
+  "short_name": "تبيان",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
