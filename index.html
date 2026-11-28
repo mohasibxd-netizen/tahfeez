@@ -3564,11 +3564,13 @@ function renderAttendanceHub() {
   const todayISO = getTodayISO();
 
   const map = new Map();
+  const hiddenAtt = new Set(readHiddenRosterNames());
 
   function getOrCreate(rawName) {
     const clean = normalizeStudentName(rawName);
     if (!clean) return null;
     const key = studentKey(clean);
+    if (hiddenAtt.has(key)) return null; // طالب محذوف من الكشف: يختفي من الحضور (والسجل القديم يفضل محفوظ)
     if (!map.has(key)) {
       map.set(key, {
         name: clean,
@@ -3762,6 +3764,7 @@ function recordQuickAbsence() {
     return;
   }
 
+  unhideRosterStudent(studentName); // لو الاسم كان محذوف من الكشف، التسجيل الجديد يرجّعه عشان ما يختفيش
   const absType = typeSel?.value || 'غائب';
   const reason = (reasonInp?.value || '').trim();
   const now = new Date();
@@ -3797,6 +3800,7 @@ function renderAbsenceLog() {
 
   // Merge manual absence log + any row marked absent in appointments/plan for complete view
   const combined = [];
+  const hiddenAbs = new Set(readHiddenRosterNames());
   logList.forEach(item => {
     if (normalizeStudentName(item.name)) {
       combined.push({
@@ -3841,6 +3845,9 @@ function renderAbsenceLog() {
     }
   });
 
+  for (let i = combined.length - 1; i >= 0; i--) {
+    if (hiddenAbs.has(studentKey(combined[i].name))) combined.splice(i, 1);
+  }
   countPill.textContent = `إجمالي حالات الغياب المسجلة: ${combined.length}`;
   tbody.innerHTML = '';
 
