@@ -23,6 +23,33 @@
 @font-face{font-family:"Tajawal";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/Tajawal-Bold.woff") format("woff")}
 @font-face{font-family:"Tajawal";font-weight:800;font-style:normal;font-display:swap;src:url("fonts/Tajawal-ExtraBold.woff") format("woff")}
 @font-face{font-family:"Amiri";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/Amiri-Bold.woff") format("woff")}
+
+/* v93: عناوين الحقول على الموبايل + إصلاح التداخل */
+.how-to{margin:10px 0;padding:10px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);font-size:13.5px;line-height:1.9}
+.how-to summary{cursor:pointer;font-weight:800;color:var(--primary)}
+.how-to ol{margin:8px 0 0;padding-inline-start:20px}
+@media(max-width:700px){
+  #recitationPlan .tablewrap{max-height:none !important}
+  #recitationPlan td:first-child{background:transparent !important;box-shadow:none !important}
+  #recitationPlan td[data-label]::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:2px 4px 5px;text-align:start}
+}
+
+/* v94: تحويل جداول الكشف والحضور والغياب إلى كروت بعناوين على الموبايل */
+@media(max-width:700px){
+  #studentsOverview .tablewrap,#attendance .tablewrap{overflow:visible !important;max-height:none !important;border:0 !important;box-shadow:none !important;background:transparent !important}
+  #studentsTotalTable,#attTable,#absenceLogTable{display:block;min-width:0 !important;width:100% !important}
+  #studentsTotalTable thead,#attTable thead,#absenceLogTable thead{display:none}
+  #studentsTotalTable tbody,#attTable tbody,#absenceLogTable tbody,
+  #studentsTotalTable tr,#attTable tr,#absenceLogTable tr,
+  #studentsTotalTable td,#attTable td,#absenceLogTable td{display:block;width:100% !important;min-width:0 !important;max-width:100%;position:static !important;box-sizing:border-box;box-shadow:none !important}
+  #studentsTotalTable tr,#attTable tr,#absenceLogTable tr{border:1px solid var(--border-strong,#ccc);border-radius:16px;padding:10px;margin:10px 0;background:var(--surface-2)}
+  #studentsTotalTable td,#attTable td,#absenceLogTable td{border:0 !important;padding:5px 0 !important;background:transparent !important;text-align:start}
+  #studentsTotalTable td[data-label]::before,#attTable td[data-label]::before,#absenceLogTable td[data-label]::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:2px 4px 5px}
+  #studentsTotalTable tr:not(.empty-row) td:first-child:not([colspan]){display:none}
+  #studentsTotalTable td input,#studentsTotalTable td select,#attTable td input,#attTable td select{max-width:100%}
+  #studentsTotalTable td[colspan],#attTable td[colspan],#absenceLogTable td[colspan]{text-align:center}
+  #studentsTotalTable td[colspan]::before,#attTable td[colspan]::before,#absenceLogTable td[colspan]::before{display:none}
+}
 </style>
 <style>
 
@@ -1895,6 +1922,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
       <div class="stats" id="statsPlan"></div>
     </div>
 
+    <details class="how-to" id="planHowTo">
+      <summary>إزاي أستخدم الشاشة دي؟</summary>
+      <ol>
+        <li>اضغط «تحديد تسميع جديد» أو «سحب الطلاب من المواعيد».</li>
+        <li>اختار الطالب واكتب <b>المقرر</b> اللي هيسمّعه النهاردة.</li>
+        <li>بعد التسميع اختار <b>الإتقان</b>: حافظ، مش حافظ، أو إعادة.</li>
+        <li>قيّم <b>الحفظ</b> و<b>التجويد</b> من 1 (يحتاج تأسيسًا) إلى 5 (متقن).</li>
+        <li>اضغط <b>تأكيد</b> لتسجيل التسميع. «مقرر إضافي» لو الطالب سمّع أكتر من نوع في نفس اليوم.</li>
+      </ol>
+    </details>
+
     <div class="scale-bar">
       <strong>مقياس التقييم (1 - 5):</strong>
       <span>1: يحتاج تأسيسًا</span> •
@@ -1936,7 +1974,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
         <tbody></tbody>
       </table>
     </div>
-    <p class="hint-text">حدّد النوع والمقرر اليومي ثم سجّل النتيجة والإتقان.</p>
+    <p class="hint-text">الخطوات: ١) اكتب اسم الطالب والمقرر. ٢) بعد ما يسمّع اختار الإتقان وتقييم الحفظ والتجويد. ٣) اضغط «تأكيد».</p>
   </section>
 
   <!-- 3. الحضور والغياب والمتابعة -->
@@ -2431,6 +2469,20 @@ const PLAN_FIELDS = [
   ['text', 'ملاحظات الأخطاء / إعادة']
 ];
 
+const PLAN_LABELS = [
+  'اسم الطالب',
+  'التاريخ',
+  'نوع المقرر',
+  'المقرر اليوم (السورة / الآيات / المتن)',
+  'حالة التسميع',
+  'الإتقان (حافظ / مش حافظ / إعادة)',
+  'تقييم الحفظ (من 1 إلى 5)',
+  'تقييم التجويد (من 1 إلى 5)',
+  'عدد مرات الغياب (يتحسب تلقائي)',
+  'ملاحظات الأخطاء / إعادة'
+];
+const SCORE_WORDS = { '1': '1 — يحتاج تأسيسًا', '2': '2 — ضعيف', '3': '3 — متوسط', '4': '4 — جيد جدًا', '5': '5 — متقن' };
+
 const quickFilter = { appt: 'all', plan: 'all', att: 'all' };
 let toastTimer = null;
 let currentDateStr = getTodayISO();
@@ -2744,7 +2796,8 @@ function createFieldControl(field, initialValue) {
     const sel = document.createElement('select');
     sel.setAttribute('aria-label', ariaLabelText || 'اختيار');
     sel.add(new Option('— اختر —', ''));
-    optionsOrPlaceholder.forEach(v => sel.add(new Option(v, v)));
+    const isScore = optionsOrPlaceholder === SCORE_SCALE;
+    optionsOrPlaceholder.forEach(v => sel.add(new Option(isScore ? (SCORE_WORDS[v] || v) : v, v)));
     if (initialValue !== undefined && initialValue !== null) {
       sel.value = String(initialValue);
     }
@@ -2788,6 +2841,7 @@ function addRow(kind, values = [], focusFirst = false) {
 
   fields.forEach((field, idx) => {
     const td = tr.insertCell();
+    if (kind === 'plan' && PLAN_LABELS[idx]) td.dataset.label = PLAN_LABELS[idx];
     const ctrl = createFieldControl(field, rowVals[idx]);
     if (idx === 0) {
       ctrl.setAttribute('list', 'studentsList');
@@ -2851,10 +2905,14 @@ function addRow(kind, values = [], focusFirst = false) {
       filterRows('appt');
       showToast(`تم تأكيد موعد «${studentName}»`);
     } else {
+      const needed = [[5, 'الإتقان'], [6, 'تقييم الحفظ'], [7, 'تقييم التجويد']];
+      const missing = needed.find(([i]) => controls[i] && !controls[i].value);
+      if (missing) {
+        showToast('اختار «' + missing[1] + '» الأول، وبعدها اضغط تأكيد');
+        controls[missing[0]].focus();
+        return;
+      }
       if (controls[4]) controls[4].value = 'سمّع';
-      if (controls[5] && !controls[5].value) controls[5].value = 'حافظ';
-      if (controls[6] && !controls[6].value) controls[6].value = '5';
-      if (controls[7] && !controls[7].value) controls[7].value = '5';
       saveData('plan');
       filterRows('plan');
       showToast(`تم تأكيد تسميع «${studentName}»`);
@@ -2892,7 +2950,7 @@ function addRow(kind, values = [], focusFirst = false) {
     const extraBtn = document.createElement('button');
     extraBtn.type = 'button';
     extraBtn.className = 'secondary';
-    extraBtn.textContent = '+ أجزاء اليوم';
+    extraBtn.textContent = '＋ مقرر إضافي اليوم';
     extraBtn.title = 'إضافة أو تعديل (أساسي / ماضي قريب / ماضي بعيد / متن) في نفس صف الطالب';
     extraBtn.addEventListener('click', () => {
       togglePlanPartsPanel(tr);
@@ -7966,14 +8024,16 @@ function renderPoints() {
     adab:{t:'آداب',step:1,cum:0,d:['السلام','الطعام والشراب','دخول البيت والخروج منه','النوم','المسجد','الاستئذان','بر الوالدين','آداب الكلام']}
   };
   const empty=()=>({lists:{},pos:{},log:[]});
-  let st; try{st=JSON.parse(safeStorageGet(KEY)||'')||empty();}catch(e){st=empty();}
-  st.lists=st.lists||{};st.pos=st.pos||{};st.log=st.log||[];
+  let st;
+  function ld(){ try{st=JSON.parse(safeStorageGet(KEY)||'')||empty();}catch(e){st=empty();} st.lists=st.lists||{};st.pos=st.pos||{};st.log=st.log||[]; }
+  ld();
   let cur='nb', stu='', view='study';
   const fmt=x=>{const a=x.split(' | ');return '<b>'+escapeHTML(a[0])+'</b>'+(a.length>1?'<br><span style="font-size:.9em">'+escapeHTML(a.slice(1).join(' | '))+'</span>':'');};
   const save=()=>safeStorageSet(KEY,JSON.stringify(st));
   const items=k=>(st.lists[k]&&st.lists[k].length?st.lists[k]:CU[k].d);
   const E=escapeHTML;
   function render(){
+    ld();
     const tabs=document.getElementById('cuTabs'), sel=document.getElementById('cuStudent'), body=document.getElementById('cuBody');
     if(!tabs)return;
     tabs.innerHTML=Object.keys(CU).map(k=>'<button type="button" class="'+(k===cur?'':'secondary')+'" data-cu="'+k+'">'+CU[k].t+'</button>').join('');
@@ -8004,6 +8064,7 @@ function renderPoints() {
   }
   document.addEventListener('click',e=>{
     const z=document.getElementById('curriculaZone'); if(!z||!z.contains(e.target))return;
+    ld();
     const vb=e.target.closest('[data-v]'); if(vb){view=vb.dataset.v;render();return;}
     const ln=e.target.closest('[data-line]'); if(ln){if(confirm('تبدأ '+stu+' من هنا؟')){st.pos[cur+'|'+stu]=+ln.dataset.line;save();view='study';render();}return;}
     const t=e.target.closest('[data-cu]'); if(t){cur=t.dataset.cu;render();return;}
@@ -8039,6 +8100,7 @@ function gmTick() {
   if (gmTm.key === key) return;
   gmClearTimer(); gmTm.key = key; const end = Date.now() + t * 1000;
   gmTm.id = setInterval(() => {
+    if (!document.getElementById('pointsZone')?.classList.contains('active')) { gmClearTimer(); return; }
     const left = end - Date.now(), b = document.getElementById('gmTimerBar');
     if (b) b.style.width = Math.max(0, left / (t * 1000) * 100) + '%';
     if (left > 0) return;
@@ -8053,7 +8115,7 @@ function gmTick() {
 function gmDuelHtml(back, stu) {
   const d = pxG.duel, nm = k => (stu.get(k) || {}).name || '', E = escapeHTML;
   const L = [...stu.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
-  if (d.phase === 'pick') return back + '<span class="px-badge">اختر اللاعبين</span></div><p class="gm-q">اختر طالبين</p><div class="gm-opts">' + L.map(x => '<button type="button" class="gm-opt' + (d.a === x.key || d.b === x.key ? ' right' : '') + '" data-dsel="' + E(x.key) + '">' + E(x.name) + '</button>').join('') + '</div><button type="button" id="duelStart"' + (d.a && d.b ? '' : ' disabled') + '>ابدأ التحدي</button>';
+  if (d.phase === 'pick') return back + '<span class="px-badge">اختر اللاعبين</span></div><p class="gm-q">اختر طالبين</p><div class="gm-opts">' + L.map(x => '<button type="button" class="gm-opt' + (d.a === x.key || d.b === x.key ? ' right' : '') + '" data-dsel="' + E(x.key) + '">' + E(x.name) + '</button>').join('') + '</div><button type="button" id="duelStart"' + (d.a && d.b ? '' : ' disabled') + '>ابدأ التحدي</button>' + (d.a && d.b ? '' : '<p class="px-note">' + (L.length < 2 ? 'محتاج طالبين على الأقل في كشف الطلاب عشان التحدي' : 'اختر طالبين عشان تبدأ التحدي') + '</p>');
   if (d.phase === 'end') { const w = d.sa > d.sb ? d.a : d.b; pxG.stu = w; return back + '<span class="px-badge info">النتيجة</span></div><div class="px-card gm-res"><div class="big">' + toArNum(d.sa) + ' : ' + toArNum(d.sb) + '</div><div class="px-sub">الفائز: ' + E(nm(w)) + '</div></div>' + gmAwardBtn(stu, 'تحدي العجلة') + '<button type="button" class="secondary" data-gm="duel">تحدي جديد</button>'; }
   const pk = d.turn ? d.b : d.a;
   return back + '<span class="px-badge">' + E(nm(d.a)) + ' ' + toArNum(d.sa) + ' : ' + toArNum(d.sb) + ' ' + E(nm(d.b)) + '</span></div><p class="gm-q">الدور على ' + E(nm(pk)) + ' · لفّة ' + toArNum(Math.floor(d.n / 2) + 1) + (d.n >= 10 ? ' (إضافية)' : ' من ٥') + '</p><div class="gm-spin' + (d.spin ? ' go' : '') + '" id="gmSpin">' + E(d.cur ? d.cur[1] : '؟') + '</div>' +
@@ -8078,26 +8140,64 @@ function gmDuelRes(ok) {
 
 /* ===== المعلم: نقاط ومكافآت شخصية ===== */
 (function () {
-  const K = 'quran_platform_teacher'; let T; try { T = JSON.parse(safeStorageGet(K) || '') || {}; } catch (e) { T = {}; }
-  T.log = T.log || []; T.rw = T.rw || [{ n: 'شاي أو قهوة مميزة', c: 20 }, { n: 'كتاب جديد', c: 100 }];
+  const K = 'quran_platform_teacher'; let T;
+  const SUGG = [
+    { n: 'شاي أو قهوة مميزة', c: 20 }, { n: 'قطعة حلوى أو شوكولاتة', c: 15 }, { n: 'آيس كريم أو حلو تحبه', c: 30 },
+    { n: 'وجبة تحبها (غدا أو عشا)', c: 120 }, { n: 'قيلولة أو ساعة راحة بدون إزعاج', c: 25 },
+    { n: 'مشوار مشي أو دراجة في مكان جميل', c: 40 }, { n: 'فيلم أو مسلسل تحبه', c: 40 },
+    { n: 'حصة رياضة أو سباحة', c: 60 }, { n: 'هدية صغيرة لنفسك', c: 80 }, { n: 'كتاب جديد', c: 100 }
+  ];
+  const ldT = () => { try { T = JSON.parse(safeStorageGet(K) || '') || {}; } catch (e) { T = {}; } T.log = T.log || []; T.rw = T.rw || SUGG.slice(0, 5).concat(SUGG.slice(9)).map(x => ({ n: x.n, c: x.c })); };
+  ldT();
   const bal = () => T.log.reduce((a, x) => a + x.p, 0), save = () => safeStorageSet(K, JSON.stringify(T)), E = escapeHTML;
-  const ACT = [['حضرت الحصة', 5], ['أذكار الصباح والمساء', 3], ['راجعت الحفظ', 3], ['جهّزت الدرس', 2], ['ورد القرآن', 5]];
+  const CATS = ['الحلقة والطلاب', 'الورد والعبادة', 'تطوير نفسك', 'صحتك'];
+  const ACT = [
+    ['حضرت الحصة', 5, 0], ['جهّزت الدرس', 2, 0], ['راجعت الحفظ', 3, 0], ['تابعت طالب غايب أو متعثر', 3, 0], ['ابتكرت نشاط أو لعبة للطلاب', 4, 0], ['شجّعت طالب بكلمة طيبة', 1, 0],
+    ['ورد القرآن', 5, 1], ['أذكار الصباح والمساء', 3, 1], ['صلاة الضحى أو قيام ركعتين', 3, 1], ['صدقة ولو بسيطة', 2, 1], ['دعوت لطلابي', 1, 1],
+    ['قرأت صفحات في كتاب نافع', 3, 2], ['شاهدت أو سمعت درس علم', 3, 2], ['تعلمت حاجة جديدة في التجويد أو التدريس', 4, 2], ['حضرت دورة أو لقاء علمي', 5, 2],
+    ['مشي ٢٠ دقيقة', 3, 3], ['تمارين خفيفة', 3, 3], ['شربت ٨ أكواب ماء', 2, 3], ['أكلة صحية', 2, 3], ['نمت كفاية', 2, 3]
+  ];
+  const addDays = (iso, n) => { const p = iso.split('-').map(Number); return getTodayISO(new Date(p[0], p[1] - 1, p[2] + n, 12)); };
+  function streak() {
+    const days = new Set(T.log.filter(x => x.p > 0).map(x => x.d)); let d = getTodayISO(), n = 0;
+    if (!days.has(d)) d = addDays(d, -1);
+    while (days.has(d)) { n++; d = addDays(d, -1); }
+    return n;
+  }
+  function cheer(n) {
+    if (n === 0) return 'ابدأ بإنجاز صغير، وربنا يبارك لك';
+    if (n < 3) return 'بداية حلوة، كمّل بإذن الله';
+    if (n < 6) return 'ما شاء الله، يوم نشيط';
+    return 'يوم مبارك، جزاك الله خيرًا على همّتك';
+  }
   function render() {
-    const z = document.getElementById('teacherBody'); if (!z) return; const today = getTodayISO();
-    z.innerHTML = '<div class="px-card px-center"><div class="gm-res"><div class="big">' + toArNum(bal()) + '</div><div class="px-sub">رصيد نقاط المعلم</div></div></div><h3>سجّل إنجاز اليوم</h3><div class="gm-opts">' +
-      ACT.map((a, i) => { const dn = T.log.some(x => x.d === today && x.w === a[0]); return '<button type="button" class="gm-opt' + (dn ? ' right' : '') + '" data-ta="' + i + '"' + (dn ? ' disabled' : '') + '>' + a[0] + ' +' + toArNum(a[1]) + '</button>'; }).join('') +
-      '</div><h3>مكافآتي</h3>' + T.rw.map((r, i) => '<div class="px-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0"><span>' + E(r.n) + ' · ' + toArNum(r.c) + ' نقطة</span><button type="button" data-tr="' + i + '"' + (bal() >= r.c ? '' : ' disabled') + '>استبدل</button></div>').join('') +
-      '<details style="margin-top:8px"><summary>إضافة مكافأة</summary><input id="trName" placeholder="اسم المكافأة" style="width:100%;margin:6px 0"><input id="trCost" type="number" placeholder="التكلفة بالنقاط" style="width:100%;margin-bottom:6px"><button type="button" id="trAdd">إضافة</button></details>';
+    const z = document.getElementById('teacherBody'); if (!z) return; ldT(); const today = getTodayISO();
+    const todayLog = T.log.filter(x => x.d === today && x.p > 0), todayPts = todayLog.reduce((a, x) => a + x.p, 0), st = streak();
+    const have = new Set(T.rw.map(r => r.n));
+    const row = 'class="px-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0"';
+    z.innerHTML = '<div class="px-card px-center"><div class="gm-res"><div class="big">' + toArNum(bal()) + '</div><div class="px-sub">رصيد نقاط المعلم</div></div>' +
+      '<p class="px-sub" style="margin:8px 0 0">النهاردة: ' + toArNum(todayLog.length) + ' إنجاز · +' + toArNum(todayPts) + ' نقطة' + (st > 0 ? ' · 🔥 ' + toArNum(st) + ' يوم متتالي' : '') + '</p>' +
+      '<p class="px-sub" style="margin:4px 0 0">' + cheer(todayLog.length) + '</p></div><h3>سجّل إنجاز اليوم</h3>' +
+      CATS.map((c, ci) => '<h4 style="margin:12px 4px 6px">' + c + '</h4><div class="gm-opts">' + ACT.map((a, i) => [a, i]).filter(([a]) => a[2] === ci).map(([a, i]) => { const dn = T.log.some(x => x.d === today && x.w === a[0]); return '<button type="button" class="gm-opt' + (dn ? ' right' : '') + '" data-ta="' + i + '"' + (dn ? ' disabled' : '') + '>' + a[0] + ' +' + toArNum(a[1]) + '</button>'; }).join('') + '</div>').join('') +
+      '<h3>مكافآتي</h3>' + T.rw.map((r, i) => '<div ' + row + '><span>' + E(r.n) + ' · ' + toArNum(r.c) + ' نقطة</span><span style="display:flex;gap:6px"><button type="button" data-tr="' + i + '"' + (bal() >= r.c ? '' : ' disabled') + '>استبدل</button><button type="button" class="secondary" data-td="' + i + '" aria-label="حذف المكافأة">✕</button></span></div>').join('') +
+      '<details style="margin-top:8px"><summary>مكافآت مقترحة (أكل، راحة، رياضة)</summary>' + (SUGG.filter(x => !have.has(x.n)).map((x, i) => '<div ' + row + '><span>' + E(x.n) + ' · ' + toArNum(x.c) + ' نقطة</span><button type="button" class="secondary" data-ts="' + SUGG.indexOf(x) + '">إضافة</button></div>').join('') || '<p class="px-sub">ضفت كل المقترحات.</p>') + '</details>' +
+      '<details style="margin-top:8px"><summary>إضافة مكافأة من عندك</summary><input id="trName" placeholder="اسم المكافأة" style="width:100%;margin:6px 0"><input id="trCost" type="number" placeholder="التكلفة بالنقاط" style="width:100%;margin-bottom:6px"><button type="button" id="trAdd">إضافة</button></details>' +
+      '<h3>آخر ما سجّلته</h3>' + (T.log.length ? T.log.map((x, i) => [x, i]).slice(-6).reverse().map(([x, i]) => '<div ' + row + '><span>' + E(x.d || '') + ' · ' + E(x.w) + ' · ' + (x.p > 0 ? '+' : '') + toArNum(x.p) + '</span><button type="button" class="secondary" data-tu="' + i + '">تراجع</button></div>').join('') : '<p class="px-sub">لسه مفيش تسجيلات.</p>');
   }
   document.addEventListener('click', e => {
     const z = document.getElementById('teacherZone'); if (!z || !z.contains(e.target)) return;
-    const a = e.target.closest('[data-ta]'), r = e.target.closest('[data-tr]');
-    if (a) { const x = ACT[+a.dataset.ta]; T.log.push({ w: x[0], p: x[1], d: getTodayISO() }); save(); showToast('+' + x[1] + ' نقاط'); render(); }
-    else if (r) { const x = T.rw[+r.dataset.tr]; if (bal() >= x.c) { T.log.push({ w: 'استبدال: ' + x.n, p: -x.c, d: getTodayISO() }); save(); showToast('بالهنا والشفا'); render(); } }
+    ldT();
+    const a = e.target.closest('[data-ta]'), r = e.target.closest('[data-tr]'), u = e.target.closest('[data-tu]'), d = e.target.closest('[data-td]'), sg = e.target.closest('[data-ts]');
+    if (u) { const x = T.log[+u.dataset.tu]; if (x && confirm('تراجع عن «' + x.w + '»؟')) { T.log.splice(+u.dataset.tu, 1); save(); showToast('تم التراجع'); render(); } }
+    else if (d) { const x = T.rw[+d.dataset.td]; if (x && confirm('حذف المكافأة «' + x.n + '»؟')) { T.rw.splice(+d.dataset.td, 1); save(); render(); } }
+    else if (sg) { const x = SUGG[+sg.dataset.ts]; if (x && !T.rw.some(q => q.n === x.n)) { T.rw.push({ n: x.n, c: x.c }); save(); showToast('اتضافت للمكافآت'); render(); } }
+    else if (a) { const x = ACT[+a.dataset.ta]; T.log.push({ w: x[0], p: x[1], d: getTodayISO() }); save(); showToast('+' + x[1] + ' نقاط، بارك الله فيك'); render(); }
+    else if (r) { const x = T.rw[+r.dataset.tr]; if (bal() >= x.c) { T.log.push({ w: 'استبدال: ' + x.n, p: -x.c, d: getTodayISO() }); save(); showToast('بالهنا والشفا، تستاهل'); render(); } }
     else if (e.target.id === 'trAdd') { const n = document.getElementById('trName').value.trim(), c = +document.getElementById('trCost').value; if (n && c > 0) { T.rw.push({ n, c }); save(); render(); } }
   });
   document.querySelector('.seg-tab[data-tab="teacherZone"]')?.addEventListener('click', render);
 })();
+
 
 /* ===== تقسيم «المزيد» لمجموعات + الأكثر استخدامًا ===== */
 (function () {
@@ -8118,8 +8218,35 @@ function gmDuelRes(ok) {
     wrap.innerHTML = top.length ? '<span style="width:100%;font-size:.85em;opacity:.8">الأكثر استخدامًا</span>' : '';
     top.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'secondary'; b.textContent = it[k].textContent.trim(); b.onclick = () => it[k].click(); wrap.appendChild(b); });
   }
-  Object.keys(it).forEach(k => it[k].addEventListener('click', () => { fav[k] = (fav[k] || 0) + 1; safeStorageSet(FK, JSON.stringify(fav)); favs(); }));
+  Object.keys(it).forEach(k => it[k].addEventListener('click', () => { try { fav = JSON.parse(safeStorageGet(FK) || '{}') || {}; } catch (e) { fav = {}; } fav[k] = (fav[k] || 0) + 1; safeStorageSet(FK, JSON.stringify(fav)); favs(); }));
   favs();
+})();
+
+/* v94: عناوين الأعمدة تتنسخ تلقائيًا لكل خلية لتظهر كعناوين في كروت الموبايل */
+(function setupCardLabels(){
+  const IDS = ['studentsTotalTable','attTable','absenceLogTable'];
+  const FIX = { 'م': 'الرقم' };
+  IDS.forEach(id => {
+    const table = document.getElementById(id);
+    if (!table || !table.tBodies[0]) return;
+    const heads = [...table.querySelectorAll('thead th')].map(th => {
+      const t = th.textContent.trim();
+      return FIX[t] || t;
+    });
+    let busy = false;
+    const apply = () => {
+      if (busy) return; busy = true;
+      table.tBodies[0].querySelectorAll('tr').forEach(tr => {
+        [...tr.cells].forEach((td, i) => {
+          if (td.colSpan > 1) return;
+          if (heads[i] && td.dataset.label !== heads[i]) td.dataset.label = heads[i];
+        });
+      });
+      busy = false;
+    };
+    new MutationObserver(apply).observe(table.tBodies[0], { childList: true, subtree: true });
+    apply();
+  });
 })();
 </script>
 </body>
