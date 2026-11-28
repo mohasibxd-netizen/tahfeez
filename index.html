@@ -942,6 +942,12 @@ body.night-mode .pt-hero{background:linear-gradient(150deg,var(--hdr1,#08201c) 0
 .adhkar-progress:not(:empty){display:block}
 .adhkar-progress span{position:relative;z-index:1;font-weight:700}
 .adhkar-progress i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent-soft);transition:width .5s ease}
+.trash-card{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.trash-card .tc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trash-card .tc-name{font-weight:800;font-size:15px}
+.trash-card .tc-meta{color:var(--muted);font-size:12.5px}
+.trash-card .tc-actions{display:flex;gap:8px}
+.trash-card .tc-actions button{flex:1}
 .action-pill{position:fixed;z-index:87;left:50%;bottom:80px;transform:translateX(-50%);padding:11px 18px;border-radius:999px;background:var(--toast-bg);color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.28);white-space:nowrap;animation:waterPop .25s ease-out}
 .water-progress{height:8px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:10px}
 .water-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#0ea5e9);transition:width .5s ease}
@@ -1591,6 +1597,57 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .hm-mini-btn{width:100%;margin-top:auto}
 .hm-quick{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;font-size:14px;font-weight:700}
 .hm-quick svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* === v87: النقاط والحديقة والمتجر والتأجيل === */
+.px-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.px-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.px-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.px-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:8px 0 0}
+.px-lbl{font-size:13px;color:var(--muted);margin:12px 0 6px}
+.px-empty{text-align:center;color:var(--muted);padding:22px 8px}
+.px-badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.px-badge.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.px-badge.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.px-badge.info{background:var(--accent-soft);color:var(--primary);border-color:transparent}
+.px-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border);flex-wrap:wrap}
+.px-row:first-of-type{border-top:0}
+.px-row-main{flex:1;min-width:140px}
+.px-mini{flex:0 0 100%;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.px-mini button{flex:1 1 0;padding:7px 8px;font-size:13px}
+.px-bar{height:9px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;margin:8px 0 4px}
+.px-bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.px-bar-top{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.px-bar-top select{flex:1}
+.px-stu{display:flex;align-items:center;gap:12px;cursor:pointer}
+.px-tree{flex:none;line-height:0}
+.px-stu-main{flex:1;min-width:0}
+.px-rank{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--surface-2);flex:none}
+.px-rank.r1{background:var(--warn-bg);color:var(--warn)}
+.px-alert{font-size:13px;padding:9px 12px;border-radius:12px;margin-bottom:8px}
+.px-alert.bad{background:var(--bad-bg);color:var(--bad)}
+.px-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.px-grid .px-card{margin:0}
+.px-gift{position:relative;display:flex;flex-direction:column;gap:6px}
+.px-gfoot{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.px-x{position:absolute;top:4px;left:4px;width:24px;height:24px;padding:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--muted);border:0;font-size:16px;line-height:1}
+.px-set{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.px-set label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.px-center{text-align:center;line-height:1.8}
+.px-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+.px-dlg{background:var(--surface);color:var(--text);border-radius:20px;padding:16px;width:100%;max-width:420px;max-height:88vh;overflow:auto;box-shadow:var(--shadow)}
+.px-dlg h3{margin:0 0 10px;font-size:17px}
+.px-dbody input,.px-dbody select{width:100%;margin-bottom:8px}
+.px-dact{display:flex;gap:8px;margin-top:12px}
+.px-dact button{flex:1}
+.px-chips{display:flex;gap:6px;flex-wrap:wrap}
+.px-chip{padding:7px 12px;font-size:13px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);box-shadow:none}
+.px-chip.on{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+.px-checks{max-height:180px;overflow:auto;border:1px solid var(--border);border-radius:12px;padding:6px 10px}
+.px-checks label{display:flex;align-items:center;gap:8px;padding:5px 0}
+.px-checks input{width:auto;margin:0}
+#pxTabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#pxTabs button{flex:1 1 calc(50% - 6px)}
+.ds-chip.postponed{color:#d68a1c;border-color:#d68a1c}
 </style>
 </head>
 <body>
@@ -1648,8 +1705,10 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>اليوم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="recitationPlan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg>تسميع اليوم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>الحضور والمتابعة</button>
+    <button class="seg-tab" role="tab" aria-selected="false" data-tab="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg>المحذوفات</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>النسخ والطباعة</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="studentsOverview"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.3.2 3.8 1.7 4.2 4"/></svg>الطلاب</button>
+    <button class="seg-tab" role="tab" aria-selected="false" data-tab="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg>النقاط</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>الصلاة</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg>الأذكار</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg>المصحف</button>
@@ -1787,6 +1846,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     <div class="ds-days" id="dsDays"></div>
     <div class="ds-summary" id="dsSummary"></div>
     <div class="ds-list" id="dsList"></div>
+    <div id="pxPostList"></div>
     <div class="toolbar ds-tools">
       <button type="button" class="secondary" id="btnAlertToggle">🔔 التنبيه: مفعّل</button>
       <button type="button" class="secondary" id="btnAlertPerm">إشعارات الجهاز</button>
@@ -1926,6 +1986,12 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   </section>
 
   <!-- 4. النسخ والتصدير والطباعة -->
+  <section id="pointsZone" class="panel" role="tabpanel">
+    <div class="panel-top"><h2>🌳 النقاط والحديقة</h2></div>
+    <div id="pxTabs"><button type="button" class="secondary active-filter" data-pv="students">الطلاب</button><button type="button" class="secondary" data-pv="leaders">الأوائل</button><button type="button" class="secondary" data-pv="store">المتجر</button><button type="button" class="secondary" data-pv="groups">المجموعات</button></div>
+    <div id="pxBody"></div>
+  </section>
+
   <section id="backupTools" class="panel" role="tabpanel">
     <div class="panel-top">
       <h2>💾 النسخ الاحتياطي والتصدير والطباعة</h2>
@@ -2131,6 +2197,23 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     <p class="hint-text">أذكار محفوظة تلقائيًا على جهازك.</p>
   </section>
 
+  <section id="trashZone" class="panel" role="tabpanel">
+    <div class="panel-top">
+      <h2>🗑️ سجل المحذوفات</h2>
+      <div class="stats" id="statsTrash"></div>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="secondary active-filter" data-trash-filter="all">الكل</button>
+      <button type="button" class="secondary" data-trash-filter="student">👤 طلاب</button>
+      <button type="button" class="secondary" data-trash-filter="absence">🚫 غياب</button>
+      <button type="button" class="secondary" data-trash-filter="row">📅 مواعيد وتسميع</button>
+      <input id="searchTrash" class="search-box" type="search" placeholder="ابحث في المحذوفات...">
+      <button type="button" class="danger" id="btnEmptyTrash">🗑️ تفريغ المحذوفات</button>
+    </div>
+    <div id="trashList"></div>
+    <p class="hint-text">أي حاجة بتتحذف بتفضل هنا 30 يوم وتقدر ترجعها، وبعدها بتتمسح تلقائيًا. السجل بيدخل في النسخة الاحتياطية.</p>
+  </section>
+
   <section id="mushafZone" class="panel" role="tabpanel">
     <div class="panel-top">
       <h2>📖 المصحف الميسّر بالتجويد والحركات</h2>
@@ -2160,7 +2243,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <div class="bn-backdrop" id="bnBackdrop" hidden></div>
 <div class="bn-sheet" id="bnSheet" role="dialog" aria-label="المزيد" hidden>
   <div class="bn-sheet-title">المزيد</div>
-  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>الأذكار</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button></div>
+  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg><span>النقاط والحديقة</span></button><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>الأذكار</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button><button type="button" class="bn-more-item" data-go="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg><span>المحذوفات</span></button></div>
 </div>
 <nav class="bottom-nav" id="bottomNav" aria-label="التنقل السفلي"><button type="button" class="bn-item active" data-go="homeScreen" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button><button type="button" class="bn-item" data-go="appointments" aria-label="المواعيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>المواعيد</span></button><button type="button" class="bn-item" data-go="recitationPlan" aria-label="التسميع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg><span>التسميع</span></button><button type="button" class="bn-item" data-go="studentsOverview" aria-label="الطلاب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.3.2 3.8 1.7 4.2 4"/></svg><span>الطلاب</span></button><button type="button" class="bn-item" id="bnMore" aria-haspopup="dialog" aria-expanded="false" aria-label="المزيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>المزيد</span><i class="bn-dot" hidden></i></button></nav>
 
@@ -2270,7 +2353,7 @@ const DAY_ICS = { 'السبت': 'SA', 'الأحد': 'SU', 'الاثنين': 'MO'
 let dsSelectedDay = '';
 const MODES = ['أون لاين','أوف لاين'];
 const APPT_TYPES = ['حفظ عادي','حفظ بالإجازة'];
-const APPT_STATUS = ['مؤكد','بانتظار التأكيد','تم','ملغي','غائب'];
+const APPT_STATUS = ['مؤكد','بانتظار التأكيد','تم','مؤجّل','ملغي','غائب'];
 const MATERIAL_KINDS = ['أساسي','ماضي قريب','ماضي بعيد','متن'];
 const RECITE_STATES = ['سمّع','لم يسمّع','إعادة'];
 const MASTERY_LEVELS = ['حافظ','مش حافظ','إعادة'];
@@ -2544,10 +2627,12 @@ function refreshAllViews() {
   updateBackupStats();
   renderAbsenceLog();
   renderStudentsTotalTable();
+  renderTrash();
   renderAdhkarSection();
   updateBackupNudge();
   fillStudentSelects();
   try { renderHome(); } catch (e) {}
+  try { renderPoints(); } catch (e) {}
 }
 
 function updateRowHighlight(kind) {
@@ -2562,7 +2647,7 @@ function updateRowHighlight(kind) {
       const isOk = st === 'مؤكد' || st === 'تم';
       if (isOk) tr.classList.add('status-done');
       else if (isAbsentStatus(st) || st === 'ملغي') tr.classList.add('status-bad');
-      else if (st === 'بانتظار التأكيد') tr.classList.add('status-warn');
+      else if (st === 'بانتظار التأكيد' || st === 'مؤجّل') tr.classList.add('status-warn');
 
       if (confirmBtn) {
         confirmBtn.classList.toggle('confirmed', isOk);
@@ -2746,9 +2831,14 @@ function addRow(kind, values = [], focusFirst = false) {
       const stillHas = readRows('appt').some(r => studentKey(r[0]) === k);
       if (!stillHas) cascade = purgeStudentSchedule(nm, false);
     }
-    showActionPill('↩ تراجع عن حذف «' + (nm || 'السجل') + '»', () => { if (cascade) restoreStudentSchedule(cascade); addRow(kind, vals, false); saveData(kind); showToast('تم استرجاع السجل'); });
+    let trashId = null;
+    if (nm || vals.some(v => v)) {
+      const dTxt = kind === 'appt' ? vals[4] : vals[1];
+      trashId = addToTrash(kind, (kind === 'appt' ? 'موعد: ' : 'تسميع: ') + (nm || 'بدون اسم') + (dTxt ? ' — ' + dTxt : ''), { kind, vals, cascade });
+    }
+    showActionPill('↩ تراجع عن حذف «' + (nm || 'السجل') + '»', () => { if (cascade) restoreStudentSchedule(cascade); addRow(kind, vals, false); saveData(kind); if (trashId) dropTrash(trashId); refreshAllViews(); showToast('تم استرجاع السجل'); });
     saveData(kind);
-    showToast('تم حذف السجل');
+    showToast('تم حذف السجل (موجود في المحذوفات)');
   });
 
   group.appendChild(confirmBtn);
@@ -3151,7 +3241,7 @@ function restoreStudentSchedule(backup) {
     writeWeeklyScheduleMap(mapObj);
   }
   if (backup.rosterItem) {
-    const roster = readRosterStudents();
+    const roster = readRosterStudents().filter(x => studentKey(x.name) !== key);
     roster.push(backup.rosterItem);
     writeRosterStudents(roster);
   }
@@ -3165,9 +3255,10 @@ function removeStudentWeeklyRow(studentName) {
   if (!clean) return;
   if (!confirm('إزالة «' + clean + '» من جدول الأيام والمواعيد القادمة؟ سجل الحضور والتسميع القديم يفضل محفوظ.')) return;
   const backup = purgeStudentSchedule(clean, true);
+  const trashId = addToTrash('student', clean, backup);
   saveData('appt');
-  showActionPill('↩ تراجع عن إزالة «' + clean + '»', () => { restoreStudentSchedule(backup); showToast('تم استرجاع الطالب'); });
-  showToast(`تمت إزالة «${clean}» نهائيًا من الجدول والمواعيد`);
+  showActionPill('↩ تراجع عن إزالة «' + clean + '»', () => { restoreStudentFromBackup(backup); dropTrash(trashId); refreshAllViews(); showToast('تم استرجاع الطالب'); });
+  showToast(`تمت إزالة «${clean}» من الجدول والمواعيد (موجود في المحذوفات)`);
 }
 
 function openAddStudentDialog() {
@@ -3868,10 +3959,14 @@ function renderAbsenceLog() {
       btn.className = 'danger';
       btn.textContent = 'حذف';
       btn.addEventListener('click', () => {
+        const old = readAbsenceLog().find(x => x.id === entry.id);
         const updated = readAbsenceLog().filter(x => x.id !== entry.id);
         writeAbsenceLog(updated);
+        let trashId = null;
+        if (old) trashId = addToTrash('absence', 'غياب: ' + entry.name + (entry.date ? ' — ' + entry.date : ''), old);
         refreshAllViews();
-        showToast('تم حذف سجل الغياب');
+        if (trashId) showActionPill('↩ تراجع عن حذف الغياب', () => { restoreTrashItem(trashId); });
+        showToast('تم حذف سجل الغياب (موجود في المحذوفات)');
       });
       delCell.appendChild(btn);
     } else {
@@ -3933,12 +4028,142 @@ function unhideRosterStudent(studentName) {
   writeHiddenRosterNames(hidden);
 }
 
+
+/* ===== سجل المحذوفات (v86) ===== */
+const TRASH_KEY = 'quran_platform_trash_v1';
+const TRASH_DAYS = 30;
+let trashFilter = 'all';
+
+function readTrash() {
+  let list = [];
+  try {
+    const raw = safeStorageGet(TRASH_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    list = Array.isArray(parsed) ? parsed : [];
+  } catch (e) { list = []; }
+  const limit = Date.now() - TRASH_DAYS * 86400000;
+  const kept = list.filter(it => it && it.deletedAt >= limit);
+  if (kept.length !== list.length) writeTrash(kept);
+  return kept;
+}
+function writeTrash(list) { safeStorageSet(TRASH_KEY, JSON.stringify(list)); }
+
+function addToTrash(type, label, payload) {
+  const id = String(Date.now()) + '_' + Math.random().toString(36).slice(2, 6);
+  const list = readTrash();
+  list.unshift({ id, type, label, deletedAt: Date.now(), payload });
+  writeTrash(list);
+  return id;
+}
+function dropTrash(id) { writeTrash(readTrash().filter(it => it.id !== id)); }
+
+function trashTypeLabel(it) {
+  if (it.type === 'student') return '👤 طالب';
+  if (it.type === 'absence') return '🚫 غياب';
+  if (it.type === 'appt') return '📅 موعد';
+  if (it.type === 'plan') return '📖 تسميع';
+  return 'عنصر';
+}
+function trashGroup(it) { return it.type === 'student' ? 'student' : it.type === 'absence' ? 'absence' : 'row'; }
+
+function renderTrash() {
+  const box = document.getElementById('trashList');
+  const stats = document.getElementById('statsTrash');
+  if (!box || !stats) return;
+  const all = readTrash();
+  const q = (document.getElementById('searchTrash')?.value || '').trim().toLowerCase();
+  const list = all.filter(it => (trashFilter === 'all' || trashGroup(it) === trashFilter) && (!q || String(it.label).toLowerCase().includes(q)));
+  stats.innerHTML = `<span class="stat-pill ${all.length ? 'warn' : ''}">المحذوفات: ${all.length}</span>`;
+  box.innerHTML = '';
+  if (!list.length) {
+    box.innerHTML = tibyanEmptyCardHtml('لا توجد عناصر محذوفة', 'أي طالب أو غياب أو موعد تحذفه هيظهر هنا وتقدر ترجعه.');
+    return;
+  }
+  list.forEach(it => {
+    const left = Math.max(0, Math.ceil((it.deletedAt + TRASH_DAYS * 86400000 - Date.now()) / 86400000));
+    const when = new Date(it.deletedAt).toLocaleString('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+    const card = document.createElement('div');
+    card.className = 'trash-card';
+    card.innerHTML =
+      `<div class="tc-top"><span class="tc-name">${escapeHTML(it.label)}</span><span class="badge neutral">${trashTypeLabel(it)}</span></div>` +
+      `<div class="tc-meta">اتحذف: ${escapeHTML(when)} — يتبقى ${left} يوم قبل المسح التلقائي</div>`;
+    const act = document.createElement('div');
+    act.className = 'tc-actions';
+    const rb = document.createElement('button');
+    rb.type = 'button'; rb.textContent = '↩ استرجاع';
+    rb.addEventListener('click', () => restoreTrashItem(it.id));
+    const db = document.createElement('button');
+    db.type = 'button'; db.className = 'danger'; db.textContent = 'حذف نهائي';
+    db.addEventListener('click', () => {
+      if (!confirm('حذف «' + it.label + '» نهائيًا؟ مش هتقدر ترجعه بعد كده.')) return;
+      dropTrash(it.id); renderTrash(); showToast('تم الحذف نهائيًا');
+    });
+    act.appendChild(rb); act.appendChild(db);
+    card.appendChild(act);
+    box.appendChild(card);
+  });
+}
+
+function restoreStudentFromBackup(b) {
+  const key = studentKey(b.name);
+  if (b.mapEntry) {
+    const mapObj = readWeeklyScheduleMap();
+    mapObj[key] = b.mapEntry;
+    writeWeeklyScheduleMap(mapObj);
+  }
+  if (b.rosterItem) {
+    const roster = readRosterStudents().filter(x => studentKey(x.name) !== key);
+    roster.push(b.rosterItem);
+    writeRosterStudents(roster);
+  }
+  unhideRosterStudent(b.name);
+  (b.apptRows || []).forEach(v => addRow('appt', v, false));
+  if ((b.apptRows || []).length) saveData('appt');
+}
+
+function restoreTrashItem(id) {
+  const it = readTrash().find(x => x.id === id);
+  if (!it) return;
+  const pl = it.payload || {};
+  if (it.type === 'student') {
+    const key = studentKey(pl.name);
+    const exists = readRosterStudents().some(x => studentKey(x.name) === key) && !readHiddenRosterNames().includes(key);
+    if (exists && !confirm('فيه طالب بنفس الاسم حاليًا. استبداله ببيانات المحذوف؟')) return;
+    restoreStudentFromBackup(pl);
+  } else if (it.type === 'absence') {
+    const log = readAbsenceLog();
+    if (!log.some(x => x.id === pl.id)) log.unshift(pl);
+    writeAbsenceLog(log);
+  } else if (it.type === 'appt' || it.type === 'plan') {
+    if (pl.cascade) restoreStudentFromBackup(pl.cascade);
+    addRow(pl.kind, pl.vals, false);
+    saveData(pl.kind);
+  }
+  dropTrash(id);
+  refreshAllViews();
+  showToast('تم استرجاع «' + it.label + '»');
+}
+
+function emptyTrash() {
+  const n = readTrash().length;
+  if (!n) { showToast('سجل المحذوفات فاضي'); return; }
+  if (!confirm('مسح كل المحذوفات (' + n + ') نهائيًا؟ مش هتقدر ترجعهم.')) return;
+  writeTrash([]); renderTrash(); showToast('تم تفريغ المحذوفات');
+}
+
 function removeStudentFromRoster(studentName) {
   const clean = normalizeStudentName(studentName);
   if (!clean) return;
   const key = studentKey(clean);
 
-  const updatedRoster = readRosterStudents().filter(
+  const oldRoster = readRosterStudents();
+  const trashId = addToTrash('student', clean, {
+    name: clean,
+    rosterItem: oldRoster.find(item => studentKey(item.name) === key) || null,
+    mapEntry: readWeeklyScheduleMap()[key] || null,
+    apptRows: []
+  });
+  const updatedRoster = oldRoster.filter(
     item => studentKey(item.name) !== key
   );
   writeRosterStudents(updatedRoster);
@@ -3950,7 +4175,8 @@ function removeStudentFromRoster(studentName) {
   }
 
   refreshAllViews();
-  showToast(`تمت إزالة «${clean}» من كشف الطلاب`);
+  showActionPill('↩ تراجع عن حذف «' + clean + '»', () => { const t = readTrash().find(x => x.id === trashId); if (t) { restoreStudentFromBackup(t.payload); dropTrash(trashId); refreshAllViews(); showToast('تم استرجاع الطالب'); } });
+  showToast(`تمت إزالة «${clean}» من كشف الطلاب (موجود في المحذوفات)`);
 }
 
 function readRosterStudents() {
@@ -5003,6 +5229,13 @@ function bindEvents() {
     });
   });
 
+  document.querySelectorAll('[data-trash-filter]').forEach(b => b.addEventListener('click', () => {
+    trashFilter = b.dataset.trashFilter;
+    document.querySelectorAll('[data-trash-filter]').forEach(x => x.classList.toggle('active-filter', x === b));
+    renderTrash();
+  }));
+  document.getElementById('searchTrash')?.addEventListener('input', renderTrash);
+  document.getElementById('btnEmptyTrash')?.addEventListener('click', emptyTrash);
   document.getElementById('btnAddAppt')?.addEventListener('click', openAddStudentDialog);
   document.getElementById('btnAddWeeklyStudent')?.addEventListener('click', promptAddWeeklyStudent);
   document.getElementById('btnSyncWeeklyToAppt')?.addEventListener('click', syncWeeklyScheduleForToday);
@@ -5138,7 +5371,7 @@ function renderDailySchedule() {
       `<div class="ds-time">${escapeHTML(timeTxt)}</div>` +
       `<div class="ds-name">${escapeHTML(se.name)}</div>` +
       (chip ? `<span class="ds-chip ${chipCls}">${escapeHTML(chip)}</span>` : '') +
-      (st === 'تم' ? '<span class="ds-chip done">✅ تم</span>' : st === 'غائب' ? '<span class="ds-chip absent">❌ غائب</span>' : '');
+      (st === 'تم' ? '<span class="ds-chip done">✅ تم</span>' : st === 'غائب' ? '<span class="ds-chip absent">❌ غائب</span>' : st === 'مؤجّل' ? '<span class="ds-chip postponed">⏸ مؤجّل</span>' : '');
     if (isToday) {
       const act = document.createElement('div');
       act.className = 'ds-actions';
@@ -5148,7 +5381,10 @@ function renderDailySchedule() {
       const ab = document.createElement('button');
       ab.type = 'button'; ab.className = 'danger'; ab.textContent = 'غائب';
       ab.addEventListener('click', () => markTodayStatus(se.name, se.from, se.to, 'غائب'));
-      act.appendChild(ok); act.appendChild(ab);
+      const pp = document.createElement('button');
+      pp.type = 'button'; pp.className = 'secondary'; pp.textContent = 'تأجيل';
+      pp.addEventListener('click', () => pxPostponeDialog(se.name, se.from, se.to));
+      act.appendChild(ok); act.appendChild(ab); act.appendChild(pp);
       card.appendChild(act);
     }
     listEl.appendChild(card);
@@ -7059,6 +7295,320 @@ function renderHome() { renderHomePrayer(); renderHomeToday(); renderHomeWidgets
   const bk=document.querySelector('.seg-tab[data-tab="backupTools"]'), dot=moreBtn.querySelector('.bn-dot');
   if(bk&&dot){ const upd=()=>{ dot.hidden=!bk.classList.contains('nudge'); }; new MutationObserver(upd).observe(bk,{attributes:true,attributeFilter:['class']}); upd(); }
   const cur=document.querySelector('.seg-tab.active')?.dataset.tab; if(cur) sync(cur);
+})();
+
+// === v87: تأجيل الحصة + النقاط والحديقة + الأوائل + المتجر + المجموعات ===
+const PX = { cfg: 'quran_platform_pts_cfg_v1', spend: 'quran_platform_pts_spend_v1', gifts: 'quran_platform_gifts_v1', groups: 'quran_platform_groups_v1', post: 'quran_platform_postponed_v1' };
+const PX_REASONS = ['ظرف عندي', 'ظرف الطالب', 'مرض', 'إجازة'];
+const PX_STAGES = [
+  { name: 'بذرة', min: 0 }, { name: 'نبتة', min: 50 }, { name: 'شجيرة', min: 150 }, { name: 'شجرة مثمرة', min: 300 }
+];
+const PX_DEFAULT_GIFTS = [
+  { id: 'g1', title: 'قارئ اليوم', desc: 'يبدأ التسميع أولًا', cost: 20 },
+  { id: 'g2', title: 'اختيار اللعبة', desc: 'يختار لعبة الحلقة', cost: 40 },
+  { id: 'g3', title: 'شارة نجم الأسبوع', desc: 'تظهر له في الحلقة', cost: 60 },
+  { id: 'g4', title: 'شهادة تقدير', desc: 'تتبعت لولي الأمر', cost: 80 },
+  { id: 'g5', title: 'هدية رمزية', desc: 'قلم أو ملصق', cost: 120 },
+  { id: 'g6', title: 'صندوق المفاجآت', desc: 'هدية عشوائية', cost: 80, surprise: true }
+];
+let pxView = 'students', pxWeekOff = 0, pxStudent = '';
+
+function pxRead(k, d) { try { const r = safeStorageGet(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+function pxWrite(k, v) { safeStorageSet(k, JSON.stringify(v)); }
+function pxUid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+function pxCfg() {
+  const c = pxRead(PX.cfg, {});
+  if (!c.start) { c.start = getTodayISO(); pxWrite(PX.cfg, c); }
+  return Object.assign({ session: 10, recite: 5, penalty: 3, streakMin: 3, mult: 1.5 }, c);
+}
+function pxGifts() { let g = pxRead(PX.gifts, null); if (!Array.isArray(g)) { g = PX_DEFAULT_GIFTS.slice(); pxWrite(PX.gifts, g); } return g; }
+function pxAddDays(iso, n) { const p = iso.split('-').map(Number); const d = new Date(p[0], p[1] - 1, p[2], 12); d.setDate(d.getDate() + n); return getTodayISO(d); }
+function pxWeek(off) { const s = pxAddDays(getStartOfCurrentWeekISO(), off * 7); return { s, e: pxAddDays(s, 6) }; }
+function pxMonth() { const t = getTodayISO(); return { s: t.slice(0, 8) + '01', e: t.slice(0, 8) + '31' }; }
+function pxFmtDate(iso) { const p = String(iso || '').split('-'); return p.length === 3 ? Number(p[2]) + '/' + Number(p[1]) : ''; }
+
+// حساب كل شيء من البيانات الموجودة (الحصص والتسميع والغياب) بدون تسجيل إضافي، فمفيش حساب مرتين
+function pxCompute() {
+  const cfg = pxCfg(), hidden = new Set(readHiddenRosterNames());
+  const appt = readRows('appt'), plan = readRows('plan');
+  const stu = new Map();
+  const get = n => {
+    const nm = normalizeStudentName(n); if (!nm) return null;
+    const k = studentKey(nm); if (hidden.has(k)) return null;
+    if (!stu.has(k)) stu.set(k, { key: k, name: nm, sess: [], ev: [], earned: 0, pen: 0, spent: 0, balance: 0, streak: 0, done: 0, recites: 0, spends: [] });
+    return stu.get(k);
+  };
+  allStudentNames().forEach(get);
+  const doneDay = new Set();
+  appt.forEach(r => {
+    const s = get(r[0]); if (!s || !r[4] || r[4] < cfg.start) return;
+    if (r[7] === 'تم') { s.sess.push({ d: r[4], t: 'done' }); doneDay.add(s.key + '|' + r[4]); }
+    else if (r[7] === 'مؤجّل' || r[7] === 'غائب بعذر' || r[7] === 'اعتذار') { /* السلسلة بتتحمي */ }
+    else if (isAbsentStatus(r[7])) s.sess.push({ d: r[4], t: 'abs' });
+  });
+  readAbsenceLog().forEach(en => {
+    const s = get(en.name); if (!s || !en.date || en.date < cfg.start) return;
+    if (en.status === 'غائب بعذر' || en.status === 'اعتذار') return;
+    if (isAbsentStatus(en.status || 'غائب')) s.sess.push({ d: en.date, t: 'abs' });
+  });
+  stu.forEach(s => {
+    s.sess.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+    let run = 0;
+    s.sess.forEach(x => {
+      if (x.t === 'abs') { run = 0; s.ev.push({ d: x.d, p: 0, t: 'abs' }); return; }
+      const p = Math.round(cfg.session * (run >= cfg.streakMin ? cfg.mult : 1));
+      run++; s.done++; s.ev.push({ d: x.d, p, t: 'session' });
+    });
+    s.streak = run;
+  });
+  plan.forEach(r => {
+    const s = get(r[0]); if (!s || !r[1] || r[1] < cfg.start) return;
+    if (r[4] === RECITE_STATES[0]) { s.recites++; s.ev.push({ d: r[1], p: cfg.recite, t: 'recite', hs: Number(r[6]) || 0, ts: Number(r[7]) || 0 }); }
+    else if (r[4] === RECITE_STATES[1] && doneDay.has(s.key + '|' + r[1])) s.ev.push({ d: r[1], p: -cfg.penalty, t: 'pen' });
+  });
+  pxRead(PX.spend, []).forEach(x => { const s = stu.get(studentKey(x.name)); if (s) { s.spent += x.cost; s.spends.push(x); } });
+  stu.forEach(s => {
+    s.ev.forEach(e => { if (e.p > 0) s.earned += e.p; else if (e.p < 0) s.pen += -e.p; });
+    s.balance = Math.max(0, s.earned - s.pen - s.spent);
+    let st = 0; PX_STAGES.forEach((g, i) => { if (s.earned >= g.min) st = i; }); s.stage = st;
+    s.badges = pxBadges(s);
+  });
+  return stu;
+}
+function pxBadges(s) {
+  const out = [];
+  let clean = false;
+  for (let o = 0; o > -8 && !clean; o--) {
+    const w = pxWeek(o), ev = s.ev.filter(e => e.d >= w.s && e.d <= w.e);
+    if (ev.filter(e => e.t === 'session').length >= 2 && !ev.some(e => e.t === 'abs')) clean = true;
+  }
+  out.push({ t: 'أسبوع بلا غياب', ok: clean }, { t: '10 حصص', ok: s.done >= 10 }, { t: '50 تسميع', ok: s.recites >= 50 });
+  return out;
+}
+function pxTree(stage, fruits, sun, size) {
+  const sz = size || 90;
+  let g = '<ellipse cx="50" cy="92" rx="34" ry="4" fill="#8a6a3a" opacity=".35"/>';
+  if (stage === 0) g += '<ellipse cx="50" cy="88" rx="16" ry="5" fill="#8a6a3a"/><ellipse cx="50" cy="83" rx="4" ry="3" fill="#e9a23b"/>';
+  else if (stage === 1) g += '<path d="M50 90 V64" stroke="#3e9a3e" stroke-width="3" fill="none"/><ellipse cx="41" cy="62" rx="10" ry="6" fill="#4cb84c" transform="rotate(-25 41 62)"/><ellipse cx="60" cy="58" rx="11" ry="6" fill="#3e9a3e" transform="rotate(25 60 58)"/>';
+  else {
+    const big = stage === 3;
+    g += '<rect x="46" y="' + (big ? 52 : 62) + '" width="8" height="' + (big ? 40 : 30) + '" rx="3" fill="#8a6a3a"/>';
+    g += '<circle cx="50" cy="' + (big ? 40 : 54) + '" r="' + (big ? 28 : 19) + '" fill="#2f8f3a"/><circle cx="' + (big ? 38 : 43) + '" cy="' + (big ? 36 : 52) + '" r="' + (big ? 15 : 10) + '" fill="#43b04f"/><circle cx="' + (big ? 62 : 58) + '" cy="' + (big ? 44 : 56) + '" r="' + (big ? 14 : 9) + '" fill="#3aa046"/>';
+    if (big) { const pos = [[40, 34], [58, 30], [50, 48], [66, 44], [34, 46]]; for (let i = 0; i < Math.min(fruits, 5); i++) g += '<circle cx="' + pos[i][0] + '" cy="' + pos[i][1] + '" r="4" fill="#f0a020"/>'; }
+  }
+  if (sun) g += '<circle cx="14" cy="14" r="7" fill="#f6c83d"/><path d="M14 2v3M14 23v3M2 14h3M23 14h3" stroke="#f6c83d" stroke-width="2"/>';
+  return '<svg viewBox="0 0 100 100" width="' + sz + '" height="' + sz + '" role="img" aria-label="شجرة الطالب">' + g + '</svg>';
+}
+
+/* ---------- نافذة عامة ---------- */
+function pxDialog(title, bodyHTML, onOk, okLabel) {
+  const old = document.getElementById('pxModal'); if (old) old.remove();
+  const ov = document.createElement('div'); ov.id = 'pxModal'; ov.className = 'px-ov';
+  ov.innerHTML = '<div class="px-dlg" role="dialog" aria-label="' + escapeHTML(title) + '"><h3>' + escapeHTML(title) + '</h3><div class="px-dbody">' + bodyHTML + '</div><div class="px-dact">' + (onOk ? '<button type="button" id="pxOk">' + escapeHTML(okLabel || 'تأكيد') + '</button>' : '') + '<button type="button" class="secondary" id="pxNo">' + (onOk ? 'إلغاء' : 'إغلاق') + '</button></div></div>';
+  document.body.appendChild(ov);
+  const close = () => ov.remove();
+  ov.addEventListener('click', e => { if (e.target === ov) close(); });
+  ov.querySelector('#pxNo').addEventListener('click', close);
+  if (onOk) ov.querySelector('#pxOk').addEventListener('click', () => { if (onOk(ov) !== false) close(); });
+  return ov;
+}
+
+/* ---------- تأجيل الحصة ---------- */
+function pxPostponeDialog(name, from, to) {
+  let reason = PX_REASONS[0];
+  const ov = pxDialog('تأجيل حصة ' + name,
+    '<div class="px-lbl">السبب</div><div class="px-chips" id="pxReasons">' + PX_REASONS.map((r, i) => '<button type="button" class="px-chip' + (i ? '' : ' on') + '" data-r="' + r + '">' + r + '</button>').join('') + '</div>' +
+    '<div class="px-lbl">الموعد الجديد (اختياري)</div><input type="date" id="pxNewDate" min="' + getTodayISO() + '">' +
+    '<p class="px-note">السلسلة بتتحمي ومفيش خصم من النقاط.</p>',
+    () => {
+      const nd = ov.querySelector('#pxNewDate').value || '';
+      markTodayStatus(name, from, to, 'مؤجّل');
+      const list = pxRead(PX.post, []).filter(x => !(studentKey(x.name) === studentKey(name) && x.date === getTodayISO()));
+      list.unshift({ id: pxUid(), name, date: getTodayISO(), from: from || '', to: to || '', reason, newDate: nd, done: false });
+      pxWrite(PX.post, list); renderPostponed();
+    }, 'تأكيد التأجيل');
+  ov.querySelector('#pxReasons').addEventListener('click', e => {
+    const b = e.target.closest('.px-chip'); if (!b) return; reason = b.dataset.r;
+    ov.querySelectorAll('.px-chip').forEach(x => x.classList.toggle('on', x === b));
+  });
+}
+function pxPostState(p) {
+  if (p.done) return { t: 'اتعوّضت', c: 'ok' };
+  if (p.newDate) {
+    const k = studentKey(p.name);
+    if (readRows('appt').some(r => studentKey(r[0]) === k && r[4] === p.newDate && r[7] === 'تم')) return { t: 'اتعوّضت', c: 'ok' };
+    return { t: getArabicDayName(p.newDate) + ' ' + pxFmtDate(p.newDate), c: 'info' };
+  }
+  return { t: 'من غير موعد', c: 'warn' };
+}
+function renderPostponed() {
+  const el = document.getElementById('pxPostList'); if (!el) return;
+  const list = pxRead(PX.post, []);
+  const items = list.map(p => ({ p, st: pxPostState(p) }));
+  const pending = items.filter(x => x.st.c !== 'ok').length;
+  if (!items.length) { el.innerHTML = ''; return; }
+  items.sort((a, b) => (a.st.c === 'ok') - (b.st.c === 'ok'));
+  el.innerHTML = '<div class="px-card"><div class="px-head"><b>الحصص المؤجّلة</b><span class="px-badge warn">' + pending + ' لسه</span></div>' +
+    items.map(({ p, st }) => '<div class="px-row"><div class="px-row-main"><b>' + escapeHTML(p.name) + '</b> — ' + escapeHTML(getArabicDayName(p.date)) + ' ' + pxFmtDate(p.date) + '<div class="px-sub">السبب: ' + escapeHTML(p.reason) + '</div></div><span class="px-badge ' + st.c + '">' + escapeHTML(st.t) + '</span>' +
+      '<div class="px-mini">' + (st.c !== 'ok' ? '<button type="button" class="secondary" data-pa="date" data-id="' + p.id + '">حدّد موعد</button><button type="button" class="secondary" data-pa="done" data-id="' + p.id + '">تعوّضت</button>' : '') + '<button type="button" class="secondary" data-pa="del" data-id="' + p.id + '">حذف</button></div></div>').join('') + '</div>';
+}
+function pxPostAction(act, id) {
+  let list = pxRead(PX.post, []); const p = list.find(x => x.id === id); if (!p) return;
+  if (act === 'del') { list = list.filter(x => x.id !== id); pxWrite(PX.post, list); renderPostponed(); return; }
+  if (act === 'done') { p.done = true; pxWrite(PX.post, list); renderPostponed(); showToast('تم تسجيل التعويض'); return; }
+  const ov = pxDialog('موعد تعويض ' + p.name, '<input type="date" id="pxD" min="' + getTodayISO() + '" value="' + (p.newDate || '') + '">', () => {
+    const v = ov.querySelector('#pxD').value; if (!v) { showToast('اختر تاريخ أولًا'); return false; }
+    p.newDate = v; pxWrite(PX.post, list); renderPostponed();
+  }, 'حفظ');
+}
+(function () {
+  const orig = markTodayStatus;
+  markTodayStatus = function (name, from, to, status) {
+    orig(name, from, to, status);
+    if (status !== 'مؤجّل') {
+      const iso = getTodayISO(), k = studentKey(name), cur = pxRead(PX.post, []);
+      const rest = cur.filter(x => !(studentKey(x.name) === k && x.date === iso));
+      if (rest.length !== cur.length) { pxWrite(PX.post, rest); renderPostponed(); }
+    }
+  };
+})();
+
+/* ---------- شاشة النقاط ---------- */
+function pxProgress(s) {
+  const nx = PX_STAGES[s.stage + 1];
+  if (!nx) return { pct: 100, txt: 'وصلت لأعلى مرحلة' };
+  const cur = PX_STAGES[s.stage];
+  return { pct: Math.min(100, Math.round((s.earned - cur.min) / (nx.min - cur.min) * 100)), txt: 'باقي ' + (nx.min - s.earned) + ' نقطة وتبقى «' + nx.name + '»' };
+}
+function pxStudentsView(stu) {
+  const list = [...stu.values()].sort((a, b) => b.earned - a.earned || a.name.localeCompare(b.name, 'ar'));
+  if (!list.length) return '<p class="px-empty">أضف طلابًا وسجّل حصصًا وهتظهر نقاطهم هنا.</p>';
+  const cfg = pxCfg();
+  return list.map(s => { const pr = pxProgress(s); return '<div class="px-card px-stu" data-stu="' + escapeHTML(s.key) + '"><div class="px-tree">' + pxTree(s.stage, s.badges.filter(b => b.ok).length, s.streak >= cfg.streakMin, 64) + '</div><div class="px-stu-main"><div class="px-head"><b>' + escapeHTML(s.name) + '</b><span class="px-badge info">' + s.balance + ' نقطة</span></div><div class="px-sub">' + PX_STAGES[s.stage].name + (s.streak ? ' · سلسلة ' + s.streak + ' حصص' : '') + '</div><div class="px-bar"><i style="width:' + pr.pct + '%"></i></div><div class="px-sub">' + pr.txt + '</div></div></div>'; }).join('') +
+    '<details class="px-card"><summary><b>إعدادات النقاط</b></summary><div class="px-set"><label>نقاط الحصة<input type="number" id="pxCs" min="0" value="' + cfg.session + '"></label><label>نقاط التسميع<input type="number" id="pxCr" min="0" value="' + cfg.recite + '"></label><label>خصم تسميع فايت<input type="number" id="pxCp" min="0" value="' + cfg.penalty + '"></label><label>تبدأ الحساب من<input type="date" id="pxCd" value="' + cfg.start + '"></label></div><button type="button" id="pxSaveCfg">حفظ الإعدادات</button><p class="px-note">الحصة «تم» تدي نقاطها، والتسميع المؤكد يدي نقاطه. الغياب مفيهوش نقاط، والتأجيل والغياب بعذر مفيهومش خصم. بعد 3 حصص متتالية النقاط ×1.5. الخصم بيمس النقاط والرصيد بس، والشجرة مبتدبلش.</p></details>';
+}
+function pxStudentDetail(key) {
+  const s = pxCompute().get(key); if (!s) return;
+  const cfg = pxCfg(), pr = pxProgress(s);
+  const last = s.ev.slice().sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 6).map(e => '<div class="px-row"><span>' + pxFmtDate(e.d) + ' — ' + (e.t === 'session' ? 'حصة' : e.t === 'recite' ? 'تسميع' : e.t === 'pen' ? 'تسميع فايت' : 'غياب') + '</span><b dir="ltr">' + (e.p > 0 ? '+' + e.p : e.p < 0 ? e.p : '—') + '</b></div>').join('');
+  pxDialog(s.name, '<div class="px-center">' + pxTree(s.stage, s.badges.filter(b => b.ok).length, s.streak >= cfg.streakMin, 150) + '<div><b>' + PX_STAGES[s.stage].name + '</b> · إجمالي ما كسبه ' + s.earned + '</div></div><div class="px-bar"><i style="width:' + pr.pct + '%"></i></div><div class="px-sub">' + pr.txt + '</div><div class="px-lbl">الأوسمة</div><div class="px-chips">' + s.badges.map(b => '<span class="px-badge ' + (b.ok ? 'ok' : '') + '">' + (b.ok ? '✓ ' : '○ ') + b.t + '</span>').join('') + '</div><div class="px-lbl">آخر النقاط</div>' + (last || '<p class="px-sub">لسه مفيش نقاط.</p>'));
+}
+
+function pxLeadersView(stu) {
+  const w = pxWeek(pxWeekOff);
+  const rows = [...stu.values()].map(s => {
+    const ev = s.ev.filter(e => e.d >= w.s && e.d <= w.e);
+    const net = ev.reduce((a, e) => a + e.p, 0), pen = ev.filter(e => e.t === 'pen').length;
+    const five = ev.filter(e => e.t === 'recite' && e.hs === 5).length, rc = ev.filter(e => e.t === 'recite').length;
+    const ab = ev.filter(e => e.t === 'abs').length, ss = ev.filter(e => e.t === 'session').length;
+    const why = [];
+    if (five) why.push(five + ' تسميعات بتقييم 5'); else if (rc) why.push(rc + ' تسميع');
+    if (ss && !ab) why.push('بلا غياب'); if (ab) why.push('غاب ' + ab); if (pen) why.push('خصم ' + pen + ' تسميع فايت');
+    return { s, net, pen, why, ev: ev.length };
+  }).filter(r => r.ev).sort((a, b) => b.net - a.net);
+  let opts = '';
+  for (let o = 0; o >= -7; o--) { const x = pxWeek(o); opts += '<option value="' + o + '"' + (o === pxWeekOff ? ' selected' : '') + '>' + (o === 0 ? 'هذا الأسبوع' : 'أسبوع ' + pxFmtDate(x.s)) + '</option>'; }
+  let h = '<div class="px-bar-top"><select id="pxWeekSel">' + opts + '</select><span class="px-badge">للمدرس فقط</span></div>';
+  if (!rows.length) return h + '<p class="px-empty">لسه مفيش نشاط في الأسبوع ده.</p>';
+  h += rows.slice(0, 3).map((r, i) => '<div class="px-card"><div class="px-row"><span class="px-rank r' + (i + 1) + '">' + (i + 1) + '</span><div class="px-row-main"><b>' + escapeHTML(r.s.name) + '</b><div class="px-sub">' + escapeHTML(r.why.join(' · ')) + '</div></div><b dir="ltr">' + (r.net > 0 ? '+' : '') + r.net + '</b></div></div>').join('');
+  const rest = rows.slice(3);
+  if (rest.length) h += '<div class="px-card">' + rest.map((r, i) => '<div class="px-row"><span>' + (i + 4) + '. ' + escapeHTML(r.s.name) + '</span><b dir="ltr">' + (r.net > 0 ? '+' : '') + r.net + '</b></div>').join('') + '</div>';
+  const pens = rows.filter(r => r.pen);
+  if (pens.length) h += pens.map(r => '<div class="px-alert bad">' + escapeHTML(r.s.name) + ': فاته ' + r.pen + ' تسميع من غير عذر</div>').join('');
+  return h;
+}
+
+function pxStoreView(stu) {
+  const list = [...stu.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+  if (!list.length) return '<p class="px-empty">لسه مفيش طلاب.</p>';
+  if (!stu.has(pxStudent)) pxStudent = list[0].key;
+  const s = stu.get(pxStudent), gifts = pxGifts();
+  const hist = s.spends.slice().reverse().slice(0, 5).map(x => '<div class="px-row"><span>' + pxFmtDate(x.date) + ' — ' + escapeHTML(x.title) + '</span><span><b dir="ltr">-' + x.cost + '</b> <button type="button" class="secondary" data-undo="' + x.id + '">تراجع</button></span></div>').join('');
+  return '<div class="px-bar-top"><select id="pxStuSel">' + list.map(x => '<option value="' + escapeHTML(x.key) + '"' + (x.key === pxStudent ? ' selected' : '') + '>' + escapeHTML(x.name) + '</option>').join('') + '</select><span class="px-badge info">رصيده ' + s.balance + '</span></div>' +
+    '<div class="px-grid">' + gifts.map(g => { const ok = s.balance >= g.cost; return '<div class="px-card px-gift"><b>' + escapeHTML(g.title) + '</b><div class="px-sub">' + escapeHTML(g.desc || '') + '</div><div class="px-gfoot"><span>' + g.cost + ' نقطة</span><span class="px-badge ' + (ok ? 'ok' : '') + '">' + (ok ? 'تكفي' : 'باقي ' + (g.cost - s.balance)) + '</span></div><button type="button" class="secondary" data-buy="' + g.id + '"' + '>صرف</button><button type="button" class="px-x" data-gdel="' + g.id + '" aria-label="حذف الهدية">×</button></div>'; }).join('') + '</div>' +
+    '<button type="button" class="secondary" id="pxAddGift">+ إضافة هدية</button>' +
+    (hist ? '<div class="px-card"><b>آخر المصروف</b>' + hist + '</div>' : '');
+}
+function pxBuy(gid) {
+  const stu = pxCompute(), s = stu.get(pxStudent), g = pxGifts().find(x => x.id === gid); if (!s || !g) return;
+  if (s.balance < g.cost) { showToast('رصيد ' + s.name + ' مش كفاية (باقي ' + (g.cost - s.balance) + ')'); return; }
+  pxDialog('صرف «' + g.title + '»', '<p>هيتخصم ' + g.cost + ' نقطة من رصيد ' + escapeHTML(s.name) + ' (' + s.balance + ').</p>', () => {
+    let title = g.title;
+    if (g.surprise) { const pool = pxGifts().filter(x => !x.surprise); if (pool.length) title = 'مفاجأة: ' + pool[Math.floor(Math.random() * pool.length)].title; }
+    const sp = pxRead(PX.spend, []); sp.push({ id: pxUid(), name: s.name, giftId: g.id, title, cost: g.cost, date: getTodayISO() }); pxWrite(PX.spend, sp);
+    showToast(g.surprise ? 'خرج: ' + title : 'تم الصرف'); renderPoints();
+  }, 'تأكيد الصرف');
+}
+function pxAddGiftDialog() {
+  const ov = pxDialog('هدية جديدة', '<input type="text" id="pxGt" placeholder="اسم الهدية"><input type="text" id="pxGd" placeholder="وصف قصير (اختياري)"><input type="number" id="pxGc" min="1" placeholder="السعر بالنقاط">', () => {
+    const t = ov.querySelector('#pxGt').value.trim(), c = Number(ov.querySelector('#pxGc').value);
+    if (!t || !(c > 0)) { showToast('اكتب الاسم والسعر'); return false; }
+    const g = pxGifts(); g.push({ id: pxUid(), title: t, desc: ov.querySelector('#pxGd').value.trim(), cost: Math.round(c) }); pxWrite(PX.gifts, g); renderPoints();
+  }, 'إضافة');
+}
+
+/* ---------- المجموعات ---------- */
+function pxGroupsView(stu) {
+  const gs = pxRead(PX.groups, []);
+  let h = '<button type="button" id="pxNewGroup">+ مجموعة جديدة</button>';
+  if (!gs.length) return h + '<p class="px-empty">اعمل مجموعة بهدف مشترك، وشريطها بيتحسب من نقاط أعضائها من غير ما حد يدفع من رصيده.</p>';
+  gs.forEach(g => {
+    const w = g.period === 'month' ? pxMonth() : pxWeek(0), pk = g.id + '|' + w.s;
+    let tot = 0;
+    g.members.forEach(m => { const s = stu.get(studentKey(m)); if (s) s.ev.forEach(e => { if (e.p > 0 && e.d >= w.s && e.d <= w.e) tot += e.p; }); });
+    const pct = Math.min(100, Math.round(tot / g.target * 100)), reached = tot >= g.target, claimed = (g.claimed || []).includes(pk);
+    h += '<div class="px-card"><div class="px-head"><b>' + escapeHTML(g.name) + '</b><span class="px-sub">يتجدد كل ' + (g.period === 'month' ? 'شهر' : 'أسبوع') + '</span></div><div class="px-sub">الهدف: ' + escapeHTML(g.goal) + '</div><div class="px-bar"><i style="width:' + pct + '%"></i></div><div class="px-head"><span>' + tot + ' من ' + g.target + ' نقطة</span><span class="px-sub">' + (reached ? 'تحقق الهدف' : 'باقي ' + (g.target - tot)) + '</span></div>' +
+      g.members.map(m => { const s = stu.get(studentKey(m)); let t = 0; if (s) s.ev.forEach(e => { if (e.p > 0 && e.d >= w.s && e.d <= w.e) t += e.p; }); return '<div class="px-row"><span>' + escapeHTML(m) + '</span><span class="px-sub">' + t + ' نقطة</span></div>'; }).join('') +
+      '<div class="px-mini">' + (reached ? '<button type="button" ' + (claimed ? 'class="secondary" disabled' : '') + ' data-gclaim="' + g.id + '|' + pk + '">' + (claimed ? 'اتسلّمت الهدية' : 'تسليم الهدية') + '</button>' : '') + '<button type="button" class="secondary" data-gdelgrp="' + g.id + '">حذف المجموعة</button></div></div>';
+  });
+  return h;
+}
+function pxGroupDialog() {
+  const names = allStudentNames();
+  if (!names.length) { showToast('أضف طلابًا أولًا'); return; }
+  const ov = pxDialog('مجموعة جديدة',
+    '<input type="text" id="pxGn" placeholder="اسم المجموعة"><input type="text" id="pxGg" placeholder="الهدف (مثلًا: لعبة زيادة 10 دقايق)"><input type="number" id="pxGt2" min="1" placeholder="عدد النقاط المطلوبة"><select id="pxGp"><option value="week">يتجدد كل أسبوع</option><option value="month">يتجدد كل شهر</option></select><div class="px-lbl">الأعضاء</div><div class="px-checks">' + names.map(n => '<label><input type="checkbox" value="' + escapeHTML(n) + '"> ' + escapeHTML(n) + '</label>').join('') + '</div>',
+    () => {
+      const nm = ov.querySelector('#pxGn').value.trim(), goal = ov.querySelector('#pxGg').value.trim(), tg = Number(ov.querySelector('#pxGt2').value);
+      const mem = [...ov.querySelectorAll('.px-checks input:checked')].map(x => x.value);
+      if (!nm || !goal || !(tg > 0) || !mem.length) { showToast('كمّل الاسم والهدف والنقاط واختر أعضاء'); return false; }
+      const gs = pxRead(PX.groups, []); gs.push({ id: pxUid(), name: nm, goal, target: Math.round(tg), period: ov.querySelector('#pxGp').value, members: mem, claimed: [] }); pxWrite(PX.groups, gs); renderPoints();
+    }, 'إنشاء');
+}
+
+function renderPoints() {
+  const root = document.getElementById('pxBody'); if (!root) return;
+  renderPostponed();
+  if (!document.getElementById('pointsZone')?.classList.contains('active')) return;
+  document.querySelectorAll('#pxTabs [data-pv]').forEach(b => b.classList.toggle('active-filter', b.dataset.pv === pxView));
+  const stu = pxCompute();
+  root.innerHTML = pxView === 'leaders' ? pxLeadersView(stu) : pxView === 'store' ? pxStoreView(stu) : pxView === 'groups' ? pxGroupsView(stu) : pxStudentsView(stu);
+}
+(function () {
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const pv = t.closest && t.closest('#pxTabs [data-pv]'); if (pv) { pxView = pv.dataset.pv; renderPoints(); return; }
+    const pa = t.closest && t.closest('[data-pa]'); if (pa) { pxPostAction(pa.dataset.pa, pa.dataset.id); return; }
+    const root = t.closest && t.closest('#pxBody'); if (!root) return;
+    const stuCard = t.closest('.px-stu'); if (stuCard) { pxStudentDetail(stuCard.dataset.stu); return; }
+    if (t.id === 'pxSaveCfg') {
+      const c = pxCfg(), n = id => Math.max(0, Number(document.getElementById(id).value) || 0);
+      c.session = n('pxCs'); c.recite = n('pxCr'); c.penalty = n('pxCp'); c.start = document.getElementById('pxCd').value || c.start;
+      pxWrite(PX.cfg, { session: c.session, recite: c.recite, penalty: c.penalty, start: c.start }); showToast('تم حفظ الإعدادات'); renderPoints(); return;
+    }
+    if (t.dataset.buy) pxBuy(t.dataset.buy);
+    else if (t.dataset.gdel) { const g = pxGifts().filter(x => x.id !== t.dataset.gdel); pxWrite(PX.gifts, g); renderPoints(); }
+    else if (t.dataset.undo) { pxWrite(PX.spend, pxRead(PX.spend, []).filter(x => x.id !== t.dataset.undo)); showToast('رجع الرصيد'); renderPoints(); }
+    else if (t.id === 'pxAddGift') pxAddGiftDialog();
+    else if (t.id === 'pxNewGroup') pxGroupDialog();
+    else if (t.dataset.gclaim) { const [gid, pk] = [t.dataset.gclaim.split('|')[0], t.dataset.gclaim.slice(t.dataset.gclaim.indexOf('|') + 1)]; const gs = pxRead(PX.groups, []); const g = gs.find(x => x.id === gid); if (g) { (g.claimed = g.claimed || []).push(pk); pxWrite(PX.groups, gs); renderPoints(); } }
+    else if (t.dataset.gdelgrp) { pxWrite(PX.groups, pxRead(PX.groups, []).filter(x => x.id !== t.dataset.gdelgrp)); renderPoints(); }
+  });
+  document.addEventListener('change', e => {
+    if (e.target.id === 'pxWeekSel') { pxWeekOff = Number(e.target.value); renderPoints(); }
+    else if (e.target.id === 'pxStuSel') { pxStudent = e.target.value; renderPoints(); }
+  });
+  setTimeout(() => { try { renderPostponed(); } catch (e) {} }, 500);
 })();
 </script>
 </body>
