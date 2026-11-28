@@ -1559,6 +1559,38 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 
 
 
+
+/* === v82: الرئيسية === */
+.hm-hero{background:linear-gradient(150deg,var(--hdr1,#0d3b35) 0%,var(--hero2,#16665a) 100%);color:#fff;border-radius:22px;padding:16px;margin-bottom:14px;display:grid;gap:10px;cursor:pointer;box-shadow:var(--shadow)}
+.hm-hero-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;opacity:.9;font-weight:700}
+.hm-hero-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hm-hero-main{font-family:'Cairo','Tajawal',system-ui,sans-serif;font-size:22px;font-weight:800;line-height:1.4}
+.hm-chips{display:flex;gap:6px}
+.hm-chip-p{flex:1 1 0;min-width:0;text-align:center;padding:8px 2px;border-radius:12px;background:rgba(255,255,255,.16);font-size:12.5px;font-weight:700;white-space:nowrap}
+.hm-chip-p.next{background:#fff;color:#0f4a43}
+.hm-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.hm-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hm-card-title{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--text)}
+.hm-card-title svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hm-link{background:transparent;box-shadow:none;color:var(--primary);border:0;padding:6px 8px;font-size:13px;font-weight:700}
+.hm-link:hover{background:var(--surface-2);filter:none;transform:none}
+.hm-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--border);font-size:14px}
+.hm-row:first-child{border-top:0}
+.hm-time{flex:0 0 auto;min-width:64px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.hm-name{flex:1 1 auto;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-st{flex:0 0 auto;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--warn-bg);color:var(--warn)}
+.hm-st.ok{background:var(--ok-bg);color:var(--ok)}
+.hm-st.bad{background:var(--bad-bg);color:var(--bad)}
+.hm-empty,.hm-more{color:var(--muted);font-size:13px;text-align:center;padding:10px 4px}
+.hm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.hm-grid .hm-card{margin-bottom:0}
+.hm-mini{display:flex;flex-direction:column;gap:8px}
+.hm-mini-val{font-weight:800;font-size:15px;min-height:24px}
+.hm-bar{height:8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden}
+.hm-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#0ea5e9);transition:width .35s ease}
+.hm-mini-btn{width:100%;margin-top:auto}
+.hm-quick{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;font-size:14px;font-weight:700}
+.hm-quick svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -1611,7 +1643,8 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   <datalist id="studentsList"></datalist>
 
   <nav class="seg-nav" role="tablist" aria-label="أقسام النظام">
-    <button class="seg-tab active" role="tab" aria-selected="true" data-tab="appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>المواعيد</button>
+    <button class="seg-tab active" role="tab" aria-selected="true" data-tab="homeScreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+    <button class="seg-tab" role="tab" aria-selected="false" data-tab="appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>المواعيد</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>اليوم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="recitationPlan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg>تسميع اليوم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>الحضور والمتابعة</button>
@@ -1622,8 +1655,45 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg>المصحف</button>
   </nav>
 
+
+  <!-- v82: الرئيسية (موجز اليوم) -->
+  <section id="homeScreen" class="panel active" role="tabpanel">
+    <div class="hm-hero" id="hmHero" role="button" tabindex="0" aria-label="فتح مواقيت الصلاة">
+      <div class="hm-hero-top"><span>الصلاة القادمة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5V12h16v8.5M12 4c2.5 2 4 3.5 4 5.5S14.5 12 12 12s-4-.5-4-2.5S9.5 6 12 4zM9 20.5v-4a3 3 0 0 1 6 0v4"/></svg></div>
+      <div class="hm-hero-main" id="hmNext">—</div>
+      <div class="hm-chips" id="hmChips"></div>
+    </div>
+
+    <div class="hm-card">
+      <div class="hm-card-head">
+        <span class="hm-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span id="hmTodayTitle">مواعيد اليوم</span></span>
+        <button type="button" class="hm-link" id="hmAll">عرض الكل</button>
+      </div>
+      <div id="hmToday"></div>
+    </div>
+
+    <div class="hm-grid">
+      <div class="hm-card hm-mini">
+        <div class="hm-card-head"><span class="hm-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>أذكار المساء</span></div>
+        <div class="hm-mini-val" id="hmAdhkarVal">—</div>
+        <button type="button" class="secondary hm-mini-btn" id="hmAdhkarBtn">ابدأ الأذكار</button>
+      </div>
+      <div class="hm-card hm-mini">
+        <div class="hm-card-head"><span class="hm-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.8 5.5 6.6 5.5 9.7a5.5 5.5 0 0 1-11 0c0-3.1 2.5-5.9 5.5-9.7z"/></svg>الماء</span></div>
+        <div class="hm-mini-val" id="hmWaterVal">—</div>
+        <div class="hm-bar"><i id="hmWaterBar"></i></div>
+        <button type="button" class="secondary hm-mini-btn" id="hmWaterBtn">+ كوب</button>
+      </div>
+    </div>
+
+    <div class="hm-grid">
+      <button type="button" class="secondary hm-quick" id="hmAddStudent"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8.5" r="3.2"/><path d="M4 19.5c.5-3.2 2.7-5 6-5s5.5 1.8 6 5M19 8v6M16 11h6"/></svg>إضافة طالب</button>
+      <button type="button" class="secondary hm-quick" id="hmAbsent"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8.5" r="3.2"/><path d="M4 19.5c.5-3.2 2.7-5 6-5s5.5 1.8 6 5M16 8.5l5 5M21 8.5l-5 5"/></svg>تسجيل غياب</button>
+    </div>
+  </section>
+
   <!-- 1. تسجيل المواعيد -->
-  <section id="appointments" class="panel active" role="tabpanel">
+  <section id="appointments" class="panel" role="tabpanel">
     <div class="panel-top">
       <h2>📅 مواعيد الطلاب الثابتة</h2>
       <div class="stats" id="statsAppt" style="display:none"></div>
@@ -2088,9 +2158,9 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <div class="bn-backdrop" id="bnBackdrop" hidden></div>
 <div class="bn-sheet" id="bnSheet" role="dialog" aria-label="المزيد" hidden>
   <div class="bn-sheet-title">المزيد</div>
-  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>الأذكار</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button></div>
+  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>الأذكار</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button></div>
 </div>
-<nav class="bottom-nav" id="bottomNav" aria-label="التنقل السفلي"><button type="button" class="bn-item active" data-go="appointments" aria-label="المواعيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>المواعيد</span></button><button type="button" class="bn-item" data-go="dailySchedule" aria-label="اليوم"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-item" data-go="recitationPlan" aria-label="التسميع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg><span>التسميع</span></button><button type="button" class="bn-item" data-go="studentsOverview" aria-label="الطلاب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.3.2 3.8 1.7 4.2 4"/></svg><span>الطلاب</span></button><button type="button" class="bn-item" id="bnMore" aria-haspopup="dialog" aria-expanded="false" aria-label="المزيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>المزيد</span><i class="bn-dot" hidden></i></button></nav>
+<nav class="bottom-nav" id="bottomNav" aria-label="التنقل السفلي"><button type="button" class="bn-item active" data-go="homeScreen" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button><button type="button" class="bn-item" data-go="appointments" aria-label="المواعيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>المواعيد</span></button><button type="button" class="bn-item" data-go="recitationPlan" aria-label="التسميع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg><span>التسميع</span></button><button type="button" class="bn-item" data-go="studentsOverview" aria-label="الطلاب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.3.2 3.8 1.7 4.2 4"/></svg><span>الطلاب</span></button><button type="button" class="bn-item" id="bnMore" aria-haspopup="dialog" aria-expanded="false" aria-label="المزيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>المزيد</span><i class="bn-dot" hidden></i></button></nav>
 
 
 <button type="button" class="water-fab" id="waterReminderPopup" title="اضغط عند شرب كوب ماء — اسحبه لتغيير مكانه" aria-label="تسجيل كوب ماء">
@@ -2475,6 +2545,7 @@ function refreshAllViews() {
   renderAdhkarSection();
   updateBackupNudge();
   fillStudentSelects();
+  try { renderHome(); } catch (e) {}
 }
 
 function updateRowHighlight(kind) {
@@ -6836,11 +6907,86 @@ function tibyanEmptyCardHtml(title, hint){
   run();
 })();
 
+
+// === v82: الرئيسية ===
+function hmFmtLeft(ms) {
+  const m = Math.max(0, Math.round(ms / 60000));
+  if (m < 1) return 'أقل من دقيقة';
+  const h = Math.floor(m / 60), r = m % 60;
+  if (!h) return 'بعد ' + toArNum(m) + ' دقيقة';
+  return 'بعد ' + (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : toArNum(h) + ' ساعات') + (r ? ' و' + toArNum(r) + ' دقيقة' : '');
+}
+function hmNextPrayer() {
+  try {
+    if (!ptDays) ptTick();
+    if (!ptDays) return null;
+    const now = Date.now(), t = ptDays.t;
+    const seq = [['fajr', t.fajr], ['dhuhr', t.dhuhr], ['asr', t.asr], ['maghrib', t.maghrib], ['isha', t.isha], ['fajr', ptDays.n.fajr]];
+    const nx = seq.find(x => +x[1] > now);
+    return nx ? { key: nx[0], at: nx[1], left: +nx[1] - now } : null;
+  } catch (e) { return null; }
+}
+function renderHomePrayer() {
+  const main = document.getElementById('hmNext'), chips = document.getElementById('hmChips');
+  if (!main || !chips) return;
+  const nx = hmNextPrayer();
+  const names = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
+  if (!nx) { main.textContent = 'مواقيت الصلاة'; return; }
+  main.textContent = names[nx.key] + ' — ' + hmFmtLeft(nx.left);
+  const html = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].map(k => '<span class="hm-chip-p' + (k === nx.key ? ' next' : '') + '">' + names[k] + '</span>').join('');
+  if (chips.dataset.k !== nx.key) { chips.innerHTML = html; chips.dataset.k = nx.key; }
+}
+function renderHomeToday() {
+  const box = document.getElementById('hmToday'), title = document.getElementById('hmTodayTitle');
+  if (!box) return;
+  const sessions = getSessionsForDay(getArabicDayName(getTodayISO()));
+  if (title) title.textContent = 'مواعيد اليوم (' + toArNum(sessions.length) + ')';
+  if (!sessions.length) { box.innerHTML = '<div class="hm-empty">لا توجد مواعيد مؤكدة اليوم</div>'; return; }
+  const MAX = 4;
+  box.innerHTML = sessions.slice(0, MAX).map(se => {
+    const st = getTodayApptStatus(se.name);
+    const cls = st === 'تم' ? 'ok' : st === 'غائب' ? 'bad' : '';
+    const label = st || 'مؤكد';
+    const time = se.from ? formatTime12Ar(se.from) : '—';
+    return '<div class="hm-row"><span class="hm-time">' + escapeHTML(time) + '</span><span class="hm-name">' + escapeHTML(se.name) + '</span><span class="hm-st ' + cls + '">' + escapeHTML(label) + '</span></div>';
+  }).join('') + (sessions.length > MAX ? '<div class="hm-more">+ ' + toArNum(sessions.length - MAX) + ' مواعيد أخرى</div>' : '');
+}
+function renderHomeWidgets() {
+  const ad = document.getElementById('hmAdhkarVal');
+  if (ad) {
+    const l = readAdhkarList().filter(x => x.category === 'المساء' && x.target > 0);
+    const done = l.filter(x => x.count >= x.target).length;
+    ad.textContent = !l.length ? '—' : done === 0 ? 'لم تبدأ بعد' : done >= l.length ? 'تم بحمد الله' : toArNum(done) + ' من ' + toArNum(l.length);
+  }
+  const wv = document.getElementById('hmWaterVal'), wb = document.getElementById('hmWaterBar');
+  if (wv && wb) {
+    const n = readWaterTodayData().n, goal = waterCfg().goal;
+    wv.textContent = toArNum(n) + ' من ' + toArNum(goal) + ' أكواب';
+    wb.style.width = Math.min(100, 100 * n / goal).toFixed(0) + '%';
+  }
+}
+function renderHome() { renderHomePrayer(); renderHomeToday(); renderHomeWidgets(); }
+(function initHome() {
+  const goTab = t => document.querySelector('.seg-tab[data-tab="' + t + '"]')?.click();
+  const hero = document.getElementById('hmHero');
+  hero?.addEventListener('click', () => goTab('prayerTimes'));
+  hero?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTab('prayerTimes'); } });
+  document.getElementById('hmAll')?.addEventListener('click', () => goTab('dailySchedule'));
+  document.getElementById('hmAdhkarBtn')?.addEventListener('click', () => { goTab('adhkarZone'); try { setDhikrCategory('المساء'); } catch (e) {} });
+  document.getElementById('hmWaterBtn')?.addEventListener('click', () => { recordWaterDrink(null); renderHomeWidgets(); });
+  document.getElementById('hmAddStudent')?.addEventListener('click', () => openAddStudentDialog());
+  document.getElementById('hmAbsent')?.addEventListener('click', () => { goTab('attendance'); setTimeout(() => document.getElementById('quickAbsentName')?.focus(), 250); });
+  const active = () => document.getElementById('homeScreen')?.classList.contains('active');
+  setInterval(() => { if (active()) renderHomePrayer(); }, 1000);
+  setInterval(() => { if (active()) renderHome(); }, 20000);
+  setTimeout(renderHome, 400);
+})();
+
 // === v81: شريط التنقل السفلي ===
 (function(){
   const nav=document.getElementById('bottomNav'), sheet=document.getElementById('bnSheet'), back=document.getElementById('bnBackdrop'), moreBtn=document.getElementById('bnMore');
   if(!nav||!sheet||!moreBtn) return;
-  const MAIN=['appointments','dailySchedule','recitationPlan','studentsOverview'];
+  const MAIN=['homeScreen','appointments','recitationPlan','studentsOverview'];
   function setSheet(open){ sheet.hidden=!open; back.hidden=!open; moreBtn.setAttribute('aria-expanded',String(open)); }
   function sync(tab){
     nav.querySelectorAll('.bn-item[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===tab));
