@@ -2008,6 +2008,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
         <option value="لم يدفع">الاشتراك: لم يدفع</option>
         <option value="مدفوع">الاشتراك: مدفوع</option>
       </select>
+      <input id="newRosterStudentStart" type="date" aria-label="أول يوم اشتراك" title="أول يوم اشتراك">
       <button type="button" id="btnAddRosterStudent">＋ إضافة للكشف</button>
       <button type="button" class="secondary active-filter" data-pay-filter="all">الكل</button>
       <button type="button" class="secondary" data-pay-filter="paid">✅ دفع</button>
@@ -2018,12 +2019,13 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     </div>
 
     <div class="tablewrap">
-      <table id="studentsTotalTable" style="min-width:1120px;">
+      <table id="studentsTotalTable" style="min-width:1260px;">
         <thead>
           <tr>
             <th>م</th>
             <th>اسم الطالب</th>
             <th>نظام الحضور</th>
+            <th>أول يوم اشتراك</th>
             <th>عدد مرات الغياب</th>
             <th>الاشتراك</th>
             <th>موقف الدفع</th>
@@ -3189,6 +3191,18 @@ function openAddStudentDialog() {
   nameInp.setAttribute('list', 'studentsList');
   card.appendChild(nameInp);
 
+  const startLbl = document.createElement('div');
+  startLbl.textContent = 'أول يوم اشتراك:';
+  startLbl.style.color = 'var(--muted)';
+  card.appendChild(startLbl);
+  const startInp = document.createElement('input');
+  startInp.type = 'date';
+  startInp.setAttribute('aria-label', 'أول يوم اشتراك');
+  startInp.value = getTodayISO();
+  card.appendChild(startInp);
+  const prefillStart = () => { const sd = getStudentStartDate(nameInp.value); if (sd) startInp.value = sd; };
+  nameInp.addEventListener('change', prefillStart);
+
   const daysLbl = document.createElement('div');
   daysLbl.textContent = 'أيام الحضور:';
   daysLbl.style.color = 'var(--muted)';
@@ -3273,6 +3287,7 @@ function openAddStudentDialog() {
     }
     const firstDay = DAYS.find(x => selected.has(x));
     unhideRosterStudent(clean);
+    if (startInp.value) setStudentSubscriptionDetails(clean, { startDate: startInp.value }, true);
     const mapObj = readWeeklyScheduleMap();
     const key = studentKey(clean);
     const cur = mapObj[key] || {};
@@ -3993,7 +4008,8 @@ function setStudentSubscriptionDetails(studentName, patch = {}, silentToast = fa
     paid: nextPaid,
     paidMonth: nextMonth,
     paidDate: nextDate,
-    paidConfirmed: nextPaid === 'مدفوع' ? nextConfirmed : false
+    paidConfirmed: nextPaid === 'مدفوع' ? nextConfirmed : false,
+    startDate: patch.startDate !== undefined ? patch.startDate : (cur.startDate || '')
   };
 
   if (idx >= 0) {
@@ -4032,6 +4048,8 @@ function addStudentToRoster() {
   const nameInp = document.getElementById('newRosterStudentName');
   const modeSel = document.getElementById('newRosterStudentMode');
   const subSel = document.getElementById('newRosterStudentSub');
+  const startInp = document.getElementById('newRosterStudentStart');
+  const startDate = startInp?.value || '';
   const name = normalizeStudentName(nameInp?.value);
   if (!name) {
     showToast('اكتب اسم الطالب أولًا');
@@ -4044,9 +4062,10 @@ function addStudentToRoster() {
   const idx = list.findIndex(item => studentKey(item.name) === studentKey(name));
   if (idx >= 0) {
     if (mode) list[idx].mode = mode;
+    if (startDate) list[idx].startDate = startDate;
     list[idx].name = name;
   } else {
-    list.push({ name, mode, paid: 'لم يدفع', paidMonth: getDefaultSubscriptionMonth(), paidDate: '', paidConfirmed: false });
+    list.push({ name, mode, startDate, paid: 'لم يدفع', paidMonth: getDefaultSubscriptionMonth(), paidDate: '', paidConfirmed: false });
   }
   writeRosterStudents(list);
   // إصلاح: لو الطالب اتحذف قبل كده من الكشف فهو متسجل كـ«مخفي» — لازم نلغي الإخفاء وإلا مش هيظهر في الجدول
@@ -4057,8 +4076,15 @@ function addStudentToRoster() {
   if (nameInp) nameInp.value = '';
   if (modeSel) modeSel.value = '';
   if (subSel) subSel.value = 'لم يدفع';
+  if (startInp) startInp.value = '';
   refreshAllViews();
   showToast(`تمت إضافة «${name}» إلى كشف الطلاب`);
+}
+
+function getStudentStartDate(studentName) {
+  const key = studentKey(studentName);
+  const it = readRosterStudents().find(x => studentKey(x.name) === key);
+  return (it && it.startDate) || '';
 }
 
 function getStudentAbsenceCount(studentName) {
@@ -4066,15 +4092,16 @@ function getStudentAbsenceCount(studentName) {
   if (!clean) return 0;
   const key = studentKey(clean);
   let count = 0;
+  const startISO = getStudentStartDate(clean);
 
   readAbsenceLog().forEach(entry => {
-    if (studentKey(entry.name) === key) {
+    if (studentKey(entry.name) === key && !(startISO && entry.date && entry.date < startISO)) {
       count += 1;
     }
   });
 
   readRows('appt').forEach(r => {
-    if (studentKey(r[0]) === key && isAbsentStatus(r[7])) {
+    if (studentKey(r[0]) === key && isAbsentStatus(r[7]) && !(startISO && r[4] && r[4] < startISO)) {
       count += 1;
     }
   });
@@ -4110,6 +4137,7 @@ function buildStudentsSummaryList() {
         paidMonth: getDefaultSubscriptionMonth(),
         paidDate: '',
         paidConfirmed: false,
+        startDate: '',
         absentCount: 0,
         note: ''
       });
@@ -4124,6 +4152,7 @@ function buildStudentsSummaryList() {
     if (item.paid === 'مدفوع' || item.paid === 'لم يدفع') st.paid = item.paid;
     st.paidMonth = item.paidMonth || getDefaultSubscriptionMonth();
     st.paidDate = item.paidDate || '';
+    st.startDate = item.startDate || '';
     st.paidConfirmed = item.paid === 'مدفوع' ? Boolean(item.paidConfirmed) : false;
   });
 
@@ -4193,7 +4222,7 @@ function renderStudentsTotalTable() {
   tbody.innerHTML = '';
   if (filtered.length === 0) {
     const tr = tbody.insertRow();
-    tr.innerHTML = `<td colspan="9" style="padding:10px">${tibyanEmptyCardHtml("لا يوجد طلاب في الكشف بعد", "أضف طالبًا من الأعلى أو من المواعيد والتسميع.")}</td>`;
+    tr.innerHTML = `<td colspan="12" style="padding:10px">${tibyanEmptyCardHtml("لا يوجد طلاب في الكشف بعد", "أضف طالبًا من الأعلى أو من المواعيد والتسميع.")}</td>`;
     if (counterEl) counterEl.textContent = `عدد الطلاب: 0`;
     return;
   }
@@ -4218,6 +4247,17 @@ function renderStudentsTotalTable() {
 
     const modeTd = tr.insertCell();
     modeTd.textContent = s.mode || '—';
+
+    const startTd = tr.insertCell();
+    const startInp2 = document.createElement('input');
+    startInp2.type = 'date';
+    startInp2.setAttribute('aria-label', `أول يوم اشتراك ${s.name}`);
+    startInp2.value = s.startDate || '';
+    startInp2.addEventListener('change', () => {
+      setStudentSubscriptionDetails(s.name, { startDate: startInp2.value || '' }, true);
+      showToast(startInp2.value ? `أول اشتراك «${s.name}»: ${startInp2.value}` : `تم مسح تاريخ البداية لـ«${s.name}»`);
+    });
+    startTd.appendChild(startInp2);
 
     const absTd = tr.insertCell();
     absTd.innerHTML = `<span class="num-box" style="color:${absCnt > 0 ? 'var(--bad)' : 'inherit'}">${absCnt}</span>`;
@@ -5014,6 +5054,8 @@ function getSessionsForDay(dayName) {
   const out = [];
   getConfirmedWeeklyList().forEach(st => {
     const sl = st.slots.find(x => x.day === dayName);
+    const startISO = getStudentStartDate(st.name);
+    if (sl && startISO && getNextDateForDayName(dayName) < startISO) return;
     if (sl) out.push({ name: st.name, from: sl.from, to: sl.to });
   });
   return out.sort((a, b) => (timeToMin(a.from) ?? 9999) - (timeToMin(b.from) ?? 9999));
@@ -5034,6 +5076,7 @@ function markTodayStatus(name, from, to, status) {
   if (idx >= 0) rows[idx][7] = status;
   else rows.push([name, '', 'حفظ عادي', getArabicDayName(iso), iso, from || '', to || '', status, 'من جدول اليوم']);
   safeStorageSet(storageKey('appt'), JSON.stringify(rows));
+  loadKind('appt'); // الجدول على الشاشة هو مصدر القراءة، لازم يتحدّث عشان الغياب يظهر في التسجيل
   refreshAllViews();
   showToast(`«${name}»: ${status}`);
 }
