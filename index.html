@@ -1645,8 +1645,39 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .px-checks{max-height:180px;overflow:auto;border:1px solid var(--border);border-radius:12px;padding:6px 10px}
 .px-checks label{display:flex;align-items:center;gap:8px;padding:5px 0}
 .px-checks input{width:auto;margin:0}
-#pxTabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-#pxTabs button{flex:1 1 calc(50% - 6px)}
+.gm-hub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.gm-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:right;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--border);color:var(--text);box-shadow:var(--shadow-sm)}
+.gm-tile.wide{grid-column:1/-1}
+.gm-tile svg{width:30px;height:30px;fill:none;stroke:var(--primary);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;background:var(--accent-soft);border-radius:12px;padding:5px;box-sizing:content-box}
+.gm-tile b{font-size:15px}.gm-tile span{font-size:12.5px;color:var(--muted);line-height:1.6}
+.gm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.gm-top .px-badge{font-size:12.5px}
+.gm-q{font-size:17px;font-weight:800;line-height:1.7;text-align:center;padding:14px 8px;margin:0}
+.gm-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gm-opt{padding:14px 8px;font-size:16px;font-weight:700;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:none}
+.gm-opt.right{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.gm-opt.wrong{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.gm-mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gm-card{aspect-ratio:1/.72;padding:4px;font-size:15px;font-weight:800;border-radius:14px;background:var(--primary);color:var(--surface);border:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.4}
+.gm-card.up{background:var(--accent-soft);color:var(--primary);border:1px solid var(--border-strong)}
+.gm-card.done{background:var(--ok-bg);color:var(--ok);border:0;opacity:.85}
+.gm-spin{font-size:26px;font-weight:800;text-align:center;padding:26px 8px;border-radius:18px;background:var(--accent-soft);color:var(--primary);margin-bottom:12px;min-height:34px}
+.gm-spin.go{animation:gmPulse .35s ease-in-out infinite alternate}
+@keyframes gmPulse{from{transform:scale(1)}to{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.gm-spin.go{animation:none}}
+.gm-res{text-align:center;padding:10px 0}
+
+.gm-verse{font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:24px;line-height:2.1;text-align:center;padding:14px 10px;border-radius:18px;background:var(--accent-soft);color:var(--text);margin-bottom:12px}
+.gm-verse .blank{display:inline-block;min-width:70px;border-bottom:3px dashed var(--primary);color:transparent}
+.gm-opt.ar{font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:20px}
+.gm-words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.gm-letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.gm-let{min-width:52px;padding:12px 10px;font-size:20px}
+.gm-spin.ok{background:var(--ok-bg);color:var(--ok)}.gm-spin.no{background:var(--bad-bg);color:var(--bad)}
+.gm-res .big{font-size:34px;font-weight:800;color:var(--primary)}
+
+#pxTabs{display:flex;gap:6px;flex-wrap:nowrap;margin-bottom:12px}
+#pxTabs button{flex:1 1 0;min-width:0;padding:10px 2px;font-size:12px;white-space:nowrap}
 .ds-chip.postponed{color:#d68a1c;border-color:#d68a1c}
 </style>
 </head>
@@ -1709,7 +1740,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>النسخ والطباعة</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="studentsOverview"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.3.2 3.8 1.7 4.2 4"/></svg>الطلاب</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg>النقاط</button>
-    <button class="seg-tab" role="tab" aria-selected="false" data-tab="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>الصلاة</button>
+    <button class="seg-tab" role="tab" aria-selected="false" data-tab="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M5 20.5h14M6.5 20.5v-6.2a5.5 5.5 0 0 1 11 0v6.2M10.6 20.5v-3a1.4 1.4 0 0 1 2.8 0v3"/></svg>الصلاة</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg>الأذكار</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg>المصحف</button>
   </nav>
@@ -1987,8 +2018,8 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 
   <!-- 4. النسخ والتصدير والطباعة -->
   <section id="pointsZone" class="panel" role="tabpanel">
-    <div class="panel-top"><h2>🌳 النقاط والحديقة</h2></div>
-    <div id="pxTabs"><button type="button" class="secondary active-filter" data-pv="students">الطلاب</button><button type="button" class="secondary" data-pv="leaders">الأوائل</button><button type="button" class="secondary" data-pv="store">المتجر</button><button type="button" class="secondary" data-pv="groups">المجموعات</button></div>
+    <div class="panel-top"><h2>🌳 النقاط والألعاب</h2></div>
+    <div id="pxTabs"><button type="button" class="secondary active-filter" data-pv="students">الطلاب</button><button type="button" class="secondary" data-pv="leaders">الأوائل</button><button type="button" class="secondary" data-pv="store">المتجر</button><button type="button" class="secondary" data-pv="groups">المجموعات</button><button type="button" class="secondary" data-pv="games">الألعاب</button></div>
     <div id="pxBody"></div>
   </section>
 
@@ -2243,7 +2274,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <div class="bn-backdrop" id="bnBackdrop" hidden></div>
 <div class="bn-sheet" id="bnSheet" role="dialog" aria-label="المزيد" hidden>
   <div class="bn-sheet-title">المزيد</div>
-  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg><span>النقاط والحديقة</span></button><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>الأذكار</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button><button type="button" class="bn-more-item" data-go="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg><span>المحذوفات</span></button></div>
+  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg><span>النقاط والألعاب</span></button><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M5 20.5h14M6.5 20.5v-6.2a5.5 5.5 0 0 1 11 0v6.2M10.6 20.5v-3a1.4 1.4 0 0 1 2.8 0v3"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>الأذكار</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button><button type="button" class="bn-more-item" data-go="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg><span>المحذوفات</span></button></div>
 </div>
 <nav class="bottom-nav" id="bottomNav" aria-label="التنقل السفلي"><button type="button" class="bn-item active" data-go="homeScreen" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button><button type="button" class="bn-item" data-go="appointments" aria-label="المواعيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>المواعيد</span></button><button type="button" class="bn-item" data-go="recitationPlan" aria-label="التسميع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg><span>التسميع</span></button><button type="button" class="bn-item" data-go="studentsOverview" aria-label="الطلاب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.3.2 3.8 1.7 4.2 4"/></svg><span>الطلاب</span></button><button type="button" class="bn-item" id="bnMore" aria-haspopup="dialog" aria-expanded="false" aria-label="المزيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>المزيد</span><i class="bn-dot" hidden></i></button></nav>
 
@@ -7298,7 +7329,7 @@ function renderHome() { renderHomePrayer(); renderHomeToday(); renderHomeWidgets
 })();
 
 // === v87: تأجيل الحصة + النقاط والحديقة + الأوائل + المتجر + المجموعات ===
-const PX = { cfg: 'quran_platform_pts_cfg_v1', spend: 'quran_platform_pts_spend_v1', gifts: 'quran_platform_gifts_v1', groups: 'quran_platform_groups_v1', post: 'quran_platform_postponed_v1' };
+const PX = { cfg: 'quran_platform_pts_cfg_v1', spend: 'quran_platform_pts_spend_v1', gifts: 'quran_platform_gifts_v1', groups: 'quran_platform_groups_v1', bonus: 'quran_platform_pts_bonus_v1', post: 'quran_platform_postponed_v1' };
 const PX_REASONS = ['ظرف عندي', 'ظرف الطالب', 'مرض', 'إجازة'];
 const PX_STAGES = [
   { name: 'بذرة', min: 0 }, { name: 'نبتة', min: 50 }, { name: 'شجيرة', min: 150 }, { name: 'شجرة مثمرة', min: 300 }
@@ -7367,6 +7398,7 @@ function pxCompute() {
     else if (r[4] === RECITE_STATES[1] && doneDay.has(s.key + '|' + r[1])) s.ev.push({ d: r[1], p: -cfg.penalty, t: 'pen' });
   });
   pxRead(PX.spend, []).forEach(x => { const s = stu.get(studentKey(x.name)); if (s) { s.spent += x.cost; s.spends.push(x); } });
+  pxRead(PX.bonus, []).forEach(x => { const s = stu.get(studentKey(x.name)); if (s) s.ev.push({ d: x.date, p: x.p, t: 'game' }); });
   stu.forEach(s => {
     s.ev.forEach(e => { if (e.p > 0) s.earned += e.p; else if (e.p < 0) s.pen += -e.p; });
     s.balance = Math.max(0, s.earned - s.pen - s.spent);
@@ -7490,7 +7522,7 @@ function pxStudentsView(stu) {
 function pxStudentDetail(key) {
   const s = pxCompute().get(key); if (!s) return;
   const cfg = pxCfg(), pr = pxProgress(s);
-  const last = s.ev.slice().sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 6).map(e => '<div class="px-row"><span>' + pxFmtDate(e.d) + ' — ' + (e.t === 'session' ? 'حصة' : e.t === 'recite' ? 'تسميع' : e.t === 'pen' ? 'تسميع فايت' : 'غياب') + '</span><b dir="ltr">' + (e.p > 0 ? '+' + e.p : e.p < 0 ? e.p : '—') + '</b></div>').join('');
+  const last = s.ev.slice().sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 6).map(e => '<div class="px-row"><span>' + pxFmtDate(e.d) + ' — ' + (e.t === 'session' ? 'حصة' : e.t === 'recite' ? 'تسميع' : e.t === 'pen' ? 'تسميع فايت' : e.t === 'game' ? 'لعبة' : 'غياب') + '</span><b dir="ltr">' + (e.p > 0 ? '+' + e.p : e.p < 0 ? e.p : '—') + '</b></div>').join('');
   pxDialog(s.name, '<div class="px-center">' + pxTree(s.stage, s.badges.filter(b => b.ok).length, s.streak >= cfg.streakMin, 150) + '<div><b>' + PX_STAGES[s.stage].name + '</b> · إجمالي ما كسبه ' + s.earned + '</div></div><div class="px-bar"><i style="width:' + pr.pct + '%"></i></div><div class="px-sub">' + pr.txt + '</div><div class="px-lbl">الأوسمة</div><div class="px-chips">' + s.badges.map(b => '<span class="px-badge ' + (b.ok ? 'ok' : '') + '">' + (b.ok ? '✓ ' : '○ ') + b.t + '</span>').join('') + '</div><div class="px-lbl">آخر النقاط</div>' + (last || '<p class="px-sub">لسه مفيش نقاط.</p>'));
 }
 
@@ -7576,13 +7608,268 @@ function pxGroupDialog() {
     }, 'إنشاء');
 }
 
+/* ---------- الألعاب (v88) ---------- */
+const PX_GAME_PTS = 3;
+let pxG = { mode: 'hub', stu: '' };
+const gmIcons = {
+  quiz: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.4v.1"/></svg>',
+  mem: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="7.5" height="10" rx="2"/><rect x="13" y="9" width="7.5" height="10" rx="2"/></svg>',
+  ord: '<svg viewBox="0 0 24 24"><path d="M5 7h9M5 12h12M5 17h15"/><circle cx="19" cy="7" r="1.2"/></svg>',
+  hl: '<svg viewBox="0 0 24 24"><path d="M6 20V12M12 20V5M18 20v-5"/></svg>',
+  scr: '<svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="7" height="10" rx="2"/><rect x="13.5" y="7" width="7" height="10" rx="2"/></svg>',
+  team: '<svg viewBox="0 0 24 24"><path d="M5 20V5l12 3-12 3M5 20h4"/></svg>',
+  pick: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V5M12 12l5 3M12 12l-5 3"/></svg>'
+};
+function gmShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function gmPickDistinct(vals, correct, n) { const out = new Set([correct]); for (const v of gmShuffle(vals)) { if (out.size >= n) break; out.add(v); } return gmShuffle([...out]); }
+function gmMakeQuiz() {
+  const S = ALL_114_SURAHS, qs = [];
+  const kinds = gmShuffle(['next', 'order', 'count', 'next', 'order', 'count', 'next', 'order']);
+  const used = new Set();
+  for (const k of kinds) {
+    if (qs.length >= 5) break;
+    let sr, tries = 0;
+    do { sr = S[Math.floor(Math.random() * (k === 'count' ? 114 : 113))]; tries++; } while ((used.has(sr[0]) || (k === 'count' && (sr[2] > 60))) && tries < 60);
+    if (used.has(sr[0])) continue; used.add(sr[0]);
+    if (k === 'next') {
+      const nx = S[sr[0]]; qs.push({ q: 'السورة اللي بعد «' + sr[1] + '» في المصحف هي؟', a: nx[1], o: gmPickDistinct(S.filter(x => x[0] !== nx[0]).map(x => x[1]), nx[1], 4) });
+    } else if (k === 'order') {
+      const near = S.filter(x => Math.abs(x[0] - sr[0]) <= 12 && x[0] !== sr[0]).map(x => toArNum(x[0]));
+      qs.push({ q: 'ترتيب سورة «' + sr[1] + '» في المصحف؟', a: toArNum(sr[0]), o: gmPickDistinct(near, toArNum(sr[0]), 4) });
+    } else {
+      const cs = [...new Set(S.filter(x => x[2] <= 60 && x[2] !== sr[2]).map(x => toArNum(x[2])))];
+      qs.push({ q: 'كم عدد آيات سورة «' + sr[1] + '»؟', a: toArNum(sr[2]), o: gmPickDistinct(cs, toArNum(sr[2]), 4) });
+    }
+  }
+  return qs;
+}
+function gmStuBar(stu) {
+  const list = [...stu.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+  if (!stu.has(pxG.stu) && list.length) pxG.stu = list[0].key;
+  return '<div class="px-bar-top"><select id="gmStuSel">' + list.map(x => '<option value="' + escapeHTML(x.key) + '"' + (x.key === pxG.stu ? ' selected' : '') + '>' + escapeHTML(x.name) + '</option>').join('') + '</select><span class="px-badge info">اللاعب</span></div>';
+}
+function gmAwardBtn(stu, why) {
+  const s = stu.get(pxG.stu); if (!s) return '';
+  return '<button type="button" id="gmAward" data-why="' + escapeHTML(why) + '">منح +' + PX_GAME_PTS + ' نقاط لـ ' + escapeHTML(s.name) + '</button>';
+}
+function pxGamesView(stu) {
+  if (!stu.size) return '<p class="px-empty">أضف طلابًا الأول وبعدها العب معاهم.</p>';
+  const m = pxG.mode;
+  if (m === 'hub') {
+    return '<div class="gm-hub"><div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب بالآيات</div><button type="button" class="gm-tile" data-gm="vc">' + gmIcons.quiz + '<b>أكمل الآية</b><span>اختر الكلمة الناقصة في آخر الآية</span></button><button type="button" class="gm-tile" data-gm="vs">' + gmIcons.ord + '<b>من أي سورة؟</b><span>تعرّف على السورة من آيتها</span></button><button type="button" class="gm-tile wide" data-gm="vo">' + gmIcons.scr + '<b>رتّب كلمات الآية</b><span>ركّب الآية من كلماتها المبعثرة</span></button><div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب أخرى</div><button type="button" class="gm-tile" data-gm="quiz">' + gmIcons.quiz + '<b>سؤال وجواب</b><span>٥ أسئلة عن ترتيب السور وعدد آياتها</span></button>' +
+      '<button type="button" class="gm-tile" data-gm="mem">' + gmIcons.mem + '<b>لعبة الذاكرة</b><span>طابق اسم السورة برقمها</span></button>' +
+      '<button type="button" class="gm-tile" data-gm="ord">' + gmIcons.ord + '<b>رتّب السور</b><span>رتّب ٤ سور حسب ترتيبها في المصحف</span></button>' +
+      '<button type="button" class="gm-tile" data-gm="hl">' + gmIcons.hl + '<b>أيهما أكثر آيات؟</b><span>سلسلة صح متتالية، ٥ تكسب</span></button>' +
+      '<button type="button" class="gm-tile" data-gm="scr">' + gmIcons.scr + '<b>حروف مبعثرة</b><span>ركّب اسم السورة من حروفها</span></button>' +
+      '<button type="button" class="gm-tile" data-gm="team">' + gmIcons.team + '<b>سباق الفرق</b><span>لوحة نقاط لفريقين في الحلقة</span></button>' +
+      '<button type="button" class="gm-tile wide" data-gm="pick">' + gmIcons.pick + '<b>مين الدور عليه؟</b><span>اختيار عشوائي لطالب من الحلقة (قارئ اليوم)</span></button></div>' +
+      '<p class="px-note">الفوز في اللعبة بيديك زرّ لمنح ' + PX_GAME_PTS + ' نقاط للاعب، وإنت اللي بتقرر تمنحها ولا لأ. النقاط بتتضاف لرصيده وشجرته.</p>';
+  }
+  const back = '<div class="gm-top"><button type="button" class="secondary" data-gm="hub">رجوع</button>';
+  if (m === 'quiz') {
+    const g = pxG.quiz;
+    if (g.i >= g.qs.length) {
+      const win = g.score >= 4;
+      return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.qs.length) + '</div><div class="px-sub">' + (win ? 'ممتاز، يستحق مكافأة' : 'محاولة حلوة، جرّب تاني') + '</div></div>' + (win ? gmAwardBtn(stu, g.why || 'سؤال وجواب') : '') + '<button type="button" class="secondary" data-gm="' + (g.again || 'quiz') + '">العب تاني</button>';
+    }
+    const q = g.qs[g.i];
+    return back + '<span class="px-badge">سؤال ' + toArNum(g.i + 1) + ' من ' + toArNum(g.qs.length) + ' · الصح ' + toArNum(g.score) + '</span></div><div class="px-bar"><i style="width:' + Math.round(g.i / g.qs.length * 100) + '%"></i></div>' + (q.verse ? '<div class="gm-verse">' + q.verse + '</div>' : '') + '<p class="gm-q">' + escapeHTML(q.q) + '</p><div class="gm-opts">' +
+      q.o.map(o => '<button type="button" class="gm-opt' + (q.verse ? ' ar' : '') + (g.pick != null ? (o === q.a ? ' right' : o === g.pick ? ' wrong' : '') : '') + '" data-ans="' + escapeHTML(o) + '"' + (g.pick != null ? ' disabled' : '') + '>' + escapeHTML(o) + '</button>').join('') + '</div>';
+  }
+  if (m === 'mem') {
+    const g = pxG.mem, all = g.cards.every(c => c.done);
+    return back + '<span class="px-badge">المحاولات ' + toArNum(g.moves) + '</span></div>' + (all ? gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">أحسنت</div><div class="px-sub">خلّصتها في ' + toArNum(g.moves) + ' محاولة</div></div>' + (g.moves <= 12 ? gmAwardBtn(stu, 'لعبة الذاكرة') : '') + '<button type="button" class="secondary" data-gm="mem">العب تاني</button>' :
+      '<div class="gm-mem">' + g.cards.map((c, i) => '<button type="button" class="gm-card' + (c.done ? ' done' : c.up ? ' up' : '') + '" data-card="' + i + '">' + (c.up || c.done ? escapeHTML(c.t) : '؟') + '</button>').join('') + '</div><p class="px-note">اقلب ورقتين: اسم سورة ورقمها لازم يتطابقوا. الفوز في ١٢ محاولة أو أقل بيستحق المكافأة.</p>');
+  }
+  if (m === 'pick') {
+    const g = pxG.pick;
+    return back + '<span class="px-badge">اختيار عشوائي</span></div><div class="gm-spin' + (g.run ? ' go' : '') + '" id="gmSpin">' + escapeHTML(g.name || '؟') + '</div><button type="button" id="gmSpinBtn"' + (g.run ? ' disabled' : '') + '>' + (g.name && !g.run ? 'لفّ تاني' : 'لفّ') + '</button>' + (g.name && !g.run ? '<p class="px-note">الدور على ' + escapeHTML(g.name) + '. لو عايز تكافئه، اختاره من اللاعب في لعبة تانية.</p>' : '');
+  }
+  if (pxG.loading) return back + '<span class="px-badge">تحميل الآيات…</span></div><div class="px-card gm-res"><div class="px-sub">جارٍ تجهيز الآيات من المصحف…</div></div>';
+  if (m === 'vo') {
+    const g = pxG.vo;
+    if (!g || !g.items.length) return back + '</div><p class="px-empty">مفيش آيات متاحة دلوقتي. افتح المصحف مرة وإنت أونلاين وارجع.</p>';
+    if (g.i >= g.items.length) { const win = g.score >= 3; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.items.length) + '</div></div>' + (win ? gmAwardBtn(stu, 'رتّب كلمات الآية') : '') + '<button type="button" class="secondary" data-gm="vo">العب تاني</button>'; }
+    const it = g.items[g.i], built = g.built.map(k => it.shuf[k]).join(' ');
+    return back + '<span class="px-badge">آية ' + toArNum(g.i + 1) + ' من ' + toArNum(g.items.length) + ' · الصح ' + toArNum(g.score) + '</span></div><p class="gm-q">رتّب كلمات الآية (من سورة ' + escapeHTML(it.name) + ')</p><div class="gm-verse' + (g.st === 'ok' ? ' ok' : '') + '" style="min-height:60px">' + (built ? escapeHTML(built) : '…') + '</div><div class="gm-words">' +
+      it.shuf.map((w, k) => '<button type="button" class="gm-opt ar" data-vw="' + k + '"' + (g.built.includes(k) || g.st ? ' disabled' : '') + '>' + escapeHTML(w) + '</button>').join('') + '</div><button type="button" class="secondary" id="gmVoUndo"' + (g.st ? ' disabled' : '') + '>مسح كلمة</button>' + (g.st === 'no' ? '<div class="gm-verse" style="margin-top:12px">' + escapeHTML(it.text) + '</div>' : '');
+  }
+  if (m === 'ord') {
+    const g = pxG.ord;
+    if (g.i >= g.rounds.length) { const win = g.score >= 4; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.rounds.length) + '</div><div class="px-sub">' + (win ? 'ترتيب ممتاز' : 'جرّب تاني') + '</div></div>' + (win ? gmAwardBtn(stu, 'رتّب السور') : '') + '<button type="button" class="secondary" data-gm="ord">العب تاني</button>'; }
+    const r = g.rounds[g.i];
+    return back + '<span class="px-badge">جولة ' + toArNum(g.i + 1) + ' من ' + toArNum(g.rounds.length) + ' · الصح ' + toArNum(g.score) + '</span></div><div class="px-bar"><i style="width:' + Math.round(g.i / g.rounds.length * 100) + '%"></i></div><p class="gm-q">اضغط السور من الأولى في المصحف للأخيرة</p><div class="gm-opts">' +
+      r.items.map(x => '<button type="button" class="gm-opt' + (g.done.includes(x[0]) ? ' right' : g.bad === x[0] ? ' wrong' : '') + '" data-ord="' + x[0] + '"' + (g.done.includes(x[0]) || g.lock ? ' disabled' : '') + '>' + escapeHTML(x[1]) + (g.lock ? ' <small>(' + toArNum(x[0]) + ')</small>' : '') + '</button>').join('') + '</div>';
+  }
+  if (m === 'hl') {
+    const g = pxG.hl;
+    if (g.over) { const win = g.streak >= 5; return back + '<span class="px-badge info">انتهت</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.streak) + '</div><div class="px-sub">إجابات صح متتالية' + (g.last ? ' · ' + escapeHTML(g.last) : '') + '</div></div>' + (win ? gmAwardBtn(stu, 'أيهما أكثر آيات') : '') + '<button type="button" class="secondary" data-gm="hl">العب تاني</button>'; }
+    return back + '<span class="px-badge">السلسلة ' + toArNum(g.streak) + ' (الهدف ٥)</span></div><p class="gm-q">أيهما أكثر آيات؟</p><div class="gm-opts">' +
+      g.pair.map((x, i) => '<button type="button" class="gm-opt' + (g.show ? (x[2] === Math.max(g.pair[0][2], g.pair[1][2]) ? ' right' : ' wrong') : '') + '" data-hl="' + i + '"' + (g.show ? ' disabled' : '') + '>' + escapeHTML(x[1]) + (g.show ? '<br><small>' + toArNum(x[2]) + ' آية</small>' : '') + '</button>').join('') + '</div>';
+  }
+  if (m === 'scr') {
+    const g = pxG.scr;
+    if (g.i >= g.words.length) { const win = g.score >= 4; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.words.length) + '</div></div>' + (win ? gmAwardBtn(stu, 'حروف مبعثرة') : '') + '<button type="button" class="secondary" data-gm="scr">العب تاني</button>'; }
+    const w = g.words[g.i], built = g.built.map(k => w.letters[k]).join('');
+    return back + '<span class="px-badge">كلمة ' + toArNum(g.i + 1) + ' من ' + toArNum(g.words.length) + ' · الصح ' + toArNum(g.score) + '</span></div><p class="gm-q">ركّب اسم السورة</p><div class="gm-spin' + (g.st === 'ok' ? ' ok' : g.st === 'no' ? ' no' : '') + '">' + (built ? escapeHTML(built) : '…') + '</div><div class="gm-letters">' +
+      w.letters.map((l, k) => '<button type="button" class="gm-opt gm-let" data-let="' + k + '"' + (g.built.includes(k) || g.st ? ' disabled' : '') + '>' + escapeHTML(l) + '</button>').join('') + '</div><button type="button" class="secondary" id="gmScrUndo"' + (g.st ? ' disabled' : '') + '>مسح حرف</button>' + (g.st === 'no' ? '<p class="px-note">الإجابة: ' + escapeHTML(w.name) + '</p>' : '');
+  }
+  if (m === 'team') {
+    const t = pxG.team;
+    return back + '<button type="button" class="secondary" id="gmTmReset">تصفير</button></div><div class="px-grid">' + t.map((x, i) => '<div class="px-card px-center"><b>' + escapeHTML(x.n) + '</b><div class="gm-res"><div class="big">' + toArNum(x.p) + '</div></div><div class="px-mini"><button type="button" data-tm="' + i + ':1">+١</button><button type="button" data-tm="' + i + ':5">+٥</button><button type="button" class="secondary" data-tm="' + i + ':-1">−١</button></div></div>').join('') + '</div><p class="px-note">لوحة سريعة للمنافسة بين فريقين في الحلقة. مش بتمنح نقاط الطلاب تلقائيًا.</p>';
+  }
+  return '';
+}
+function gmStart(mode) {
+  pxG.mode = mode;
+  if (mode === 'quiz') pxG.quiz = { qs: gmMakeQuiz(), i: 0, score: 0, pick: null };
+  if (mode === 'mem') {
+    const pool = gmShuffle(ALL_114_SURAHS.filter(x => x[0] > 78 || x[0] === 1 || x[0] === 36 || x[0] === 55 || x[0] === 67)).slice(0, 6);
+    const cards = []; pool.forEach(x => { cards.push({ k: x[0], t: x[1] }); cards.push({ k: x[0], t: toArNum(x[0]) }); });
+    pxG.mem = { cards: gmShuffle(cards).map(c => Object.assign(c, { up: false, done: false })), moves: 0, first: -1, lock: false };
+  }
+  if (mode === 'vc' || mode === 'vs' || mode === 'vo') { gmStartVerses(mode); return; }
+  if (mode === 'ord') {
+    const rounds = []; for (let k = 0; k < 5; k++) rounds.push({ items: gmShuffle(gmShuffle(ALL_114_SURAHS).slice(0, 4)) });
+    pxG.ord = { rounds, i: 0, score: 0, done: [], bad: null, lock: false };
+  }
+  if (mode === 'hl') { pxG.hl = { streak: 0, over: false, show: false, last: '', pair: gmPair() }; }
+  if (mode === 'scr') {
+    const pool = gmShuffle(ALL_114_SURAHS.filter(x => !x[1].includes(' ') && x[1].length >= 4 && x[1].length <= 7)).slice(0, 5);
+    pxG.scr = { words: pool.map(x => { const L = [...x[1]]; let sh = gmShuffle(L), n = 0; while (sh.join('') === x[1] && n++ < 9) sh = gmShuffle(L); return { name: x[1], letters: sh }; }), i: 0, score: 0, built: [], st: '' };
+  }
+  if (mode === 'team' && !pxG.team) pxG.team = [{ n: 'الفريق الأول', p: 0 }, { n: 'الفريق الثاني', p: 0 }];
+  if (mode === 'pick') pxG.pick = { name: '', run: false };
+  renderPoints();
+}
+function gmAnswer(ans) {
+  const g = pxG.quiz; if (g.pick != null) return;
+  g.pick = ans; if (ans === g.qs[g.i].a) g.score++;
+  renderPoints();
+  setTimeout(() => { g.i++; g.pick = null; if (pxG.mode === 'quiz') renderPoints(); }, 900);
+}
+function gmFlip(i) {
+  const g = pxG.mem, c = g.cards[i]; if (g.lock || c.up || c.done) return;
+  c.up = true;
+  if (g.first < 0) { g.first = i; renderPoints(); return; }
+  const a = g.cards[g.first]; g.moves++; g.lock = true; renderPoints();
+  if (a.k === c.k) { a.done = c.done = true; a.up = c.up = false; g.first = -1; g.lock = false; setTimeout(renderPoints, 350); }
+  else setTimeout(() => { a.up = c.up = false; g.first = -1; g.lock = false; if (pxG.mode === 'mem') renderPoints(); }, 800);
+}
+function gmSpin() {
+  const g = pxG.pick, names = [...pxCompute().values()].map(s => s.name); if (!names.length || g.run) return;
+  g.run = true; renderPoints();
+  const final = names[Math.floor(Math.random() * names.length)];
+  let n = 0, total = 16 + Math.floor(Math.random() * 6);
+  (function tick() {
+    const el = document.getElementById('gmSpin');
+    if (n >= total) { g.name = final; g.run = false; if (pxG.mode === 'pick') renderPoints(); return; }
+    if (el) el.textContent = names[n % names.length]; n++;
+    setTimeout(tick, 60 + n * n * 1.1);
+  })();
+}
+function gmPair() {
+  const S = ALL_114_SURAHS; let a, b, n = 0;
+  do { a = S[Math.floor(Math.random() * 114)]; b = S[Math.floor(Math.random() * 114)]; n++; } while ((a[2] === b[2] || Math.abs(a[2] - b[2]) < 4) && n < 80);
+  return [a, b];
+}
+function gmOrd(num) {
+  const g = pxG.ord, r = g.rounds[g.i]; if (g.lock) return;
+  const left = r.items.filter(x => !g.done.includes(x[0])).map(x => x[0]), want = Math.min(...left);
+  if (num === want) {
+    g.done.push(num);
+    if (g.done.length === r.items.length) { g.score++; g.lock = true; renderPoints(); setTimeout(() => { g.i++; g.done = []; g.bad = null; g.lock = false; if (pxG.mode === 'ord') renderPoints(); }, 800); return; }
+    renderPoints();
+  } else {
+    g.bad = num; g.lock = true; renderPoints();
+    setTimeout(() => { g.i++; g.done = []; g.bad = null; g.lock = false; if (pxG.mode === 'ord') renderPoints(); }, 1500);
+  }
+}
+function gmHL(i) {
+  const g = pxG.hl; if (g.show) return;
+  const win = g.pair[i][2] > g.pair[1 - i][2]; g.show = true;
+  if (win) g.streak++; else { g.over = true; g.last = ''; }
+  if (win && g.streak >= 10) { g.over = true; g.last = 'خلصتها'; }
+  renderPoints();
+  setTimeout(() => { if (pxG.mode !== 'hl') return; g.show = false; if (!g.over) g.pair = gmPair(); renderPoints(); }, 1000);
+}
+function gmLet(k) {
+  const g = pxG.scr, w = g.words[g.i]; if (g.st || g.built.includes(k)) return;
+  g.built.push(k);
+  if (g.built.length === w.letters.length) {
+    const ok = g.built.map(x => w.letters[x]).join('') === w.name; g.st = ok ? 'ok' : 'no'; if (ok) g.score++;
+    renderPoints();
+    setTimeout(() => { g.i++; g.built = []; g.st = ''; if (pxG.mode === 'scr') renderPoints(); }, ok ? 800 : 1700); return;
+  }
+  renderPoints();
+}
+const GM_STRIP = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+async function gmVersePool() {
+  const nums = gmShuffle([78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111]).slice(0, 4).concat([112, 113, 114, 1]);
+  const out = [];
+  const res = await Promise.all(nums.map(n => fetchSurahVerses(n).catch(() => [])));
+  res.forEach((arr, k) => {
+    const sn = nums[k], meta = ALL_114_SURAHS.find(x => x[0] === sn);
+    (arr || []).forEach((t, idx) => {
+      if (!t || /يتطلب اتصالًا/.test(t)) return;
+      const plain = t.replace(GM_STRIP, '').trim();
+      if (idx === 0 && sn !== 1 && plain.startsWith('بسم')) return;
+      if (sn === 1 && idx === 0) return;
+      const words = t.trim().split(/\s+/);
+      if (words.length >= 3) out.push({ sn, name: meta[1], idx, text: t.trim(), words });
+    });
+  });
+  return out;
+}
+async function gmStartVerses(mode) {
+  pxG.mode = mode; pxG.loading = true; renderPoints();
+  let pool = [];
+  try { pool = await gmVersePool(); } catch (e) {}
+  pxG.loading = false;
+  if (pxG.mode !== mode) return;
+  if (mode === 'vo') {
+    const c = gmShuffle(pool.filter(v => v.words.length >= 3 && v.words.length <= 7)).slice(0, 4);
+    pxG.vo = { items: c.map(v => { let sh = gmShuffle(v.words), n = 0; while (sh.join(' ') === v.words.join(' ') && n++ < 9) sh = gmShuffle(v.words); return Object.assign({}, v, { shuf: sh }); }), i: 0, score: 0, built: [], st: '' };
+  } else if (mode === 'vc') {
+    const c = gmShuffle(pool.filter(v => v.words.length >= 4)).slice(0, 5), qs = [];
+    c.forEach(v => {
+      const ans = v.words[v.words.length - 1], plainA = ans.replace(GM_STRIP, '');
+      const others = [...new Set(pool.filter(x => x !== v).map(x => x.words[x.words.length - 1]).filter(w => w.replace(GM_STRIP, '') !== plainA))];
+      if (others.length < 3) return;
+      qs.push({ verse: v.words.slice(0, -1).map(escapeHTML).join(' ') + ' <span class="blank">أأأأ</span>', q: 'اختر الكلمة الناقصة', a: ans, o: gmPickDistinct(others, ans, 4) });
+    });
+    pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'vc', why: 'أكمل الآية' };
+  } else {
+    const c = gmShuffle(pool.filter(v => v.words.length >= 3)).slice(0, 5), names = ALL_114_SURAHS.map(x => x[1]), qs = [];
+    c.forEach(v => qs.push({ verse: escapeHTML(v.text), q: 'الآية دي من أي سورة؟', a: v.name, o: gmPickDistinct(names.filter(n => n !== v.name), v.name, 4) }));
+    pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'vs', why: 'من أي سورة' };
+  }
+  if (mode !== 'vo') pxG.mode = 'quiz';
+  renderPoints();
+}
+function gmVW(k) {
+  const g = pxG.vo, it = g.items[g.i]; if (g.st || g.built.includes(k)) return;
+  g.built.push(k);
+  if (g.built.length === it.shuf.length) {
+    const ok = g.built.map(x => it.shuf[x]).join(' ') === it.words.join(' '); g.st = ok ? 'ok' : 'no'; if (ok) g.score++;
+    renderPoints();
+    setTimeout(() => { g.i++; g.built = []; g.st = ''; if (pxG.mode === 'vo') renderPoints(); }, ok ? 900 : 2600); return;
+  }
+  renderPoints();
+}
+function gmAward(why) {
+  const stu = pxCompute(), s = stu.get(pxG.stu); if (!s) return;
+  const b = pxRead(PX.bonus, []); b.push({ id: pxUid(), name: s.name, p: PX_GAME_PTS, why, date: getTodayISO() }); pxWrite(PX.bonus, b);
+  showToast('تمت إضافة ' + PX_GAME_PTS + ' نقاط لـ ' + s.name); pxG.mode = 'hub'; renderPoints();
+}
+
 function renderPoints() {
   const root = document.getElementById('pxBody'); if (!root) return;
   renderPostponed();
   if (!document.getElementById('pointsZone')?.classList.contains('active')) return;
   document.querySelectorAll('#pxTabs [data-pv]').forEach(b => b.classList.toggle('active-filter', b.dataset.pv === pxView));
   const stu = pxCompute();
-  root.innerHTML = pxView === 'leaders' ? pxLeadersView(stu) : pxView === 'store' ? pxStoreView(stu) : pxView === 'groups' ? pxGroupsView(stu) : pxStudentsView(stu);
+  root.innerHTML = pxView === 'leaders' ? pxLeadersView(stu) : pxView === 'store' ? pxStoreView(stu) : pxView === 'groups' ? pxGroupsView(stu) : pxView === 'games' ? pxGamesView(stu) : pxStudentsView(stu);
 }
 (function () {
   document.addEventListener('click', e => {
@@ -7596,6 +7883,19 @@ function renderPoints() {
       c.session = n('pxCs'); c.recite = n('pxCr'); c.penalty = n('pxCp'); c.start = document.getElementById('pxCd').value || c.start;
       pxWrite(PX.cfg, { session: c.session, recite: c.recite, penalty: c.penalty, start: c.start }); showToast('تم حفظ الإعدادات'); renderPoints(); return;
     }
+    const gb = t.closest('[data-gm]'); if (gb) { gb.dataset.gm === 'hub' ? (pxG.mode = 'hub', renderPoints()) : gmStart(gb.dataset.gm); return; }
+    const ga = t.closest('[data-ans]'); if (ga) { gmAnswer(ga.dataset.ans); return; }
+    const gc = t.closest('[data-card]'); if (gc) { gmFlip(Number(gc.dataset.card)); return; }
+    const gw = t.closest('[data-vw]'); if (gw) { gmVW(Number(gw.dataset.vw)); return; }
+    if (t.id === 'gmVoUndo') { if (pxG.vo && !pxG.vo.st) { pxG.vo.built.pop(); renderPoints(); } return; }
+    const go = t.closest('[data-ord]'); if (go) { gmOrd(Number(go.dataset.ord)); return; }
+    const gh = t.closest('[data-hl]'); if (gh) { gmHL(Number(gh.dataset.hl)); return; }
+    const gl = t.closest('[data-let]'); if (gl) { gmLet(Number(gl.dataset.let)); return; }
+    if (t.id === 'gmScrUndo') { if (pxG.scr && !pxG.scr.st) { pxG.scr.built.pop(); renderPoints(); } return; }
+    const gt = t.closest('[data-tm]'); if (gt) { const [i, d] = gt.dataset.tm.split(':').map(Number); pxG.team[i].p += d; renderPoints(); return; }
+    if (t.id === 'gmTmReset') { pxG.team.forEach(x => x.p = 0); renderPoints(); return; }
+    if (t.id === 'gmSpinBtn') { gmSpin(); return; }
+    if (t.id === 'gmAward') { gmAward(t.dataset.why || 'لعبة'); return; }
     if (t.dataset.buy) pxBuy(t.dataset.buy);
     else if (t.dataset.gdel) { const g = pxGifts().filter(x => x.id !== t.dataset.gdel); pxWrite(PX.gifts, g); renderPoints(); }
     else if (t.dataset.undo) { pxWrite(PX.spend, pxRead(PX.spend, []).filter(x => x.id !== t.dataset.undo)); showToast('رجع الرصيد'); renderPoints(); }
@@ -7607,6 +7907,7 @@ function renderPoints() {
   document.addEventListener('change', e => {
     if (e.target.id === 'pxWeekSel') { pxWeekOff = Number(e.target.value); renderPoints(); }
     else if (e.target.id === 'pxStuSel') { pxStudent = e.target.value; renderPoints(); }
+    else if (e.target.id === 'gmStuSel') { pxG.stu = e.target.value; renderPoints(); }
   });
   setTimeout(() => { try { renderPostponed(); } catch (e) {} }, 500);
 })();
