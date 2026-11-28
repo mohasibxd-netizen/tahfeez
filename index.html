@@ -8,6 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#c2467d">
 <link rel="apple-touch-icon" href="icon-192.png?v=5">
+<meta name="application-name" content="تِبيان">
+<meta name="apple-mobile-web-app-title" content="تِبيان">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>تِبيان</title>
 <style>
 
@@ -2063,7 +2067,7 @@ details.day-times summary{cursor:pointer;color:var(--muted);font-size:13.5px}
 </div>
 
 <footer id="saveStatus" role="status">يتم الحفظ تلقائيًا.</footer>
-<div id="appVersion" style="text-align:center;font-size:12px;color:var(--muted);padding:2px 0 24px">الإصدار 70</div>
+<div id="appVersion" style="text-align:center;font-size:13px;font-weight:600;color:var(--muted);padding:4px 12px 24px">اللهم صلِّ وسلِّم وبارك على نبينا محمد</div>
 <div id="toast" class="toast" role="alert"></div>
 
 <script>
@@ -3176,7 +3180,7 @@ function renderWeeklyScheduleTable() {
 
   if (rowsList.length === 0) {
     const tr = tbody.insertRow();
-    tr.innerHTML = `<td colspan="10" style="color:var(--muted);padding:14px">لا يوجد طلاب في جدول الأيام بعد — اضغط «＋ إضافة طالب» في الأعلى أو أضف طلابًا من كشف الطلاب.</td>`;
+    tr.innerHTML = `<td colspan="10" style="padding:10px">${tibyanEmptyCardHtml("لا يوجد طلاب في جدول الأيام بعد", "اضغط «＋ إضافة طالب» في الأعلى أو أضف طلابًا من كشف الطلاب.")}</td>`;
     return;
   }
 
@@ -3323,7 +3327,7 @@ function renderConfirmedAppointmentsTable() {
 
   if (list.length === 0) {
     const tr = tbody.insertRow();
-    tr.innerHTML = `<td colspan="3" style="color:var(--muted);padding:14px">لا توجد مواعيد مؤكدة بعد — اضغط «إضافة طالب» أو أكّد موعد طالب من الجدول.</td>`;
+    tr.innerHTML = `<td colspan="3" style="padding:10px">${tibyanEmptyCardHtml("لا توجد مواعيد مؤكدة بعد", "اضغط «إضافة طالب» أو أكّد موعد طالب من الجدول.")}</td>`;
     return;
   }
 
@@ -3467,7 +3471,7 @@ function renderAttendanceHub() {
 
   if (list.length === 0) {
     const tr = tbody.insertRow();
-    tr.innerHTML = `<td colspan="9" style="color:var(--muted);padding:14px">لا توجد بيانات طلاب بعد — ابدأ بتسجيل موعد أو تسميع ليظهر ملخص الطالب هنا تلقائيًا.</td>`;
+    tr.innerHTML = `<td colspan="9" style="padding:10px">${tibyanEmptyCardHtml("لا توجد بيانات طلاب بعد", "ابدأ بتسجيل موعد أو تسميع ليظهر ملخص الطالب هنا تلقائيًا.")}</td>`;
     filterAttendanceTable();
     return;
   }
@@ -3634,7 +3638,7 @@ function renderAbsenceLog() {
 
   if (combined.length === 0) {
     const tr = tbody.insertRow();
-    tr.innerHTML = `<td colspan="6" style="color:var(--muted);padding:14px">لا توجد حالات غياب مسجلة بعد.</td>`;
+    tr.innerHTML = `<td colspan="6" style="padding:10px">${tibyanEmptyCardHtml("لا توجد حالات غياب مسجلة بعد", "سيظهر هنا أي غياب يتم تسجيله في الحضور أو المتابعة.")}</td>`;
     return;
   }
 
@@ -3847,12 +3851,16 @@ function addStudentToRoster() {
   const idx = list.findIndex(item => studentKey(item.name) === studentKey(name));
   if (idx >= 0) {
     if (mode) list[idx].mode = mode;
-    list[idx].paid = paid;
     list[idx].name = name;
   } else {
-    list.push({ name, mode, paid });
+    list.push({ name, mode, paid: 'لم يدفع', paidMonth: getDefaultSubscriptionMonth(), paidDate: '', paidConfirmed: false });
   }
   writeRosterStudents(list);
+  // إصلاح: لو الطالب اتحذف قبل كده من الكشف فهو متسجل كـ«مخفي» — لازم نلغي الإخفاء وإلا مش هيظهر في الجدول
+  unhideRosterStudent(name);
+  // الدفع بيتسجل بنفس دالة الجدول عشان الشهر والتاريخ والتأكيد يتظبطوا صح
+  // (ولو الطالب موجود ومدفوع، اختيار «لم يدفع» الافتراضي ما يمسحش دفعه)
+  if (idx < 0 || paid === 'مدفوع') setStudentSubscriptionDetails(name, { paid }, true);
   if (nameInp) nameInp.value = '';
   if (modeSel) modeSel.value = '';
   if (subSel) subSel.value = 'لم يدفع';
@@ -3992,7 +4000,7 @@ function renderStudentsTotalTable() {
   tbody.innerHTML = '';
   if (filtered.length === 0) {
     const tr = tbody.insertRow();
-    tr.innerHTML = `<td colspan="9" style="color:var(--muted);padding:14px">لا يوجد طلاب في الكشف بعد — أضف طالبًا من الأعلى أو من المواعيد والتسميع.</td>`;
+    tr.innerHTML = `<td colspan="9" style="padding:10px">${tibyanEmptyCardHtml("لا يوجد طلاب في الكشف بعد", "أضف طالبًا من الأعلى أو من المواعيد والتسميع.")}</td>`;
     if (counterEl) counterEl.textContent = `عدد الطلاب: 0`;
     return;
   }
@@ -4280,7 +4288,7 @@ function renderAdhkarSectionBase() {
 
   grid.innerHTML = '';
   if (visibleList.length === 0) {
-    grid.innerHTML = `<p class="hint-text" style="grid-column:1/-1;text-align:center;">لا توجد أذكار في هذا القسم حاليًا.</p>`;
+    grid.innerHTML = `<div style="grid-column:1/-1">${tibyanEmptyCardHtml("لا توجد أذكار في هذا القسم حاليًا", "جرّب التبديل بين تبويبات الأذكار أو عدّاد التسبيح.")}</div>`;
     return;
   }
 
@@ -5948,7 +5956,77 @@ h1{margin:0 0 4px;font-size:22px;color:#0f4a43}.sub{color:#6a7a73;margin-bottom:
 .box div{border:1px solid #e7e1d3;border-radius:12px;padding:10px 12px;background:#faf8f3}.box b{display:block;font-size:20px;color:#0f4a43}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #e7e1d3;padding:8px;text-align:right}th{background:#efeadc}
 .abs{margin:14px 0;color:#b91c1c}button{margin-top:18px;padding:10px 18px;border:0;border-radius:10px;background:#12695e;color:#fff;font-size:15px}
-@media print{button{display:none}body{padding:0}}</style></head><body>
+@media print{button{display:none}body{padding:0}}
+/* === Tibyan v74 Clean Polish (No Bottom Nav) === */
+.clock-time, .clock-date, .stat-pill, .counter, .water-count, .ds-time, .pt-clock, .pt-countdown, .dhikr-count, .mushaf-meta, .metric-val, .num-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.mushaf-page, .quran-verse, .dhikr-text, .dhikr-ar {
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+
+.panel.active {
+  animation: tibyanPanelIn .18s ease-out;
+}
+
+@keyframes tibyanPanelIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tibyan-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 14px;
+  margin: 4px 0;
+  border-radius: 14px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-2);
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tibyan-empty-state svg,
+svg.tibyan-empty-icon {
+  display: block !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  color: var(--primary);
+  opacity: .85;
+  flex: 0 0 28px !important;
+}
+
+.tibyan-empty-state strong {
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel.active {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .tibyan-empty-state {
+    display: none !important;
+  }
+}
+
+</style></head><body>
 <h1>تقرير الطالب: ${E(name)}</h1><div class="sub">${E(monthLabel)}</div>
 <div class="box"><div>مواعيد الشهر<b>${appts.length}</b></div><div>مرات التسميع<b>${heard}</b> <small>من ${plans.length}</small></div><div>أيام الغياب<b>${absDates.size}</b></div><div>متوسط الحفظ<b>${avg(6)}</b></div><div>متوسط التجويد<b>${avg(7)}</b></div></div>
 <table><thead><tr><th>التاريخ</th><th>المقرر</th><th>الحالة</th><th>الإتقان</th><th>الحفظ</th><th>التجويد</th></tr></thead><tbody>${rows}</tbody></table>
@@ -6150,6 +6228,11 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   document.addEventListener('touchend', finishTouch, { passive: true });
   document.addEventListener('touchcancel', resetPull, { passive: true });
 })();
+
+function tibyanEmptyCardHtml(title, hint){
+  return `<div class="tibyan-empty-state"><svg class="tibyan-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M9 14h6"/></svg><strong>${title}</strong><span>${hint}</span></div>`;
+}
+
 </script>
 </body>
 </html>
