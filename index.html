@@ -2063,7 +2063,7 @@ details.day-times summary{cursor:pointer;color:var(--muted);font-size:13.5px}
 </div>
 
 <footer id="saveStatus" role="status">يتم الحفظ تلقائيًا.</footer>
-<div id="appVersion" style="text-align:center;font-size:12px;color:var(--muted);padding:2px 0 24px">الإصدار 70</div>
+<div id="appVersion" style="text-align:center;font-size:13px;font-weight:600;color:var(--muted);padding:4px 12px 24px">اللهم صلِّ وسلِّم وبارك على نبينا محمد</div>
 <div id="toast" class="toast" role="alert"></div>
 
 <script>
@@ -5949,7 +5949,7 @@ h1{margin:0 0 4px;font-size:22px;color:#0f4a43}.sub{color:#6a7a73;margin-bottom:
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #e7e1d3;padding:8px;text-align:right}th{background:#efeadc}
 .abs{margin:14px 0;color:#b91c1c}button{margin-top:18px;padding:10px 18px;border:0;border-radius:10px;background:#12695e;color:#fff;font-size:15px}
 @media print{button{display:none}body{padding:0}}
-/* === Tibyan v72 Unified Polish & Mobile Bottom Navigation === */
+/* === Tibyan v74 Clean Polish (No Bottom Nav) === */
 .clock-time, .clock-date, .stat-pill, .counter, .water-count, .ds-time, .pt-clock, .pt-countdown, .dhikr-count, .mushaf-meta, .metric-val, .num-tabular {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
@@ -5961,11 +5961,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
 }
 
 .panel.active {
-  animation: tibyanPanelIn .22s cubic-bezier(.22, 1, .36, 1);
+  animation: tibyanPanelIn .18s ease-out;
 }
 
 @keyframes tibyanPanelIn {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -5974,163 +5974,46 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 20px 16px;
-  margin: 6px 0;
-  border-radius: 16px;
+  gap: 6px;
+  padding: 16px 14px;
+  margin: 4px 0;
+  border-radius: 14px;
   border: 1px dashed var(--border-strong);
   background: var(--surface-2);
   color: var(--muted);
   text-align: center;
-  font-size: 13.5px;
-  line-height: 1.65;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-.tibyan-empty-state svg {
-  width: 26px;
-  height: 26px;
+.tibyan-empty-state svg,
+svg.tibyan-empty-icon {
+  display: block !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
   color: var(--primary);
   opacity: .85;
-  flex: none;
+  flex: 0 0 28px !important;
 }
 
 .tibyan-empty-state strong {
   color: var(--text);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
-.mobile-bottom-nav {
-  display: none;
-}
-
-@media (max-width: 720px) {
-  body {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .seg-tab {
-    min-height: 42px;
-  }
-
-  .seg-tab svg {
-    display: inline-block !important;
-    width: 16px;
-    height: 16px;
-  }
-
-  .mobile-bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 55;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 2px;
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-    background: var(--surface);
-    border-top: 1px solid var(--border-strong);
-    box-shadow: 0 -6px 22px rgba(15, 42, 38, .12);
-    backdrop-filter: blur(10px);
-  }
-
-  body.night-mode .mobile-bottom-nav {
-    box-shadow: 0 -6px 24px rgba(0, 0, 0, .42);
-  }
-
-  .mbn-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    min-height: 48px;
-    padding: 4px 2px;
-    border-radius: 12px;
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 10.5px;
-    font-weight: 700;
-    line-height: 1.2;
-    box-shadow: none;
-    cursor: pointer;
-    position: relative;
-    transition: background-color .16s ease, color .16s ease, transform .14s ease;
-  }
-
-  .mbn-btn svg {
-    width: 19px;
-    height: 19px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.85;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex: none;
-  }
-
-  .mbn-btn span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-  }
-
-  .mbn-btn:hover {
-    background: var(--surface-2);
-    color: var(--primary);
-    transform: none;
-    filter: none;
-  }
-
-  .mbn-btn:active {
-    transform: scale(.95);
-  }
-
-  .mbn-btn.active {
-    background: var(--accent-soft);
-    color: var(--primary);
-  }
-
-  .mbn-btn.nudge::after {
-    content: "";
-    position: absolute;
-    top: 5px;
-    inset-inline-end: 14px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-
-  .water-fab {
-    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
-    z-index: 56;
-  }
-
-  .toast {
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
-    z-index: 82;
-  }
-
-  .action-pill {
-    bottom: calc(136px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .panel.active, .mbn-btn {
+  .panel.active {
     animation: none !important;
-    transition: none !important;
   }
 }
 
 @media print {
-  .mobile-bottom-nav, .tibyan-empty-state {
+  .tibyan-empty-state {
     display: none !important;
   }
 }
@@ -6339,74 +6222,9 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 })();
 
 function tibyanEmptyCardHtml(title, hint){
-  return `<div class="tibyan-empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M9 14h6"/></svg><strong>${title}</strong><span>${hint}</span></div>`;
+  return `<div class="tibyan-empty-state"><svg class="tibyan-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M9 14h6"/></svg><strong>${title}</strong><span>${hint}</span></div>`;
 }
 
-(function initTibyanBottomNav(){
-  function syncBottomNav(activeTabId){
-    const buttons = document.querySelectorAll('#mobileBottomNav .mbn-btn');
-    buttons.forEach(btn => {
-      const isMatch = btn.dataset.mbnTab === activeTabId;
-      btn.classList.toggle('active', isMatch);
-      btn.setAttribute('aria-pressed', String(isMatch));
-    });
-    const backupBtn = document.querySelector('#mobileBottomNav .mbn-btn[data-mbn-tab="backupTools"]');
-    const backupTab = document.querySelector('.seg-tab[data-tab="backupTools"]');
-    if (backupBtn && backupTab) {
-      backupBtn.classList.toggle('nudge', backupTab.classList.contains('nudge'));
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const bottomNav = document.getElementById('mobileBottomNav');
-    if (bottomNav) {
-      bottomNav.addEventListener('click', (e) => {
-        const btn = e.target.closest('.mbn-btn');
-        if (!btn) return;
-        const tabId = btn.dataset.mbnTab;
-        const topTab = document.querySelector(`.seg-tab[data-tab="${tabId}"]`);
-        if (topTab) {
-          topTab.click();
-          syncBottomNav(tabId);
-        }
-      });
-    }
-
-    document.querySelectorAll('.seg-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        syncBottomNav(tab.dataset.tab);
-      });
-    });
-
-    const currentActive = document.querySelector('.seg-tab.active')?.dataset.tab || 'appointments';
-    syncBottomNav(currentActive);
-  });
-})();
-
 </script>
-
-<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="تنقل سريع للموبايل">
-  <button type="button" class="mbn-btn" data-mbn-tab="dailySchedule" aria-label="جدول اليوم">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-    <span>جدول اليوم</span>
-  </button>
-  <button type="button" class="mbn-btn" data-mbn-tab="recitationPlan" aria-label="تسميع اليوم">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg>
-    <span>التسميع</span>
-  </button>
-  <button type="button" class="mbn-btn" data-mbn-tab="attendance" aria-label="الحضور والمتابعة">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>
-    <span>الحضور</span>
-  </button>
-  <button type="button" class="mbn-btn" data-mbn-tab="studentsOverview" aria-label="الطلاب">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.3.2 3.8 1.7 4.2 4"/></svg>
-    <span>الطلاب</span>
-  </button>
-  <button type="button" class="mbn-btn" id="mbnMoreBtn" data-mbn-tab="mushafZone" aria-label="المصحف وباقي الأقسام">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg>
-    <span>المصحف</span>
-  </button>
-</nav>
-
 </body>
 </html>
