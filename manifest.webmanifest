@@ -7,7 +7,7 @@
   "dir": "rtl",
   "lang": "ar",
   "background_color": "#f6f3ec",
-  "theme_color": "#0d3b35",
+  "theme_color": "#972b52",
   "icons": [
     {
       "src": "icon-192.png?v=5",
@@ -26,6 +26,32 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الماء",
+      "short_name": "الماء",
+      "description": "متابعة شرب الماء",
+      "url": "./#water"
+    },
+    {
+      "name": "مواقيت الصلاة",
+      "short_name": "الصلاة",
+      "description": "مواقيت الصلاة والأذان",
+      "url": "./#prayer"
+    },
+    {
+      "name": "الأذكار",
+      "short_name": "الأذكار",
+      "description": "أذكار الصباح والمساء",
+      "url": "./#adhkar"
+    },
+    {
+      "name": "الطلاب",
+      "short_name": "الطلاب",
+      "description": "كشف الطلاب والاشتراكات",
+      "url": "./#students"
     }
   ]
 }

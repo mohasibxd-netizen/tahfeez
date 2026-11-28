@@ -3,16 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Tajawal-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Tajawal-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Cairo-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c2467d">
+<meta name="theme-color" content="#972b52">
 <link rel="apple-touch-icon" href="icon-192.png?v=5">
 <meta name="application-name" content="تِبيان">
 <meta name="apple-mobile-web-app-title" content="تِبيان">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>تِبيان</title>
+<style>
+/* === v79: خطوط محلية داخل الحزمة (تعمل بدون إنترنت ومن غير وميض) === */
+@font-face{font-family:"Cairo";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/Cairo-Bold.woff") format("woff")}
+@font-face{font-family:"Cairo";font-weight:800;font-style:normal;font-display:swap;src:url("fonts/Cairo-ExtraBold.woff") format("woff")}
+@font-face{font-family:"Tajawal";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/Tajawal-Regular.woff") format("woff")}
+@font-face{font-family:"Tajawal";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/Tajawal-Medium.woff") format("woff")}
+@font-face{font-family:"Tajawal";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/Tajawal-Bold.woff") format("woff")}
+@font-face{font-family:"Tajawal";font-weight:800;font-style:normal;font-display:swap;src:url("fonts/Tajawal-ExtraBold.woff") format("woff")}
+@font-face{font-family:"Amiri";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/Amiri-Bold.woff") format("woff")}
+</style>
 <style>
 
 :root{
@@ -1498,6 +1509,56 @@ button{transition:transform .12s ease,background-color .2s ease,box-shadow .2s e
 button:active:not(:disabled){transform:scale(.97)}
 .seg-tab{transition:background-color .22s ease,color .22s ease,box-shadow .22s ease}
 @media (prefers-reduced-motion:reduce){.panel{animation:none}button,.seg-tab{transition:none}button:active:not(:disabled){transform:none}}
+
+/* === v79: تقرير الطالب === */
+.report-modal{max-width:460px;max-height:92vh;overflow-y:auto}
+.report-controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
+.report-controls input[type="month"]{flex:1 1 150px;min-width:140px}
+.report-check{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);flex:1 1 100%}
+.report-check input{width:auto;margin:0}
+.report-preview{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface-2)}
+.report-preview canvas{display:block;width:100%;height:auto}
+.report-open-btn{margin-top:6px;padding:5px 10px;font-size:12px}
+@media print{#reportBackdrop{display:none !important}}
+/* v81: حجم أيقونة الحالة الفارغة (كانت القاعدة داخل قالب الطباعة فلم تُطبَّق) */
+.tibyan-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 14px;margin:4px 0;border-radius:14px;border:1px dashed var(--border-strong);background:var(--surface-2);color:var(--muted);text-align:center;font-size:13px;line-height:1.6}
+.tibyan-empty-state svg{width:28px;height:28px;flex:0 0 28px;color:var(--primary);opacity:.85}
+.tibyan-empty-state strong{color:var(--text);font-size:13.5px}
+/* === v81: شريط التنقل السفلي === */
+.seg-nav{display:none !important}
+.bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:90;display:flex;gap:2px;justify-content:space-around;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border);
+  box-shadow:0 -6px 20px rgba(40,50,40,.08)}
+.bn-item{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;
+  border-radius:14px;background:transparent;color:var(--muted);box-shadow:none;border:0;font-size:11.5px;font-weight:700;line-height:1.2}
+.bn-item svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  padding:3px 14px;box-sizing:content-box;border-radius:999px;transition:background-color .2s ease}
+.bn-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bn-item.active{color:var(--primary)}
+.bn-item.active svg{background:var(--accent-soft)}
+.bn-item:hover{background:transparent;filter:none;transform:none}
+.bn-dot{position:absolute;top:6px;inset-inline-start:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--surface)}
+.bn-dot[hidden]{display:none}
+.bn-backdrop{position:fixed;inset:0;z-index:88;background:rgba(0,0,0,.4)}
+.bn-backdrop[hidden],.bn-sheet[hidden]{display:none}
+.bn-sheet{position:fixed;inset-inline:0;bottom:0;z-index:89;max-width:560px;margin-inline:auto;padding:16px 14px calc(88px + env(safe-area-inset-bottom,0px));
+  background:var(--surface);border-radius:24px 24px 0 0;border:1px solid var(--border);box-shadow:0 -10px 30px rgba(0,0,0,.18);animation:tibIn .22s ease both}
+.bn-sheet-title{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:12px;padding-inline:4px}
+.bn-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bn-more-item{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:14px;border-radius:16px;background:var(--surface-2);
+  color:var(--text);border:1px solid var(--border);box-shadow:none;font-size:14px;font-weight:700}
+.bn-more-item svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bn-more-item.active{background:var(--accent-soft);border-color:var(--border-strong)}
+/* رفع العناصر العائمة فوق الشريط */
+.toast{bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important}
+.water-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
+.action-pill{bottom:calc(132px + env(safe-area-inset-bottom,0px)) !important}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media print{.bottom-nav,.bn-sheet,.bn-backdrop{display:none !important}}
+
+
+
+
 </style>
 </head>
 <body>
@@ -1551,7 +1612,7 @@ button:active:not(:disabled){transform:scale(.97)}
 
   <nav class="seg-nav" role="tablist" aria-label="أقسام النظام">
     <button class="seg-tab active" role="tab" aria-selected="true" data-tab="appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>المواعيد</button>
-    <button class="seg-tab" role="tab" aria-selected="false" data-tab="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>جدول اليوم</button>
+    <button class="seg-tab" role="tab" aria-selected="false" data-tab="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>اليوم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="recitationPlan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg>تسميع اليوم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>الحضور والمتابعة</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>النسخ والطباعة</button>
@@ -2023,6 +2084,15 @@ button:active:not(:disabled){transform:scale(.97)}
 
 </main>
 
+<!-- v81: شريط تنقل سفلي (خمس أيقونات) -->
+<div class="bn-backdrop" id="bnBackdrop" hidden></div>
+<div class="bn-sheet" id="bnSheet" role="dialog" aria-label="المزيد" hidden>
+  <div class="bn-sheet-title">المزيد</div>
+  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>الأذكار</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button></div>
+</div>
+<nav class="bottom-nav" id="bottomNav" aria-label="التنقل السفلي"><button type="button" class="bn-item active" data-go="appointments" aria-label="المواعيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>المواعيد</span></button><button type="button" class="bn-item" data-go="dailySchedule" aria-label="اليوم"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-item" data-go="recitationPlan" aria-label="التسميع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M6 18a2 2 0 0 1 2-2h10"/></svg><span>التسميع</span></button><button type="button" class="bn-item" data-go="studentsOverview" aria-label="الطلاب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.3.2 3.8 1.7 4.2 4"/></svg><span>الطلاب</span></button><button type="button" class="bn-item" id="bnMore" aria-haspopup="dialog" aria-expanded="false" aria-label="المزيد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>المزيد</span><i class="bn-dot" hidden></i></button></nav>
+
+
 <button type="button" class="water-fab" id="waterReminderPopup" title="اضغط عند شرب كوب ماء — اسحبه لتغيير مكانه" aria-label="تسجيل كوب ماء">
   <span class="water-count" id="waterCount">0</span>
   <svg class="water-cup" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
@@ -2102,6 +2172,25 @@ button:active:not(:disabled){transform:scale(.97)}
 <footer id="saveStatus" role="status">يتم الحفظ تلقائيًا.</footer>
 <div id="appVersion" style="text-align:center;font-size:13px;font-weight:600;color:var(--muted);padding:4px 12px 24px">اللهم صلِّ وسلِّم وبارك على نبينا محمد</div>
 <div id="toast" class="toast" role="alert"></div>
+
+<div class="water-modal-backdrop" id="reportBackdrop" role="dialog" aria-modal="true" aria-label="تقرير الطالب">
+  <div class="water-modal report-modal">
+    <div class="water-modal-top">
+      <h3>📋 تقرير: <span id="reportStudentName"></span></h3>
+      <button type="button" class="water-close-btn" id="reportClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="report-controls">
+      <label for="reportMonth">الشهر</label>
+      <input type="month" id="reportMonth">
+      <label class="report-check"><input type="checkbox" id="reportHideSub"> إخفاء بيانات الاشتراك</label>
+    </div>
+    <div class="report-preview"><canvas id="reportCanvas" aria-label="معاينة التقرير"></canvas></div>
+    <div class="water-modal-actions">
+      <button type="button" id="reportShare">📥 مشاركة</button>
+      <button type="button" class="secondary" id="reportDownload">💾 حفظ الصورة</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const DAYS = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
@@ -4048,6 +4137,13 @@ function renderStudentsTotalTable() {
 
     const nameTd = tr.insertCell();
     nameTd.innerHTML = `<div class="readonly-name">${escapeHTML(s.name)}</div>`;
+    const repBtn = document.createElement('button');
+    repBtn.type = 'button';
+    repBtn.className = 'secondary report-open-btn';
+    repBtn.textContent = '📋 تقرير';
+    repBtn.setAttribute('aria-label', `تقرير الطالب ${s.name}`);
+    repBtn.addEventListener('click', () => openStudentReport(s.name));
+    nameTd.appendChild(repBtn);
 
     const modeTd = tr.insertCell();
     modeTd.textContent = s.mode || '—';
@@ -6058,7 +6154,6 @@ svg.tibyan-empty-icon {
     display: none !important;
   }
 }
-
 </style></head><body>
 <h1>تقرير الطالب: ${E(name)}</h1><div class="sub">${E(monthLabel)}</div>
 <div class="box"><div>مواعيد الشهر<b>${appts.length}</b></div><div>مرات التسميع<b>${heard}</b> <small>من ${plans.length}</small></div><div>أيام الغياب<b>${absDates.size}</b></div><div>متوسط الحفظ<b>${avg(6)}</b></div><div>متوسط التجويد<b>${avg(7)}</b></div></div>
@@ -6267,6 +6362,425 @@ function tibyanEmptyCardHtml(title, hint){
 }
 
 
+// === v79: تقرير الطالب الشهري (صورة قابلة للمشاركة) ===
+(function () {
+  const W = 1080, M = 48, CW = W - M * 2, PAD = 28;
+  let reportStudent = '';
+  let renderToken = 0;
+
+  const F_TITLE = (px) => `800 ${px}px Cairo, Tajawal, Tahoma, sans-serif`;
+  const F_TEXT = (px, w) => `${w || 700} ${px}px Tajawal, Tahoma, sans-serif`;
+
+  function cssVar(name, fallback) {
+    const v = getComputedStyle(document.body).getPropertyValue(name).trim();
+    return v || fallback;
+  }
+
+  function monthLabel(ym) {
+    const parts = String(ym).split('-').map(Number);
+    return (SUBSCRIPTION_MONTHS[parts[1] - 1] || '') + ' ' + parts[0];
+  }
+
+  function shortDate(iso) {
+    const p = String(iso || '').split('-');
+    return p.length === 3 ? `${p[2]}/${p[1]}` : '—';
+  }
+
+  function gather(name, ym) {
+    const key = studentKey(name);
+    const inMonth = d => typeof d === 'string' && d.slice(0, 7) === ym;
+    const appts = readRows('appt').filter(r => studentKey(r[0]) === key && inMonth(r[4]));
+    const plans = readRows('plan').filter(r => studentKey(r[0]) === key && inMonth(r[1]));
+    const logAbs = readAbsenceLog().filter(e => studentKey(e.name) === key && inMonth(e.date));
+
+    const absent = appts.filter(r => isAbsentStatus(r[7])).length + logAbs.length;
+    const done = appts.filter(r => r[7] === 'تم').length;
+    const upcoming = appts.filter(r => r[7] === 'مؤكد' || r[7] === 'بانتظار التأكيد').length;
+    const total = appts.filter(r => r[7] !== 'ملغي').length + logAbs.length;
+
+    const sessions = plans.filter(r => r[4] === 'سمّع' || r[4] === 'إعادة');
+    const recited = plans.filter(r => r[4] === 'سمّع');
+    const hafiz = recited.filter(r => r[5] === 'حافظ').length;
+    const repeat = plans.filter(r => r[4] === 'إعادة' || (r[4] === 'سمّع' && r[5] === 'إعادة')).length;
+
+    const avg = idx => {
+      const nums = sessions.map(r => parseInt(r[idx], 10)).filter(n => n >= 1 && n <= 5);
+      return nums.length ? (nums.reduce((a, b) => a + b, 0) / nums.length) : null;
+    };
+
+    const rows = sessions
+      .slice()
+      .sort((a, b) => String(b[1]).localeCompare(String(a[1])))
+      .slice(0, 6)
+      .map(r => ({
+        date: shortDate(r[1]),
+        text: String(r[3] || '').trim() || '—',
+        result: r[4] === 'إعادة' ? 'إعادة' : (r[5] || '—'),
+        rate: (r[6] || r[7]) ? `${r[6] || '–'} / ${r[7] || '–'}` : '—'
+      }));
+
+    const notes = plans
+      .filter(r => String(r[9] || '').trim())
+      .sort((a, b) => String(b[1]).localeCompare(String(a[1])))
+      .slice(0, 3)
+      .map(r => ({ date: shortDate(r[1]), text: String(r[9]).trim() }));
+
+    const sub = buildStudentsSummaryList().find(s => studentKey(s.name) === key) || null;
+
+    return { name, ym, absent, done, upcoming, total, sessions: sessions.length, hafiz, repeat,
+             avgHifz: avg(6), avgTajweed: avg(7), rows, notes, sub };
+  }
+
+  function rrect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function fit(ctx, text, maxW) {
+    let t = String(text);
+    if (ctx.measureText(t).width <= maxW) return t;
+    while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+    return t.trim() + '…';
+  }
+
+  function wrap(ctx, text, maxW, maxLines) {
+    const words = String(text).split(/\s+/);
+    const lines = [];
+    let cur = '';
+    for (const w of words) {
+      const test = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(test).width <= maxW || !cur) cur = test;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      const kept = lines.slice(0, maxLines);
+      kept[maxLines - 1] = fit(ctx, kept[maxLines - 1] + ' …', maxW);
+      return kept;
+    }
+    return lines;
+  }
+
+  function draw(canvas, d, hideSub) {
+    const c1 = cssVar('--hdr1', '#0d3b35');
+    const c2 = cssVar('--hdr2', '#145348');
+    const GOLD = '#b98a3e';
+    const TXT = '#1c2a26', MUTED = '#6a7a73', BORDER = '#e7e1d3', SOFT = '#faf8f3';
+    const showSub = !hideSub && d.sub;
+
+    // قياس النصوص أولًا لحساب الارتفاع
+    const mctx = document.createElement('canvas').getContext('2d');
+    mctx.direction = 'rtl';
+    mctx.font = F_TEXT(26, 500);
+    const noteBlocks = d.notes.map(n => wrap(mctx, `${n.date}: ${n.text}`, CW - PAD * 2, 2));
+
+    const H_HEADER = 236;
+    const H_ATT = 74 + 128 + PAD;
+    const H_REC = 74 + 128 + 22 + (d.rows.length ? 52 + d.rows.length * 62 : 78) + PAD;
+    const H_NOTES = d.notes.length ? 74 + noteBlocks.reduce((a, l) => a + l.length * 38 + 16, 0) + PAD - 8 : 0;
+    const H_SUB = showSub ? 74 + 84 + PAD : 0;
+    const GAP = 24, H_FOOT = 96;
+    const cards = [H_ATT, H_REC, H_NOTES, H_SUB].filter(h => h > 0);
+    const H = H_HEADER + GAP + cards.reduce((a, h) => a + h, 0) + GAP * (cards.length - 1) + H_FOOT;
+
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.direction = 'rtl';
+
+    ctx.fillStyle = '#f6f3ec';
+    ctx.fillRect(0, 0, W, H);
+
+    // الهيدر
+    const g = ctx.createLinearGradient(0, 0, W, H_HEADER);
+    g.addColorStop(0, c1);
+    g.addColorStop(1, c2);
+    ctx.fillStyle = g;
+    rrect(ctx, 0, -50, W, H_HEADER + 50, 46);
+    ctx.fill();
+
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#f0d594';
+    ctx.font = F_TEXT(30, 700);
+    ctx.fillText('تقرير الطالب الشهري', W - M, 70);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = F_TITLE(60);
+    ctx.fillText(fit(ctx, d.name, CW - 180), W - M, 148);
+
+    ctx.fillStyle = 'rgba(255,255,255,.88)';
+    ctx.font = F_TEXT(34, 700);
+    ctx.fillText(monthLabel(d.ym), W - M, 204);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#e6c987';
+    ctx.font = F_TITLE(36);
+    ctx.fillText('تِبيان', M, 70);
+
+    let y = H_HEADER + GAP;
+
+    function card(h, title) {
+      ctx.fillStyle = '#ffffff';
+      rrect(ctx, M, y, CW, h, 26);
+      ctx.fill();
+      ctx.strokeStyle = BORDER;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = GOLD;
+      rrect(ctx, W - M - PAD - 8, y + 24, 8, 34, 4);
+      ctx.fill();
+      ctx.textAlign = 'right';
+      ctx.fillStyle = c1;
+      ctx.font = F_TITLE(32);
+      ctx.fillText(title, W - M - PAD - 24, y + 52);
+    }
+
+    function boxes(top, items) {
+      const innerW = CW - PAD * 2, gap = 14, n = items.length;
+      const bw = (innerW - gap * (n - 1)) / n, bh = 118;
+      items.forEach((it, i) => {
+        const x = W - M - PAD - bw - i * (bw + gap);
+        ctx.fillStyle = SOFT;
+        rrect(ctx, x, top, bw, bh, 20);
+        ctx.fill();
+        ctx.strokeStyle = BORDER;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = it.color || c1;
+        ctx.font = F_TITLE(it.small ? 38 : 50);
+        ctx.fillText(it.value, x + bw / 2, top + 66);
+        ctx.fillStyle = MUTED;
+        ctx.font = F_TEXT(22, 700);
+        ctx.fillText(it.label, x + bw / 2, top + 100);
+      });
+    }
+
+    // الحضور
+    card(H_ATT, 'الحضور والغياب');
+    boxes(y + 74, [
+      { label: 'المواعيد', value: String(d.total) },
+      { label: 'حضر', value: String(d.done), color: '#15803d' },
+      { label: 'غاب', value: String(d.absent), color: d.absent ? '#b91c1c' : c1 },
+      { label: 'قادمة', value: String(d.upcoming) }
+    ]);
+    y += H_ATT + GAP;
+
+    // التسميع
+    card(H_REC, 'التسميع والحفظ');
+    const fmt = n => (n === null ? '—' : (Math.round(n * 10) / 10).toString());
+    boxes(y + 74, [
+      { label: 'جلسات التسميع', value: String(d.sessions) },
+      { label: 'حافظ', value: String(d.hafiz), color: '#15803d' },
+      { label: 'إعادة', value: String(d.repeat), color: d.repeat ? '#b45309' : c1 },
+      { label: 'متوسط حفظ / تجويد', value: `${fmt(d.avgHifz)} / ${fmt(d.avgTajweed)}`, small: true }
+    ]);
+    let ty = y + 74 + 128 + 22;
+    if (d.rows.length) {
+      const R = W - M - PAD, L = M + PAD;
+      const wDate = 120, wRes = 150, wRate = 150, gap = 10;
+      const wText = (R - L) - wDate - wRes - wRate - gap * 3;
+      const colDateR = R;
+      const colTextR = colDateR - wDate - gap;
+      const colResR = colTextR - wText - gap;
+      const colRateR = colResR - wRes - gap;
+
+      ctx.fillStyle = '#eaf6f2';
+      rrect(ctx, L, ty, R - L, 44, 12);
+      ctx.fill();
+      ctx.fillStyle = MUTED;
+      ctx.font = F_TEXT(21, 700);
+      ctx.textAlign = 'right';
+      ctx.fillText('التاريخ', colDateR - 12, ty + 30);
+      ctx.fillText('المقرر', colTextR - 4, ty + 30);
+      ctx.textAlign = 'center';
+      ctx.fillText('النتيجة', colResR - wRes / 2, ty + 30);
+      ctx.fillText('حفظ / تجويد', colRateR - wRate / 2, ty + 30);
+      ty += 52;
+
+      d.rows.forEach((r, i) => {
+        if (i % 2 === 0) {
+          ctx.fillStyle = '#fbf9f4';
+          rrect(ctx, L, ty, R - L, 58, 12);
+          ctx.fill();
+        }
+        const by = ty + 38;
+        ctx.fillStyle = TXT;
+        ctx.font = F_TEXT(25, 500);
+        ctx.textAlign = 'right';
+        ctx.fillText(r.date, colDateR - 12, by);
+        ctx.fillText(fit(ctx, r.text, wText - 8), colTextR - 4, by);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = r.result === 'حافظ' ? '#15803d' : (r.result === 'إعادة' ? '#b45309' : (r.result === 'مش حافظ' ? '#b91c1c' : TXT));
+        ctx.font = F_TEXT(25, 800);
+        ctx.fillText(r.result, colResR - wRes / 2, by);
+        ctx.fillStyle = TXT;
+        ctx.font = F_TEXT(25, 500);
+        ctx.fillText(r.rate, colRateR - wRate / 2, by);
+        ty += 62;
+      });
+    } else {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = MUTED;
+      ctx.font = F_TEXT(26, 500);
+      ctx.fillText('لا توجد جلسات تسميع مسجلة لهذا الشهر', W / 2, ty + 44);
+    }
+    y += H_REC + GAP;
+
+    // الملاحظات
+    if (d.notes.length) {
+      card(H_NOTES, 'ملاحظات المعلّم');
+      let ny = y + 74 + 26;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = TXT;
+      ctx.font = F_TEXT(26, 500);
+      noteBlocks.forEach(lines => {
+        lines.forEach((ln, i) => {
+          ctx.fillText(ln, W - M - PAD, ny + i * 38);
+        });
+        ny += lines.length * 38 + 16;
+      });
+      y += H_NOTES + GAP;
+    }
+
+    // الاشتراك
+    if (showSub) {
+      card(H_SUB, 'الاشتراك');
+      const paid = d.sub.paid === 'مدفوع';
+      const label = paid ? 'مدفوع' : 'لم يُسدَّد بعد';
+      ctx.font = F_TITLE(28);
+      const pw = ctx.measureText(label).width + 56;
+      const px = W - M - PAD - pw, py = y + 74;
+      ctx.fillStyle = paid ? '#dcfce7' : '#fef3c7';
+      rrect(ctx, px, py, pw, 60, 30);
+      ctx.fill();
+      ctx.fillStyle = paid ? '#15803d' : '#b45309';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, px + pw / 2, py + 40);
+
+      let info = `اشتراك شهر ${d.sub.paidMonth || ''}`;
+      if (paid && d.sub.paidDate) info += ` — تاريخ الدفع ${d.sub.paidDate}`;
+      if (paid && d.sub.paidConfirmed) info += ' (مؤكد)';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = TXT;
+      ctx.font = F_TEXT(25, 500);
+      ctx.fillText(fit(ctx, info, px - (M + PAD) - 16), px - 18, py + 40);
+      y += H_SUB + GAP;
+    }
+
+    // التذييل
+    ctx.textAlign = 'center';
+    ctx.fillStyle = MUTED;
+    ctx.font = F_TEXT(22, 500);
+    ctx.fillText('أُعدّ بواسطة تطبيق تِبيان', W / 2, H - 46);
+    ctx.fillText(getTodayISO(), W / 2, H - 16);
+  }
+
+  async function render() {
+    const token = ++renderToken;
+    const canvas = document.getElementById('reportCanvas');
+    const monthInp = document.getElementById('reportMonth');
+    const hideSub = document.getElementById('reportHideSub');
+    if (!canvas || !monthInp || !reportStudent) return;
+    const ym = monthInp.value || getTodayISO().slice(0, 7);
+    try {
+      await Promise.all([
+        document.fonts.load('800 24px Cairo', 'ابجد'),
+        document.fonts.load('400 24px Tajawal', 'ابجد'),
+        document.fonts.load('500 24px Tajawal', 'ابجد'),
+        document.fonts.load('700 24px Tajawal', 'ابجد'),
+        document.fonts.load('800 24px Tajawal', 'ابجد')
+      ]);
+    } catch (e) { /* نكمل بالخط البديل */ }
+    if (token !== renderToken) return;
+    draw(canvas, gather(reportStudent, ym), hideSub && hideSub.checked);
+  }
+
+  function fileName() {
+    const ym = (document.getElementById('reportMonth') || {}).value || getTodayISO().slice(0, 7);
+    return `تقرير-${reportStudent.replace(/\s+/g, '-')}-${ym}.png`;
+  }
+
+  function toBlob() {
+    const canvas = document.getElementById('reportCanvas');
+    return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  }
+
+  async function download() {
+    const blob = await toBlob();
+    if (!blob) { showToast('تعذّر إنشاء الصورة'); return false; }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return true;
+  }
+
+  async function share() {
+    const blob = await toBlob();
+    if (!blob) { showToast('تعذّر إنشاء الصورة'); return; }
+    const file = new File([blob], fileName(), { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: 'تقرير ' + reportStudent });
+      } catch (e) {
+        if (!e || e.name !== 'AbortError') { if (await download()) showToast('تعذّرت المشاركة، تم حفظ الصورة'); }
+      }
+    } else if (await download()) {
+      showToast('المشاركة غير مدعومة هنا، تم حفظ الصورة');
+    }
+  }
+
+  window.openStudentReport = function (name) {
+    reportStudent = normalizeStudentName(name);
+    if (!reportStudent) return;
+    const monthInp = document.getElementById('reportMonth');
+    if (monthInp && !monthInp.value) monthInp.value = getTodayISO().slice(0, 7);
+    document.getElementById('reportStudentName').textContent = reportStudent;
+    document.getElementById('reportBackdrop').classList.add('open');
+    render();
+  };
+
+  function close() {
+    document.getElementById('reportBackdrop').classList.remove('open');
+    renderToken++;
+  }
+
+  document.getElementById('reportClose').addEventListener('click', close);
+  document.getElementById('reportBackdrop').addEventListener('click', e => { if (e.target.id === 'reportBackdrop') close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.getElementById('reportMonth').addEventListener('change', render);
+  document.getElementById('reportHideSub').addEventListener('change', render);
+  document.getElementById('reportShare').addEventListener('click', share);
+  document.getElementById('reportDownload').addEventListener('click', async () => { if (await download()) showToast('تم حفظ الصورة'); });
+})();
+
+// === v80: فتح اختصارات الأيقونة (ضغطة مطولة) ===
+(function () {
+  const TABS = { students: 'studentsOverview', prayer: 'prayerTimes', adhkar: 'adhkarZone', mushaf: 'mushafZone' };
+  function go() {
+    const h = (location.hash || '').replace('#', '');
+    if (!h) return;
+    if (h === 'water') { if (typeof openWaterModal === 'function') openWaterModal(); }
+    else if (TABS[h]) { const b = document.querySelector('.seg-tab[data-tab="' + TABS[h] + '"]'); if (b) b.click(); }
+    else return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  window.addEventListener('hashchange', go);
+  if (document.readyState === 'complete') setTimeout(go, 300);
+  else window.addEventListener('load', () => setTimeout(go, 300));
+})();
+
 // === v77: استبدال الإيموجي بأيقونات SVG موحدة ===
 (function(){
   const P='<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -6320,6 +6834,35 @@ function tibyanEmptyCardHtml(title, hint){
   function schedule(){ if(!queued){ queued=true; requestAnimationFrame(run); } }
   mo=new MutationObserver(schedule);
   run();
+})();
+
+// === v81: شريط التنقل السفلي ===
+(function(){
+  const nav=document.getElementById('bottomNav'), sheet=document.getElementById('bnSheet'), back=document.getElementById('bnBackdrop'), moreBtn=document.getElementById('bnMore');
+  if(!nav||!sheet||!moreBtn) return;
+  const MAIN=['appointments','dailySchedule','recitationPlan','studentsOverview'];
+  function setSheet(open){ sheet.hidden=!open; back.hidden=!open; moreBtn.setAttribute('aria-expanded',String(open)); }
+  function sync(tab){
+    nav.querySelectorAll('.bn-item[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===tab));
+    moreBtn.classList.toggle('active',!MAIN.includes(tab));
+    sheet.querySelectorAll('.bn-more-item').forEach(b=>b.classList.toggle('active',b.dataset.go===tab));
+  }
+  function go(tab){
+    setSheet(false);
+    document.querySelector('.seg-tab[data-tab="'+tab+'"]')?.click();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  nav.querySelectorAll('.bn-item[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+  sheet.querySelectorAll('.bn-more-item').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+  moreBtn.addEventListener('click',()=>setSheet(sheet.hidden));
+  back.addEventListener('click',()=>setSheet(false));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') setSheet(false); });
+  // أي تبديل للتبويب (من الاختصارات أو التنبيهات) يحدّث الشريط السفلي
+  document.querySelectorAll('.seg-tab').forEach(t=>t.addEventListener('click',()=>{ setSheet(false); sync(t.dataset.tab); }));
+  // نقطة تنبيه النسخ الاحتياطي على «المزيد»
+  const bk=document.querySelector('.seg-tab[data-tab="backupTools"]'), dot=moreBtn.querySelector('.bn-dot');
+  if(bk&&dot){ const upd=()=>{ dot.hidden=!bk.classList.contains('nudge'); }; new MutationObserver(upd).observe(bk,{attributes:true,attributeFilter:['class']}); upd(); }
+  const cur=document.querySelector('.seg-tab.active')?.dataset.tab; if(cur) sync(cur);
 })();
 </script>
 </body>
