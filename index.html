@@ -7741,7 +7741,7 @@ function pxGamesView(stu) {
   if (!stu.size) return '<p class="px-empty">أضف طلابًا الأول وبعدها العب معاهم.</p>';
   const m = pxG.mode;
   if (m === 'hub') {
-    return '<div class="gm-hub"><div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب بالآيات</div><button type="button" class="gm-tile" data-gm="vc">' + gmIcons.quiz + '<b>أكمل الآية</b><span>اختر الكلمة الناقصة في آخر الآية</span></button><button type="button" class="gm-tile" data-gm="vs">' + gmIcons.ord + '<b>من أي سورة؟</b><span>تعرّف على السورة من آيتها</span></button><button type="button" class="gm-tile wide" data-gm="vo">' + gmIcons.scr + '<b>رتّب كلمات الآية</b><span>ركّب الآية من كلماتها المبعثرة</span></button><div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب أخرى</div><button type="button" class="gm-tile" data-gm="quiz">' + gmIcons.quiz + '<b>سؤال وجواب</b><span>٥ أسئلة عن ترتيب السور وعدد آياتها</span></button>' +
+    return '<div class="gm-hub"><div class="px-lbl" style="grid-column:1/-1;margin:0">اختبار بالآيات</div><p class="px-note" style="grid-column:1/-1;margin:0 0 4px">اختار اللعبة، وبعدها حدّد «نطاق الاختبار»: قصار السور، أو جزء، أو سورة (ومن آية لآية)، أو ربع. أول مرة لنطاق جديد بتحتاج إنترنت، وبعدها بيشتغل بدونه.</p><button type="button" class="gm-tile" data-gm="vc">' + gmIcons.quiz + '<b>أكمل الآية</b><span>اختر الكلمة الناقصة في آخر الآية</span></button><button type="button" class="gm-tile" data-gm="vs">' + gmIcons.ord + '<b>من أي سورة؟</b><span>تعرّف على السورة من آيتها</span></button><button type="button" class="gm-tile wide" data-gm="vo">' + gmIcons.scr + '<b>رتّب كلمات الآية</b><span>ركّب الآية من كلماتها المبعثرة</span></button><div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب أخرى</div><button type="button" class="gm-tile" data-gm="quiz">' + gmIcons.quiz + '<b>سؤال وجواب</b><span>٥ أسئلة عن ترتيب السور وعدد آياتها</span></button>' +
       '<button type="button" class="gm-tile" data-gm="mem">' + gmIcons.mem + '<b>لعبة الذاكرة</b><span>طابق اسم السورة برقمها</span></button>' +
       '<button type="button" class="gm-tile" data-gm="ord">' + gmIcons.ord + '<b>رتّب السور</b><span>رتّب ٤ سور حسب ترتيبها في المصحف</span></button>' +
       '<button type="button" class="gm-tile" data-gm="hl">' + gmIcons.hl + '<b>أيهما أكثر آيات؟</b><span>سلسلة صح متتالية، ٥ تكسب</span></button>' +
@@ -7759,7 +7759,7 @@ function pxGamesView(stu) {
       return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.qs.length) + '</div><div class="px-sub">' + (win ? 'ممتاز، يستحق مكافأة' : 'محاولة حلوة، جرّب تاني') + '</div></div>' + (win ? gmAwardBtn(stu, g.why || 'سؤال وجواب') : '') + '<button type="button" class="secondary" data-gm="' + (g.again || 'quiz') + '">العب تاني</button>';
     }
     const q = g.qs[g.i];
-    return back + '<span class="px-badge">سؤال ' + toArNum(g.i + 1) + ' من ' + toArNum(g.qs.length) + ' · الصح ' + toArNum(g.score) + '</span></div><div class="px-bar"><i style="width:' + Math.round(g.i / g.qs.length * 100) + '%"></i></div>' + (q.verse ? '<div class="gm-verse">' + q.verse + '</div>' : '') + '<p class="gm-q">' + escapeHTML(q.q) + '</p><div class="gm-opts">' +
+    return back + '<span class="px-badge">سؤال ' + toArNum(g.i + 1) + ' من ' + toArNum(g.qs.length) + ' · الصح ' + toArNum(g.score) + '</span></div>' + (g.scopeLabel ? '<p class="px-note" style="margin:4px 0">النطاق: ' + escapeHTML(g.scopeLabel) + '</p>' : '') + '<div class="px-bar"><i style="width:' + Math.round(g.i / g.qs.length * 100) + '%"></i></div>' + (q.verse ? '<div class="gm-verse">' + q.verse + '</div>' : '') + '<p class="gm-q">' + escapeHTML(q.q) + '</p><div class="gm-opts">' +
       q.o.map(o => '<button type="button" class="gm-opt' + (q.verse ? ' ar' : '') + (g.pick != null ? (o === q.a ? ' right' : o === g.pick ? ' wrong' : '') : '') + '" data-ans="' + escapeHTML(o) + '"' + (g.pick != null ? ' disabled' : '') + '>' + escapeHTML(o) + '</button>').join('') + '</div>';
   }
   if (m === 'mem') {
@@ -7775,9 +7775,9 @@ function pxGamesView(stu) {
   if (m === 'vo') {
     const g = pxG.vo;
     if (!g || !g.items.length) return back + '</div><p class="px-empty">مفيش آيات متاحة دلوقتي. افتح المصحف مرة وإنت أونلاين وارجع.</p>';
-    if (g.i >= g.items.length) { const win = g.score >= 3; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.items.length) + '</div></div>' + (win ? gmAwardBtn(stu, 'رتّب كلمات الآية') : '') + '<button type="button" class="secondary" data-gm="vo">العب تاني</button>'; }
+    if (g.i >= g.items.length) { const win = g.score >= 3; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.items.length) + '</div></div>' + (win ? gmAwardBtn(stu, 'رتّب كلمات الآية' + (g.scopeLabel ? ' — ' + g.scopeLabel : '')) : '') + '<button type="button" class="secondary" data-gm="vo">العب تاني</button>'; }
     const it = g.items[g.i], built = g.built.map(k => it.shuf[k]).join(' ');
-    return back + '<span class="px-badge">آية ' + toArNum(g.i + 1) + ' من ' + toArNum(g.items.length) + ' · الصح ' + toArNum(g.score) + '</span></div><p class="gm-q">رتّب كلمات الآية (من سورة ' + escapeHTML(it.name) + ')</p><div class="gm-verse' + (g.st === 'ok' ? ' ok' : '') + '" style="min-height:60px">' + (built ? escapeHTML(built) : '…') + '</div><div class="gm-words">' +
+    return back + '<span class="px-badge">آية ' + toArNum(g.i + 1) + ' من ' + toArNum(g.items.length) + ' · الصح ' + toArNum(g.score) + '</span></div>' + (g.scopeLabel ? '<p class="px-note" style="margin:4px 0">النطاق: ' + escapeHTML(g.scopeLabel) + '</p>' : '') + '<p class="gm-q">رتّب كلمات الآية (من سورة ' + escapeHTML(it.name) + ')</p><div class="gm-verse' + (g.st === 'ok' ? ' ok' : '') + '" style="min-height:60px">' + (built ? escapeHTML(built) : '…') + '</div><div class="gm-words">' +
       it.shuf.map((w, k) => '<button type="button" class="gm-opt ar" data-vw="' + k + '"' + (g.built.includes(k) || g.st ? ' disabled' : '') + '>' + escapeHTML(w) + '</button>').join('') + '</div><button type="button" class="secondary" id="gmVoUndo"' + (g.st ? ' disabled' : '') + '>مسح كلمة</button>' + (g.st === 'no' ? '<div class="gm-verse" style="margin-top:12px">' + escapeHTML(it.text) + '</div>' : '');
   }
   if (m === 'ord') {
@@ -7792,8 +7792,9 @@ function pxGamesView(stu) {
     const cf = pxG.cfg = pxG.cfg || { t: 10 }, names = allStudentNames();
     return back + '<span class="px-badge">قبل ما نبدأ</span></div><p class="gm-q">مين يبدأ؟</p><div class="gm-opts">' +
       (names.length ? names.map(n => '<button type="button" class="gm-opt' + (pxG.stu === n ? ' right' : '') + '" data-gfirst="' + escapeHTML(n) + '">' + escapeHTML(n) + '</button>').join('') : '<p class="px-empty">أضف طلابًا أولًا</p>') +
-      '</div><p class="gm-q">وقت السؤال</p><div class="gm-opts">' + [5, 10, 15, 0].map(t => '<button type="button" class="gm-opt' + (cf.t === t ? ' right' : '') + '" data-gtime="' + t + '">' + (t ? toArNum(t) + ' ثانية' : 'بدون وقت') + '</button>').join('') +
-      '</div><button type="button" id="gmGoStart">ابدأ</button>';
+      '</div>' + (['vc', 'vs', 'vo'].includes(pxG.pending) ? gmScopeHtml() : '') +
+      (pxG.pending === 'vo' ? '' : '<p class="gm-q">وقت السؤال</p><div class="gm-opts">' + [5, 10, 15, 0].map(t => '<button type="button" class="gm-opt' + (cf.t === t ? ' right' : '') + '" data-gtime="' + t + '">' + (t ? toArNum(t) + ' ثانية' : 'بدون وقت') + '</button>').join('') + '</div>') +
+      '<button type="button" id="gmGoStart">ابدأ</button>';
   }
   if (m === 'hl') {
     const g = pxG.hl;
@@ -7899,6 +7900,71 @@ function gmLet(k) {
   renderPoints();
 }
 const GM_STRIP = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+/* ===== نطاق اختبار ألعاب الآيات: جزء / سورة / ربع ===== */
+const GM_SCOPE_PFX = 'tibyan_scope_v1_', GM_SCOPE_PREF = 'tibyan_gm_scope';
+function gmScope() {
+  if (!pxG.scope) { try { pxG.scope = JSON.parse(safeStorageGet(GM_SCOPE_PREF) || 'null'); } catch (e) {} }
+  const sc = pxG.scope;
+  if (!sc || !['def', 'juz', 'surah', 'rub'].includes(sc.t)) pxG.scope = { t: 'def', juz: 30, surah: 78, rub: 1, from: '', to: '' };
+  return pxG.scope;
+}
+function gmScopeSave() { safeStorageSet(GM_SCOPE_PREF, JSON.stringify(pxG.scope)); }
+function gmRubLabel(n) { return toArNum(n) + ' — جزء ' + toArNum(Math.ceil(n / 8)) + ' · حزب ' + toArNum(Math.ceil(n / 4)) + ' (الربع ' + toArNum((n - 1) % 4 + 1) + ')'; }
+function gmScopeLabel(sc) {
+  if (sc.t === 'juz') return 'الجزء ' + toArNum(sc.juz);
+  if (sc.t === 'rub') return 'الربع ' + toArNum(sc.rub) + ' (جزء ' + toArNum(Math.ceil(sc.rub / 8)) + ')';
+  if (sc.t === 'surah') { const m = ALL_114_SURAHS.find(x => x[0] === sc.surah); return 'سورة ' + m[1] + (sc.from || sc.to ? ' (آية ' + toArNum(sc.from || 1) + ' إلى ' + toArNum(sc.to || m[2]) + ')' : ''); }
+  return '';
+}
+function gmScopeHtml() {
+  const sc = gmScope(), E = escapeHTML;
+  let h = '<p class="gm-q">نطاق الاختبار</p><div class="gm-opts">' + [['def', 'قصار السور'], ['juz', 'جزء'], ['surah', 'سورة'], ['rub', 'ربع']].map(([k, l]) => '<button type="button" class="gm-opt' + (sc.t === k ? ' right' : '') + '" data-gsc="' + k + '">' + l + '</button>').join('') + '</div>';
+  if (sc.t === 'juz') h += '<select id="gmScN" aria-label="الجزء">' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '"' + (sc.juz === i + 1 ? ' selected' : '') + '>الجزء ' + toArNum(i + 1) + '</option>').join('') + '</select>';
+  if (sc.t === 'rub') h += '<select id="gmScN" aria-label="الربع">' + Array.from({ length: 240 }, (_, i) => '<option value="' + (i + 1) + '"' + (sc.rub === i + 1 ? ' selected' : '') + '>الربع ' + gmRubLabel(i + 1) + '</option>').join('') + '</select>';
+  if (sc.t === 'surah') h += '<select id="gmScN" aria-label="السورة">' + ALL_114_SURAHS.map(x => '<option value="' + x[0] + '"' + (sc.surah === x[0] ? ' selected' : '') + '>' + toArNum(x[0]) + '. ' + E(x[1]) + ' (' + toArNum(x[2]) + ' آية)</option>').join('') + '</select>' +
+    '<div style="display:flex;gap:8px;margin-top:8px"><input id="gmScFrom" type="number" min="1" inputmode="numeric" placeholder="من آية (اختياري)" value="' + (sc.from || '') + '"><input id="gmScTo" type="number" min="1" inputmode="numeric" placeholder="إلى آية (اختياري)" value="' + (sc.to || '') + '"></div>';
+  const note = sc.t === 'def' ? 'آيات من قصار السور (جزء عمّ) والفاتحة.' : sc.t === 'surah' && pxG.pending === 'vs' ? 'لعبة «من أي سورة؟» محتاجة أكتر من سورة، اختار جزء أو ربع.' : 'أول مرة بتحتاج إنترنت، وبعدها بتشتغل بدون نت.';
+  return h + '<p class="px-note">' + note + '</p>';
+}
+function gmScopeValid() {
+  const sc = gmScope(); if (sc.t !== 'surah') return true;
+  const m = ALL_114_SURAHS.find(x => x[0] === sc.surah), f = Number(sc.from) || 0, t = Number(sc.to) || 0;
+  if ((f && f > m[2]) || (t && t > m[2])) { showToast('سورة ' + m[1] + ' فيها ' + m[2] + ' آية بس'); return false; }
+  if (f && t && f > t) { showToast('«من آية» لازم تكون قبل «إلى آية»'); return false; }
+  if (pxG.pending === 'vs') { showToast('«من أي سورة؟» تنفع مع جزء أو ربع أو قصار السور'); return false; }
+  return true;
+}
+function gmCleanVerse(sn, idx, t) {
+  t = String(t || '').trim(); if (!t) return '';
+  if (idx === 0 && sn === 1) return '';
+  if (idx === 0 && t.replace(GM_STRIP, '').startsWith('بسم')) t = t.split(/\s+/).slice(4).join(' ');
+  return t;
+}
+async function gmScopeFetch(kind, n) {
+  const key = GM_SCOPE_PFX + kind + n;
+  try { const c = JSON.parse(safeStorageGet(key) || 'null'); if (Array.isArray(c) && c.length) return c; } catch (e) {}
+  const res = await fetch('https://api.alquran.cloud/v1/' + kind + '/' + n + '/quran-uthmani');
+  const json = await res.json();
+  const out = (json && json.data && json.data.ayahs || []).filter(a => a && a.surah && a.surah.number).map(a => ({ sn: a.surah.number, idx: (a.numberInSurah || 1) - 1, text: a.text }));
+  if (!out.length) throw new Error('empty');
+  safeStorageSet(key, JSON.stringify(out));
+  return out;
+}
+async function gmScopePool(sc) {
+  let items = [];
+  if (sc.t === 'surah') {
+    const arr = await fetchSurahVerses(sc.surah);
+    if (arr.some(t => /يتطلب اتصالًا/.test(t))) throw new Error('offline');
+    const a = Number(sc.from) || 1, b = Number(sc.to) || arr.length;
+    arr.forEach((t, idx) => { if (idx + 1 >= a && idx + 1 <= b) items.push({ sn: sc.surah, idx, text: t }); });
+  } else items = await gmScopeFetch(sc.t === 'juz' ? 'juz' : 'hizbQuarter', sc.t === 'juz' ? sc.juz : sc.rub);
+  const out = [];
+  items.forEach(v => {
+    const meta = ALL_114_SURAHS.find(x => x[0] === v.sn), txt = gmCleanVerse(v.sn, v.idx, v.text); if (!meta || !txt) return;
+    const words = txt.split(/\s+/); if (words.length >= 3) out.push({ sn: v.sn, name: meta[1], idx: v.idx, text: txt, words });
+  });
+  return out;
+}
 async function gmVersePool() {
   const nums = gmShuffle([78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111]).slice(0, 4).concat([112, 113, 114, 1]);
   const out = [];
@@ -7918,26 +7984,32 @@ async function gmVersePool() {
 }
 async function gmStartVerses(mode) {
   pxG.mode = mode; pxG.loading = true; renderPoints();
-  let pool = [];
-  try { pool = await gmVersePool(); } catch (e) {}
+  let pool = [], err = ''; const sc = gmScope(), scoped = sc.t !== 'def', sl = scoped ? gmScopeLabel(sc) : '';
+  try { pool = scoped ? await gmScopePool(sc) : await gmVersePool(); } catch (e) { if (scoped) err = 'تعذّر تحميل ' + sl + '، محتاج إنترنت أول مرة'; }
   pxG.loading = false;
   if (pxG.mode !== mode) return;
+  if (!err && scoped && !pool.length) err = 'مفيش آيات متاحة في ' + sl;
+  if (err) { showToast(err); pxG.pending = mode; pxG.mode = 'setup'; renderPoints(); return; }
   if (mode === 'vo') {
-    const c = gmShuffle(pool.filter(v => v.words.length >= 3 && v.words.length <= 7)).slice(0, 4);
-    pxG.vo = { items: c.map(v => { let sh = gmShuffle(v.words), n = 0; while (sh.join(' ') === v.words.join(' ') && n++ < 9) sh = gmShuffle(v.words); return Object.assign({}, v, { shuf: sh }); }), i: 0, score: 0, built: [], st: '' };
+    let c0 = pool.filter(v => v.words.length >= 3 && v.words.length <= 7);
+    if (scoped && c0.length < 2) c0 = pool.filter(v => v.words.length <= 12);
+    const c = gmShuffle(c0).slice(0, 4);
+    pxG.vo = { items: c.map(v => { let sh = gmShuffle(v.words), n = 0; while (sh.join(' ') === v.words.join(' ') && n++ < 9) sh = gmShuffle(v.words); return Object.assign({}, v, { shuf: sh }); }), i: 0, score: 0, built: [], st: '', scopeLabel: sl };
   } else if (mode === 'vc') {
     const c = gmShuffle(pool.filter(v => v.words.length >= 4)).slice(0, 5), qs = [];
     c.forEach(v => {
       const ans = v.words[v.words.length - 1], plainA = ans.replace(GM_STRIP, '');
-      const others = [...new Set(pool.filter(x => x !== v).map(x => x.words[x.words.length - 1]).filter(w => w.replace(GM_STRIP, '') !== plainA))];
+      let others = [...new Set(pool.filter(x => x !== v).map(x => x.words[x.words.length - 1]).filter(w => w.replace(GM_STRIP, '') !== plainA))];
+      if (others.length < 3) others = [...new Set(others.concat(pool.flatMap(x => x.words).filter(w => w.replace(GM_STRIP, '') !== plainA && w.replace(GM_STRIP, '').length > 1)))];
       if (others.length < 3) return;
       qs.push({ verse: v.words.slice(0, -1).map(escapeHTML).join(' ') + ' <span class="blank">أأأأ</span>', q: 'اختر الكلمة الناقصة', a: ans, o: gmPickDistinct(others, ans, 4) });
     });
-    pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'vc', why: 'أكمل الآية' };
+    if (scoped && !qs.length) { showToast('النطاق ده صغير على «أكمل الآية»، جرّب نطاق أكبر'); pxG.pending = mode; pxG.mode = 'setup'; renderPoints(); return; }
+    pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'vc', why: 'أكمل الآية' + (sl ? ' — ' + sl : ''), scopeLabel: sl };
   } else {
     const c = gmShuffle(pool.filter(v => v.words.length >= 3)).slice(0, 5), names = ALL_114_SURAHS.map(x => x[1]), qs = [];
     c.forEach(v => qs.push({ verse: escapeHTML(v.text), q: 'الآية دي من أي سورة؟', a: v.name, o: gmPickDistinct(names.filter(n => n !== v.name), v.name, 4) }));
-    pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'vs', why: 'من أي سورة' };
+    pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'vs', why: 'من أي سورة' + (sl ? ' — ' + sl : ''), scopeLabel: sl };
   }
   if (mode !== 'vo') pxG.mode = 'quiz';
   renderPoints();
@@ -7985,7 +8057,8 @@ function renderPoints() {
     const dr = t.closest('[data-dres]'); if (dr) { gmDuelRes(dr.dataset.dres === '1'); return; }
     const gf = t.closest('[data-gfirst]'); if (gf) { pxG.stu = gf.dataset.gfirst; renderPoints(); return; }
     const gtm = t.closest('[data-gtime]'); if (gtm) { (pxG.cfg = pxG.cfg || {}).t = Number(gtm.dataset.gtime); renderPoints(); return; }
-    if (t.id === 'gmGoStart') { pxG.cfgOk = true; gmGo(pxG.pending); return; }
+    const gsc = t.closest('[data-gsc]'); if (gsc) { gmScope().t = gsc.dataset.gsc; gmScopeSave(); renderPoints(); return; }
+    if (t.id === 'gmGoStart') { if (!gmScopeValid()) return; pxG.cfgOk = true; gmGo(pxG.pending); return; }
     const ga = t.closest('[data-ans]'); if (ga) { gmAnswer(ga.dataset.ans); return; }
     const gc = t.closest('[data-card]'); if (gc) { gmFlip(Number(gc.dataset.card)); return; }
     const gw = t.closest('[data-vw]'); if (gw) { gmVW(Number(gw.dataset.vw)); return; }
@@ -8010,6 +8083,8 @@ function renderPoints() {
     if (e.target.id === 'pxWeekSel') { pxWeekOff = Number(e.target.value); renderPoints(); }
     else if (e.target.id === 'pxStuSel') { pxStudent = e.target.value; renderPoints(); }
     else if (e.target.id === 'gmStuSel') { pxG.stu = e.target.value; renderPoints(); }
+    else if (e.target.id === 'gmScN') { const sc = gmScope(); sc[sc.t] = Number(e.target.value) || 1; if (sc.t === 'surah') { sc.from = ''; sc.to = ''; } gmScopeSave(); if (sc.t === 'surah') renderPoints(); }
+    else if (e.target.id === 'gmScFrom' || e.target.id === 'gmScTo') { const sc = gmScope(); sc[e.target.id === 'gmScFrom' ? 'from' : 'to'] = Math.max(0, Math.floor(Number(e.target.value) || 0)) || ''; gmScopeSave(); }
   });
   setTimeout(() => { try { renderPostponed(); } catch (e) {} }, 500);
 })();
@@ -8019,7 +8094,7 @@ function renderPoints() {
   const KEY='quran_platform_curricula';
   const CU={
     nb:{t:'نور البيان',step:1,cum:0,d:['الحروف الهجائية','الحركات: الفتحة والضمة والكسرة','التنوين','السكون','الشدة','المد بالألف','المد بالياء','المد بالواو','ال الشمسية والقمرية','التاء المربوطة والمفتوحة']},
-    tuhfa:{t:'تحفة الأطفال',step:2,cum:8,d:["يَقُولُ رَاجِي رَحْمَةَ الْغَفُورِ … دَوْمًا سُلَيْمَانُ هُوَ الْجَمْزُورِي", "الْحَمْدُ لِلَّهِ مُصَلِّيًا عَلَى … مُحَمَّدٍ وَآلِهِ وَمَنْ تَلَا", "وَبَعْدُ هَذَا النَّظْمُ لِلْمُرِيدِ … فِي النُّونِ وَالتَّنْوِينِ وَالْمَدُودِ", "سَمَّيْتُهُ بِتُحْفَةِ الْأَطْفَالِ … عَنْ شَيْخِنَا الْمِيهِي ذِي الْكَمَالِ", "أَرْجُو بِهِ أَنْ يَنْتَفِعَ الطُّلَّابَا … وَالْأَجْرَ وَالْقَبُولَ وَالثَّوَابَا", "لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ … أَرْبَعُ أَحْكَامٍ فَخُذْ تَبْيِينِي", "فَالْأَوَّلُ الْإِظْهَارُ قَبْلَ أَحْرُفِ … لِلْحَلْقِ سِتٍّ رُتِّبَتْ فَلْتَعْرِفِ", "هَمْزٌ فَهَاءٌ ثُمَّ عَيْنٌ حَاءُ … مُهْمَلَتَانِ ثُمَّ غَيْنٌ خَاءُ", "وَالثَّانِ إِدْغَامٌ بِسِتَّةٍ أَتَتْ … فِي يَرْمَلُونَ عِنْدَهُمْ قَدْ ثَبَتَتْ", "لَكِنَّهَا قِسْمَانِ قِسْمٌ يُدْغَمَا … فِيهِ بِغُنَّةٍ بِيَنْمُو عُلِمَا", "إِلَّا إِذَا كَانَا بِكِلْمَةٍ فَلَا … تُدْغِمْ كَدُنْيَا ثُمَّ صِنْوَانٍ تَلَا", "وَالثَّانِ إِدْغَامٌ بِغَيْرِ غُنَّةْ … فِي اللَّامِ وَالرَّا ثُمَّ كَرِّرَنَّهْ", "وَالثَّالِثُ الْإِقْلَابُ عِنْدَ الْبَاءِ … مِيمًا بِغُنَّةٍ مَعَ الْإِخْفَاءِ", "وَالرَّابِعُ الْإِخْفَاءُ عِنْدَ الْفَاضِلِ … مِنَ الْحُرُوفِ وَاجِبٌ لِلْفَاضِلِ", "فِي خَمْسَةٍ مِنْ بَعْدِ عَشْرٍ رَمْزُهَا … فِي كِلْمِ هَذَا الْبَيْتِ قَدْ ضَمَّنْتُهَا", "صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا … دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا", "وَغُنَّ مِيمًا ثُمَّ نُونًا شُدِّدَا … وَسَمِّ كُلًّا حَرْفَ غُنَّةٍ بَدَا", "وَالْمِيمُ إِنْ تَسْكُنْ تَجِي قَبْلَ الْهِجَا … لَا أَلِفٍ لَيِّنَةٍ لِذِي الْحِجَا", "أَحْكَامُهَا ثَلَاثَةٌ لِمَنْ ضَبَطْ … إِخْفَاءٌ ادْغَامٌ وَإِظْهَارٌ فَقَطْ", "فَالْأَوَّلُ الْإِخْفَاءُ عِنْدَ الْبَاءِ … وَسَمِّهِ الشَّفْوِيَّ لِلْقُرَّاءِ", "وَالثَّانِ إِدْغَامٌ بِمِثْلِهَا أَتَى … وَسَمِّ إِدْغَامًا صَغِيرًا يَا فَتَى", "وَالثَّالِثُ الْإِظْهَارُ فِي الْبَقِيَّةِ … مِنْ أَحْرُفٍ وَسَمِّهَا شَفْوِيَّةْ", "وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي … لِقُرْبِهَا وَلِاتِّحَادٍ فَاعْرِفِ", "لَامَ أَلْ حَالَانِ قَبْلَ الْأَحْرُفِ … أُولَاهُمَا إِظْهَارُهَا فَلْتَعْرِفِ", "قَبْلَ ارْبَعٍ مَعْ عَشْرَةٍ خُذْ عِلْمَهُ … مِنْ ابْغِ حَجَّكَ وَخَفْ عَقِيمَهُ", "ثَانِيهِمَا إِدْغَامُهَا فِي أَرْبَعِ … وَعَشْرَةٍ أَيْضًا وَرَمْزُهَا فَعِ", "طِبْ ثُمَّ صِلْ رُحْمًا تَفُزْ ضِفْ ذَا نِعَمْ … دَعْ سُوءَ ظَنٍّ زُرْ شَرِيفًا لِلْكَرَمْ", "وَاللَّامَ الْأُولَى سَمِّهَا قَمَرِيَّهْ … وَاللَّامَ الْأُخْرَى سَمِّهَا شَمْسِيَّهْ", "وَأَظْهِرَنَّ لَامَ فِعْلٍ مُطْلَقَا … فِي نَحْوِ قُلْ نَعَمْ وَقُلْنَا وَالْتَقَى", "وَإِنْ فِي الصِّفَاتِ وَالْمَخَارِجِ اتَّفَقْ … حَرْفَانِ فَالْمِثْلَانِ فِيهِمَا أَحَقّْ", "وَإِنْ يَكُونَا مَخْرَجًا تَقَارَبَا … وَفِي الصِّفَاتِ اخْتَلَفَا يُلَقَّبَا", "مُتَقَارِبَيْنِ أَوْ يَكُونَا اتَّفَقَا … فِي مَخْرَجٍ دُونَ الصِّفَاتِ حُقِّقَا", "بِالْمُتَجَانِسَيْنِ ثُمَّ إِنْ سَكَنْ … أَوَّلُ كُلٍّ فَالصَّغِيرَ سَمِّيَنْ", "أَوْ حُرِّكَ الْحَرْفَانِ فِي كُلٍّ فَقُلْ … كُلٌّ كَبِيرٌ وَافْهَمَنْهُ بِالْمُثُلْ", "وَالْمَدُّ أَصْلِيٌّ وَفَرْعِيٌّ لَهُ … وَسَمِّ أَوَّلًا طَبِيعِيًّا وَهُوَ", "مَا لَا تَوَقُّفٌ لَهُ عَلَى سَبَبْ … وَلَا بِدُونِهِ الْحُرُوفُ تُجْتَلَبْ", "بَلْ أَيُّ حَرْفٍ غَيْرِ هَمْزٍ أَوْ سُكُونْ … جَا بَعْدَ مَدٍّ فَالطَّبِيعِيَّ يَكُونْ", "وَالْآخَرُ الْفَرْعِيُّ مَوْقُوفٌ عَلَى … سَبَبْ كَهَمْزٍ أَوْ سُكُونٍ مُسَجَّلَا", "حُرُوفُهُ ثَلَاثَةٌ فَعِيهَا … مِنْ لَفْظِ وَايٍ وَهْيَ فِي نُوحِيهَا", "وَالْكَسْرُ قَبْلَ الْيَا وَقَبْلَ الْوَاوِ ضَمّْ … شَرْطٌ وَفَتْحٌ قَبْلَ أَلِفٍ يُلْتَزَمْ", "وَاللِّينُ مِنْهَا الْيَا وَوَاوٌ سُكِّنَا … إِنِ انْفِتَاحٌ قَبْلَ كُلٍّ أُعْلِنَا", "لِلْمَدِّ أَحْكَامٌ ثَلَاثَةٌ تَدُومْ … وَهْيَ الْوُجُوبُ وَالْجَوَازُ وَاللُّزُومْ", "فَوَاجِبٌ إِنْ جَاءَ هَمْزٌ بَعْدَ مَدّْ … فِي كَلِمَةٍ وَذَا بِمُتَّصِلٍ يُعَدّْ", "وَجَائِزٌ مَدٌّ وَقَصْرٌ إِنْ فُصِلْ … كُلٌّ بِكِلْمَةٍ وَهَذَا الْمُنْفَصِلْ", "وَمِثْلُ ذَا إِنْ عَرَضَ السُّكُونُ … وَقْفًا كَتَعْلَمُونَ نَسْتَعِينُ", "أَوْ قُدِّمَ الْهَمْزُ عَلَى الْمَدِّ وَذَا … بَدَلْ كَآمَنُوا وَإِيمَانًا خُذَا", "وَلَازِمٌ إِنِ السُّكُونُ أُصِّلَا … وَصْلًا وَوَقْفًا بَعْدَ مَدٍّ طُوِّلَا", "أَقْسَامُ لَازِمٍ لَدَيْهِمْ أَرْبَعَهْ … وَتِلْكَ كِلْمِيٌّ وَحَرْفِيٌّ مَعَهْ", "كِلَاهُمَا مُخَفَّفٌ مُثَقَّلُ … فَهَذِهِ أَرْبَعَةٌ تُفَصَّلُ", "فَإِنْ بِكِلْمَةٍ سُكُونٌ اجْتَمَعْ … مَعْ حَرْفِ مَدٍّ فَهْوَ كِلْمِيٌّ وَقَعْ", "أَوْ فِي ثُلَاثِيِّ الْحُرُوفِ وُجِدَا … وَالْمَدُّ وَسْطُهُ فَحَرْفِيٌّ بَدَا", "كِلَاهُمَا مُثَقَّلٌ إِنْ أُدْغِمَا … مُخَفَّفٌ كُلٌّ إِذَا لَمْ يُدْغَمَا", "وَاللَّازِمُ الْحَرْفِيُّ أَوَّلَ السُّوَرْ … وُجُودُهُ وَفِي ثَمَانٍ انْحَصَرْ", "يَجْمَعُهَا حُرُوفُ كَمْ عَسَلْ نَقَصْ … وَعَيْنُ ذُو وَجْهَيْنِ وَالطُّولُ أَخَصّْ", "وَمَا سِوَى الْحَرْفِ الثُّلَاثِيِّ لَا أَلِفْ … فَمَدُّهُ مَدًّا طَبِيعِيًّا أُلِفْ", "وَذَاكَ أَيْضًا فِي فَوَاتِحِ السُّوَرْ … فِي لَفْظِ حَيٍّ طَاهِرٍ قَدِ انْحَصَرْ", "وَيَجْمَعُ الْفَوَاتِحَ الْأَرْبَعْ عَشَرْ … صِلْهُ سُحَيْرًا مَنْ قَطَعْكَ ذَا اشْتَهَرْ", "وَتَمَّ ذَا النَّظْمُ بِحَمْدِ اللَّهِ … عَلَى تَمَامِهِ بِلَا تَنَاهِي", "أَبْيَاتُهُ نَدٌّ بَدَا لِذِي النُّهَى … تَارِيخُهَا بُشْرَى لِمَنْ يُتْقِنُهَا", "ثُمَّ الصَّلَاةُ وَالسَّلَامُ أَبَدَا … عَلَى خِتَامِ الْأَنْبِيَاءِ أَحْمَدَا", "وَالْآلِ وَالصَّحْبِ وَكُلِّ تَابِعِ … وَكُلِّ قَارِئٍ وَكُلِّ سَامِعِ"]},
+    tuhfa:{t:'تحفة الأطفال',step:2,cum:8,d:["يَقُولُ رَاجِي رَحْمَةِ الْغَفُور … دَوْمًا سُلَيْمَانُ هُوَ الْجَمْزُورِي", "الْحَمْدُ لِلَّهِ مُصَلِّيًا عَلَى … مُحَمَّدٍ وَآلِهِ وَمَنْ تَلَا", "وَبَعْدُ هَذَا النَّظْمُ لِلْمُرِيدِ … فِي النُّونِ وَالتَّنْوِينِ وَالْمُدُودِ", "سَمَّيْتُهُ بِتُحْفَةِ الْأَطْفَالِ … عَنْ شَيْخِنَا الْمِيهِيِّ ذِي الْكَمَالِ", "أَرْجُو بِهِ أَنْ يَنْفَعَ الطُّلَّابَا … وَالْأَجْرَ وَالْقَبُولَ وَالثَّوَابَا", "لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ … أَرْبَعُ أَحْكَامٍ فَخُذْ تَبْيِينِي", "فَالْأَوَّلُ الْإِظْهَارُ قَبْلَ أَحْرُفِ … لِلْحَلْقِ سِتٍّ رُتِّبَتْ فَلْتَعْرِفِ", "هَمْزٌ فَهَاءٌ ثُمَّ عَيْنٌ حَاءُ … مُهْمَلَتَانِ ثُمَّ غَيْنٌ خَاءُ", "وَالثَّانِ إِدْغَامٌ بِسِتَّةٍ أَتَتْ … فِي يَرْمَلُونَ عِنْدَهُمْ قَدْ ثَبَتَتْ", "لَكِنَّهَا قِسْمَانِ قِسْمٌ يُدْغَمَا … فِيهِ بِغُنَّةٍ بِيَنْمُو عُلِمَا", "إِلَّا إِذَا كَانَ بِكِلْمَةٍ فَلَا … تُدْغِمْ كَدُنْيَا ثُمَّ صِنْوَانٍ تَلَا", "وَالثَّانِ إِدْغَامٌ بِغَيْرِ غُنَّهْ … فِي اللَّامِ وَالرَّا ثُمَّ كَرِّرَنَّهْ", "وَالثَّالِثُ الْإِقْلَابُ عِنْدَ الْبَاءِ … مِيمًا بِغُنَّةٍ مَعَ الْإِخْفَاءِ", "وَالرَّابِعُ الْإِخْفَاءُ عِنْدَ الْفَاضِلِ … مِنَ الْحُرُوفِ وَاجِبٌ لِلْفَاضِلِ", "فِي خَمْسَةٍ مِنْ بَعْدِ عَشْرٍ رَمْزُهَا … فِي كِلْمِ هَذَا الْبَيْتِ قَدْ ضَمَّنْتُهَا", "صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا … دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا", "وَغُنَّ مِيمًا ثُمَّ نُونًا شُدِّدَا … وَسَمِّ كُلًّا حَرْفَ غُنَّةٍ بَدَا", "وَالْمِيمُ إِنْ تَسْكُنْ تَجِي قَبْلَ الْهِجَا … لَا أَلِفٍ لَيِّنَةٍ لِذِي الْحِجَا", "أَحْكَامُهَا ثَلَاثَةٌ لِمَنْ ضَبَطْ … إِخْفَاءٌ ادْغَامٌ وَإِظْهَارٌ فَقَطْ", "فَالْأَوَّلُ الْإِخْفَاءُ عِنْدَ الْبَاءِ … وَسَمِّهِ الشَّفْوِيَّ لِلْقُرَّاءِ", "وَالثَّانِي إِدْغَامٌ بِمِثْلِهَا أَتَى … وَسَمِّ إِدْغَامًا صَغِيرًا يَا فَتَى", "وَالثَّالِثُ الْإِظْهَارُ فِي الْبَقِيَّهْ … مِنْ أَحْرُفٍ وَسَمِّهَا شَفْوِيَّهْ", "وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي … لِقُرْبِهَا وَلِاتِّحَادِ فَاعْرِفِ", "لِلَامِ أَلْ حَالَانِ قَبْلَ الْأَحْرُفِ … أُولَاهُمَا إِظْهَارُهَا فَلْتَعْرِفِ", "قَبْلَ ارْبَعٍ مَعْ عَشْرَةٍ خُذْ عِلْمَهُ … مِنْ ابْغِ حَجَّكَ وَخَفْ عَقِيمَهُ", "ثَانِيهِمَا إِدْغَامُهَا فِي أَرْبَعِ … وَعَشْرَةٍ أَيْضًا وَرَمْزُهَا فَعِ", "طِبْ ثُمَّ صِلْ رَحْمًا تَفُزْ ضِفْ ذَا نِعَمْ … دَعْ سُوءَ ظَنٍّ زُرْ شَرِيفًا لِلْكَرَمْ", "وَاللَّامَ الْأُولَى سَمِّهَا قَمَرِيَّهْ … وَاللَّامَ الْأُخْرَى سَمِّهَا شَمْسِيَّهْ", "وَأَظْهِرَنَّ لَامَ فِعْلٍ مُطْلَقَا … فِي نَحْوِ قُلْ نَعَمْ وَقُلْنَا وَالتَقَى", "إِنْ فِي الصِّفَاتِ وَالْمَخَارِجِ اتَّفَقْ … حَرْفَانِ فَالْمِثْلَانِ فِيهِمَا أَحَقّْ", "وَإِنْ يَكُونَا مَخْرَجًا تَقَارَبَا … وَفِي الصِّفَاتِ اخْتَلَفَا يُلَقَّبَا", "مُتَقَارِبَيْنِ أَوْ يَكُونَا اتَّفَقَا … فِي مَخْرَجٍ دُونَ الصِّفَاتِ حُقِّقَا", "بِالْمُتَجَانِسَيْنِ ثُمَّ إِنْ سَكَنْ … أَوَّلُ كُلٍّ فَالصَّغِيرَ سَمِّيَنْ", "أَوْ حُرِّكَ الْحَرْفَانِ فِي كُلٍّ فَقُلْ … كُلٌّ كَبِيرٌ وَافْهَمَنْهُ بِالْمُثُلْ", "وَالْمَدُّ أَصْلِيٌّ وَفَرْعِيٌّ لَهُ … وَسَمِّ أَوَّلًا طَبِيعِيًّا وَهُوْ", "مَا لَا تَوَقُّفٌ لَهُ عَلَى سَبَبْ … وَلَا بِدُونِهِ الْحُرُوفُ تُجْتَلَبْ", "بَلْ أَيُّ حَرْفٍ غَيْرِ هَمْزٍ أَوْ سُكُونْ … جَا بَعْدَ مَدٍّ فَالطَّبِيعِيُّ يَكُونْ", "وَالْآخَرُ الْفَرْعِيُّ مَوْقُوفٌ عَلَى … سَبَبْ كَهَمْزٍ أَوْ سُكُونٍ مُسْجَلَا", "حُرُوفُهُ ثَلَاثَةٌ فَعِيهَا … مِنْ لَفْظِ وَايٍ وَهْيَ فِي نُوحِيهَا", "وَالْكَسْرُ قَبْلَ الْيَا وَقَبْلَ الْوَاوِ ضَمّْ … شَرْطٌ وَفَتْحٌ قَبْلَ أَلِفٍ يُلْتَزَمْ", "وَاللِّينُ مِنْهَا الْيَا وَوَاوٌ سُكِّنَا … إِنِ انْفِتَاحٌ قَبْلَ كُلٍّ أُعْلِنَا", "لِلْمَدِّ أَحْكَامٌ ثَلَاثَةٌ تَدُومْ … وَهْيَ الْوُجُوبُ وَالْجَوَازُ وَاللُّزُومْ", "فَوَاجِبٌ إِنْ جَاءَ هَمْزٌ بَعْدَ مَدّْ … فِي كِلْمَةٍ وَذَا بِمُتَّصِلْ يُعَدّْ", "وَجَائِزٌ مَدٌّ وَقَصْرٌ إِنْ فُصِلْ … كُلٌّ بِكِلْمَةٍ وَهَذَا الْمُنْفَصِلْ", "وَمِثْلُ ذَا إِنْ عَرَضَ السُّكُونُ … وَقْفًا كَتَعْلَمُونَ نَسْتَعِينُ", "أَوْ قُدِّمَ الْهَمْزُ عَلَى الْمَدِّ وَذَا … بَدَلْ كَآمَنُوا وَإِيمَانًا خُذَا", "وَلَازِمٌ إِنِ السُّكُونُ أُصِّلَا … وَصْلًا وَوَقْفًا بَعْدَ مَدٍّ طُوِّلَا", "أَقْسَامُ لَازِمٍ لَدَيْهِمْ أَرْبَعَهْ … وَتِلْكَ كِلْمِيٌّ وَحَرْفِيٌّ مَعَهْ", "كِلَاهُمَا مُخَفَّفٌ مُثَقَّلُ … فَهَذِهِ أَرْبَعَةٌ تُفَصَّلُ", "فَإِنْ بِكِلْمَةٍ سُكُونٌ اجْتَمَعْ … مَعْ حَرْفِ مَدٍّ فَهْوَ كِلْمِيٌّ وَقَعْ", "أَوْ فِي ثُلَاثِيِّ الْحُرُوفِ وُجِدَا … وَالْمَدُّ وَسْطُهُ فَحَرْفِيٌّ بَدَا", "كِلَاهُمَا مُثَقَّلٌ إِنْ أُدْغِمَا … مُخَفَّفٌ كُلٌّ إِذَا لَمْ يُدْغَمَا", "وَاللَّازِمُ الْحَرْفِيُّ أَوَّلَ السُّوَرْ … وُجُودُهُ وَفِي ثَمَانٍ انْحَصَرْ", "يَجْمَعُهَا حُرُوفُ كَمْ عَسَلْ نَقَصْ … وَعَيْنُ ذُو وَجْهَيْنِ وَالطُّولُ أَخَصّْ", "وَمَا سِوَى الْحَرْفِ الثُّلَاثِيْ لَا أَلِفْ … فَمَدُّهُ مَدًّا طَبِيعِيًّا أُلِفْ", "وَذَاكَ أَيْضًا فِي فَوَاتِحِ السُّوَرْ … فِي لَفْظِ حَيٍّ طَاهِرٍ قَدِ انْحَصَرْ", "وَيَجْمَعُ الْفَوَاتِحَ الْأَرْبَعْ عَشَرْ … صِلْهُ سُحَيْرًا مَنْ قَطَعْكَ ذَا اشْتَهَرْ", "وَتَمَّ ذَا النَّظْمُ بِحَمْدِ اللهِ … عَلَى تَمَامِهِ بِلَا تَنَاهِي", "أَبْيَاتُهُ نَدٌّ بَدَا لِذِي النُّهَى … تَارِيخُهَا بُشْرَى لِمَنْ يُتْقِنُهَا", "ثُمَّ الصَّلَاةُ وَالسَّلَامُ أَبَدَا … عَلَى خِتَامِ الْأَنْبِيَاءِ أَحْمَدَا", "وَالْآلِ وَالصَّحْبِ وَكُلِّ تَابِعِ … وَكُلِّ قَارِئٍ وَكُلِّ سَامِعِ"]},
     jaz:{t:'الجزرية',step:2,cum:8,d:[]},
     adab:{t:'آداب',step:1,cum:0,d:['السلام','الطعام والشراب','دخول البيت والخروج منه','النوم','المسجد','الاستئذان','بر الوالدين','آداب الكلام']}
   };
@@ -8083,7 +8158,7 @@ function renderPoints() {
 })();
 
 /* ===== إعداد الألعاب: اللاعب الأول والتايمر ===== */
-const GM_SETUP = ['quiz', 'vc', 'vs', 'hl'];
+const GM_SETUP = ['quiz', 'vc', 'vs', 'vo', 'hl'];
 let gmTm = { key: '', id: 0 };
 function gmGo(m) {
   if (GM_SETUP.includes(m) && !pxG.cfgOk) { pxG.pending = m; pxG.mode = 'setup'; renderPoints(); return; }
