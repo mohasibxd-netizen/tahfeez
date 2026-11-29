@@ -1,7 +1,23 @@
 <!DOCTYPE html>
+<!--
+  تِبيان (Tibyan) — الإصدار v102
+  © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
+  Contact / WhatsApp: +20 101 568 9125
+  هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
+  إشعار الحقوق (والصلاة على النبي ﷺ) منه دون إذن كتابي من المالك. راجع ملف LICENSE.
+  Proprietary software. Copying, modification, redistribution or removal of this
+  notice without written permission is prohibited.
+-->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="author" content="Moamen Hasib">
+<meta name="copyright" content="© 2026 Moamen Hasib — جميع الحقوق محفوظة">
+<script>
+/* حارس ثانٍ مستقل: يراقب حارس الإشعار، ولو اختفى الإشعار يظهر البديل المكتوب بـ CSS */
+(function(){document.addEventListener('DOMContentLoaded',function(){setInterval(function(){var ok=false;try{ok=!!(window.__tbOwn&&window.__tbOwn.ok());}catch(e){}
+document.documentElement.toggleAttribute('data-tbok',ok);},2500);});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" href="fonts/Tajawal-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/Tajawal-Bold.woff" as="font" type="font/woff" crossorigin>
@@ -50,6 +66,31 @@
   #studentsTotalTable td[colspan],#attTable td[colspan],#absenceLogTable td[colspan]{text-align:center}
   #studentsTotalTable td[colspan]::before,#attTable td[colspan]::before,#absenceLogTable td[colspan]::before{display:none}
 }
+
+/* v102: اختيارات أنيقة (قوائم، شرائح، أزرار مقسّمة) */
+.px-dbody select,.gm-opts+select,#gmRubJuz,#gmScN{appearance:none;-webkit-appearance:none;background-color:var(--surface-2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:18px;padding-inline-start:40px;border-radius:12px;width:100%;margin-top:8px}
+.px-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.px-seg button{padding:11px;border-radius:12px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);box-shadow:none;font-weight:700}
+.px-seg button.on{background:var(--accent-soft);border-color:var(--primary-2);color:var(--primary)}
+.px-tools{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.px-tools input{flex:1;margin:0;width:auto}
+.px-tools button{padding:8px 14px;font-size:13px;white-space:nowrap}
+.px-checks.px-chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:4px 0;max-height:210px;overflow:auto}
+.px-chips label{position:relative;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);cursor:pointer;font-size:14px;transition:background .15s,border-color .15s}
+.px-chips label input{position:absolute;opacity:0;pointer-events:none;width:0;height:0;margin:0}
+.px-chips label.on{background:var(--accent-soft);border-color:var(--primary-2);color:var(--primary);font-weight:700}
+.px-chips label.on::before{content:"✓"}
+.gm-rubs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.gm-rubhd{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:4px}
+.gm-rb{padding:12px 4px;font-size:14px}
+/* v101: نسخة احتياطية من إشعار الحقوق بالـ CSS تظهر تلقائيًا لو اختفى الإشعار الأصلي */
+html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — جميع الحقوق محفوظة\A اللهم صلِّ وسلِّم على نبينا محمد ﷺ";white-space:pre-line;display:block !important;visibility:visible !important;opacity:1 !important;text-align:center;font-size:12px;line-height:1.9;color:#6b7a75;padding:14px 10px 6px}
+
+/* v103: إشعار التحديث */
+#tbUpd{position:fixed;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--toast-bg);color:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);font-weight:700;font-size:14px}
+#tbUpd span{flex:1 1 150px}
+#tbUpd button{font:inherit;font-size:13px;font-weight:800;border:0;border-radius:999px;padding:7px 16px;cursor:pointer;background:var(--gold,#b98a3e);color:#fff}
+#tbUpd button.secondary{background:rgba(255,255,255,.15);color:#fff}
 </style>
 <style>
 
@@ -2409,7 +2450,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 </div>
 
 <footer id="saveStatus" role="status">يتم الحفظ تلقائيًا.</footer>
-<div id="appVersion" style="text-align:center;font-size:13px;font-weight:600;color:var(--muted);padding:4px 12px 24px">اللهم صلِّ وسلِّم وبارك على نبينا محمد</div>
+<div style="height:24px" aria-hidden="true"></div>
 <div id="toast" class="toast" role="alert"></div>
 
 <div class="water-modal-backdrop" id="reportBackdrop" role="dialog" aria-modal="true" aria-label="تقرير الطالب">
@@ -5126,6 +5167,9 @@ function updateBackupNudge() {
 function exportBackup() {
   const payload = {
     format: 'quran-platform-backup',
+    app: 'Tibyan',
+    owner: 'Moamen Hasib',
+    copyright: '© 2026 Moamen Hasib — All Rights Reserved',
     version: 12,
     exportedAt: new Date().toISOString(),
     appointments: readRows('appt'),
@@ -6503,7 +6547,8 @@ function allStudentNames() {
   return [...seen.values()].sort((a, b) => a.localeCompare(b, 'ar'));
 }
 function fillStudentSelects() {
-  const names = allStudentNames();
+  const hiddenS = new Set(readHiddenRosterNames());
+  const names = allStudentNames().filter(n => !hiddenS.has(studentKey(n)));
   ['repStudent', 'mergeFrom', 'mergeTo'].forEach(id => {
     const el = document.getElementById(id); if (!el) return;
     const cur = el.value;
@@ -6621,6 +6666,7 @@ svg.tibyan-empty-icon {
 ${window.cuReportHtml ? window.cuReportHtml(name) : ''}
 <table><thead><tr><th>التاريخ</th><th>المقرر</th><th>الحالة</th><th>الإتقان</th><th>الحفظ</th><th>التجويد</th></tr></thead><tbody>${rows}</tbody></table>
 <div class="abs">${absDates.size ? 'أيام الغياب: ' + [...absDates].sort().map(E).join('، ') : ''}</div>
+<div style="text-align:center;font-size:12px;color:#666;margin-top:18px">© 2026 <bdi>Moamen Hasib</bdi> — تِبيان — جميع الحقوق محفوظة<br>اللهم صلِّ وسلِّم على نبينا محمد ﷺ</div>
 <button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></body></html>`;
   const w = window.open('', '_blank');
   if (!w) { showToast('المتصفح منع فتح النافذة، اسمح بالنوافذ المنبثقة'); return; }
@@ -6730,7 +6776,30 @@ initPinLock();
   document.addEventListener('click', e => { if (!pop.contains(e.target) && !btn.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
-if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+/* ===== v103: إشعار التحديث + «جديد في هذه النسخة» ===== */
+function tbShowUpdateBanner() {
+  if (document.getElementById('tbUpd')) return;
+  const b = document.createElement('div'); b.id = 'tbUpd'; b.setAttribute('role', 'status');
+  b.innerHTML = '<span>🔔 فيه نسخة جديدة من تِبيان</span><button type="button" id="tbUpdGo">تحديث الآن</button><button type="button" class="secondary" id="tbUpdLater">لاحقًا</button>';
+  document.body.appendChild(b);
+  document.getElementById('tbUpdGo').addEventListener('click', () => location.reload());
+  document.getElementById('tbUpdLater').addEventListener('click', () => b.remove());
+}
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  const hadCtrl = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(function (reg) {
+    let updated = false;
+    const flag = () => { if (hadCtrl) { updated = true; tbShowUpdateBanner(); } };
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      if (w) w.addEventListener('statechange', () => { if (w.state === 'installed' || w.state === 'activated') flag(); });
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', flag);
+    const check = () => { try { reg.update().catch(() => {}); } catch (e) {} };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { check(); if (updated) tbShowUpdateBanner(); } });
+    setInterval(check, 30 * 60 * 1000);
+  }).catch(function () {});
+}
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 
 (function initPullToRefresh() {
@@ -7669,7 +7738,9 @@ function pxGroupsView(stu) {
   const gs = pxRead(PX.groups, []);
   let h = '<button type="button" id="pxNewGroup">+ مجموعة جديدة</button>';
   if (!gs.length) return h + '<p class="px-empty">اعمل مجموعة بهدف مشترك، وشريطها بيتحسب من نقاط أعضائها من غير ما حد يدفع من رصيده.</p>';
-  gs.forEach(g => {
+  gs.forEach(g0 => {
+    /* v101: عرض الأعضاء الموجودين فعلًا فقط (المحذوفون يختفوا، ويرجعوا لو اتعمل تراجع) */
+    const g = Object.assign({}, g0, { members: (g0.members || []).filter(m => stu.has(studentKey(m))) });
     const w = g.period === 'month' ? pxMonth() : pxWeek(0), pk = g.id + '|' + w.s;
     let tot = 0;
     g.members.forEach(m => { const s = stu.get(studentKey(m)); if (s) s.ev.forEach(e => { if (e.p > 0 && e.d >= w.s && e.d <= w.e) tot += e.p; }); });
@@ -7681,16 +7752,30 @@ function pxGroupsView(stu) {
   return h;
 }
 function pxGroupDialog() {
-  const names = allStudentNames();
+  const hiddenG = new Set(readHiddenRosterNames());
+  const names = allStudentNames().filter(n => !hiddenG.has(studentKey(n)));
   if (!names.length) { showToast('أضف طلابًا أولًا'); return; }
   const ov = pxDialog('مجموعة جديدة',
-    '<input type="text" id="pxGn" placeholder="اسم المجموعة"><input type="text" id="pxGg" placeholder="الهدف (مثلًا: لعبة زيادة 10 دقايق)"><input type="number" id="pxGt2" min="1" placeholder="عدد النقاط المطلوبة"><select id="pxGp"><option value="week">يتجدد كل أسبوع</option><option value="month">يتجدد كل شهر</option></select><div class="px-lbl">الأعضاء</div><div class="px-checks">' + names.map(n => '<label><input type="checkbox" value="' + escapeHTML(n) + '"> ' + escapeHTML(n) + '</label>').join('') + '</div>',
+    '<input type="text" id="pxGn" placeholder="اسم المجموعة"><input type="text" id="pxGg" placeholder="الهدف (مثلًا: لعبة زيادة 10 دقايق)"><input type="number" id="pxGt2" min="1" placeholder="عدد النقاط المطلوبة">' +
+    '<div class="px-lbl">يتجدد كل</div><div class="px-seg" id="pxSeg"><button type="button" class="on" data-p="week">أسبوع</button><button type="button" data-p="month">شهر</button></div><input type="hidden" id="pxGp" value="week">' +
+    '<div class="px-lbl">الأعضاء</div><div class="px-tools">' + (names.length > 6 ? '<input type="text" id="pxGs" placeholder="بحث عن طالب">' : '<span style="flex:1"></span>') + '<button type="button" class="secondary" id="pxAll">تحديد الكل</button></div>' +
+    '<div class="px-checks px-chips">' + names.map(n => '<label><input type="checkbox" value="' + escapeHTML(n) + '">' + escapeHTML(n) + '</label>').join('') + '</div>',
     () => {
       const nm = ov.querySelector('#pxGn').value.trim(), goal = ov.querySelector('#pxGg').value.trim(), tg = Number(ov.querySelector('#pxGt2').value);
       const mem = [...ov.querySelectorAll('.px-checks input:checked')].map(x => x.value);
       if (!nm || !goal || !(tg > 0) || !mem.length) { showToast('كمّل الاسم والهدف والنقاط واختر أعضاء'); return false; }
       const gs = pxRead(PX.groups, []); gs.push({ id: pxUid(), name: nm, goal, target: Math.round(tg), period: ov.querySelector('#pxGp').value, members: mem, claimed: [] }); pxWrite(PX.groups, gs); renderPoints();
     }, 'إنشاء');
+  const labels = () => [...ov.querySelectorAll('.px-chips label')];
+  ov.querySelector('#pxSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ov.querySelectorAll('#pxSeg button').forEach(x => x.classList.toggle('on', x === b)); ov.querySelector('#pxGp').value = b.dataset.p; });
+  ov.querySelector('.px-chips').addEventListener('change', e => { const l = e.target.closest('label'); if (l) l.classList.toggle('on', e.target.checked); });
+  const srch = ov.querySelector('#pxGs');
+  if (srch) srch.addEventListener('input', () => { const q = srch.value.trim(); labels().forEach(l => { l.style.display = !q || l.textContent.includes(q) ? '' : 'none'; }); });
+  ov.querySelector('#pxAll').addEventListener('click', e => {
+    const vis = labels().filter(l => l.style.display !== 'none'), all = vis.every(l => l.querySelector('input').checked);
+    vis.forEach(l => { const i = l.querySelector('input'); i.checked = !all; l.classList.toggle('on', !all); });
+    e.target.textContent = all ? 'تحديد الكل' : 'إلغاء الكل';
+  });
 }
 
 /* ---------- الألعاب (v88) ---------- */
@@ -7789,7 +7874,7 @@ function pxGamesView(stu) {
   }
   if (m === 'duel') return gmDuelHtml(back, stu);
   if (m === 'setup') {
-    const cf = pxG.cfg = pxG.cfg || { t: 10 }, names = allStudentNames();
+    const cf = pxG.cfg = pxG.cfg || { t: 10 }, hiddenN = new Set(readHiddenRosterNames()), names = allStudentNames().filter(n => !hiddenN.has(studentKey(n)));
     return back + '<span class="px-badge">قبل ما نبدأ</span></div><p class="gm-q">مين يبدأ؟</p><div class="gm-opts">' +
       (names.length ? names.map(n => '<button type="button" class="gm-opt' + (pxG.stu === n ? ' right' : '') + '" data-gfirst="' + escapeHTML(n) + '">' + escapeHTML(n) + '</button>').join('') : '<p class="px-empty">أضف طلابًا أولًا</p>') +
       '</div>' + (['vc', 'vs', 'vo'].includes(pxG.pending) ? gmScopeHtml() : '') +
@@ -7920,7 +8005,15 @@ function gmScopeHtml() {
   const sc = gmScope(), E = escapeHTML;
   let h = '<p class="gm-q">نطاق الاختبار</p><div class="gm-opts">' + [['def', 'قصار السور'], ['juz', 'جزء'], ['surah', 'سورة'], ['rub', 'ربع']].map(([k, l]) => '<button type="button" class="gm-opt' + (sc.t === k ? ' right' : '') + '" data-gsc="' + k + '">' + l + '</button>').join('') + '</div>';
   if (sc.t === 'juz') h += '<select id="gmScN" aria-label="الجزء">' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '"' + (sc.juz === i + 1 ? ' selected' : '') + '>الجزء ' + toArNum(i + 1) + '</option>').join('') + '</select>';
-  if (sc.t === 'rub') h += '<select id="gmScN" aria-label="الربع">' + Array.from({ length: 240 }, (_, i) => '<option value="' + (i + 1) + '"' + (sc.rub === i + 1 ? ' selected' : '') + '>الربع ' + gmRubLabel(i + 1) + '</option>').join('') + '</select>';
+  if (sc.t === 'rub') {
+    const jz = Math.ceil(sc.rub / 8);
+    h += '<select id="gmRubJuz" aria-label="الجزء">' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '"' + (jz === i + 1 ? ' selected' : '') + '>الجزء ' + toArNum(i + 1) + '</option>').join('') + '</select><div class="gm-rubs">';
+    for (let hz = 0; hz < 2; hz++) {
+      h += '<div class="gm-rubhd">الحزب ' + toArNum((jz - 1) * 2 + hz + 1) + '</div>';
+      for (let q = 0; q < 4; q++) { const n = (jz - 1) * 8 + hz * 4 + q + 1; h += '<button type="button" class="gm-opt gm-rb' + (sc.rub === n ? ' right' : '') + '" data-grub="' + n + '">الربع ' + toArNum(q + 1) + '</button>'; }
+    }
+    h += '</div>';
+  }
   if (sc.t === 'surah') h += '<select id="gmScN" aria-label="السورة">' + ALL_114_SURAHS.map(x => '<option value="' + x[0] + '"' + (sc.surah === x[0] ? ' selected' : '') + '>' + toArNum(x[0]) + '. ' + E(x[1]) + ' (' + toArNum(x[2]) + ' آية)</option>').join('') + '</select>' +
     '<div style="display:flex;gap:8px;margin-top:8px"><input id="gmScFrom" type="number" min="1" inputmode="numeric" placeholder="من آية (اختياري)" value="' + (sc.from || '') + '"><input id="gmScTo" type="number" min="1" inputmode="numeric" placeholder="إلى آية (اختياري)" value="' + (sc.to || '') + '"></div>';
   const note = sc.t === 'def' ? 'آيات من قصار السور (جزء عمّ) والفاتحة.' : sc.t === 'surah' && pxG.pending === 'vs' ? 'لعبة «من أي سورة؟» محتاجة أكتر من سورة، اختار جزء أو ربع.' : 'أول مرة بتحتاج إنترنت، وبعدها بتشتغل بدون نت.';
@@ -8058,6 +8151,7 @@ function renderPoints() {
     const gf = t.closest('[data-gfirst]'); if (gf) { pxG.stu = gf.dataset.gfirst; renderPoints(); return; }
     const gtm = t.closest('[data-gtime]'); if (gtm) { (pxG.cfg = pxG.cfg || {}).t = Number(gtm.dataset.gtime); renderPoints(); return; }
     const gsc = t.closest('[data-gsc]'); if (gsc) { gmScope().t = gsc.dataset.gsc; gmScopeSave(); renderPoints(); return; }
+    const grub = t.closest('[data-grub]'); if (grub) { gmScope().rub = Number(grub.dataset.grub); gmScopeSave(); renderPoints(); return; }
     if (t.id === 'gmGoStart') { if (!gmScopeValid()) return; pxG.cfgOk = true; gmGo(pxG.pending); return; }
     const ga = t.closest('[data-ans]'); if (ga) { gmAnswer(ga.dataset.ans); return; }
     const gc = t.closest('[data-card]'); if (gc) { gmFlip(Number(gc.dataset.card)); return; }
@@ -8083,6 +8177,7 @@ function renderPoints() {
     if (e.target.id === 'pxWeekSel') { pxWeekOff = Number(e.target.value); renderPoints(); }
     else if (e.target.id === 'pxStuSel') { pxStudent = e.target.value; renderPoints(); }
     else if (e.target.id === 'gmStuSel') { pxG.stu = e.target.value; renderPoints(); }
+    else if (e.target.id === 'gmRubJuz') { const sc = gmScope(); sc.rub = (Number(e.target.value) - 1) * 8 + (sc.rub - 1) % 8 + 1; gmScopeSave(); renderPoints(); }
     else if (e.target.id === 'gmScN') { const sc = gmScope(); sc[sc.t] = Number(e.target.value) || 1; if (sc.t === 'surah') { sc.from = ''; sc.to = ''; } gmScopeSave(); if (sc.t === 'surah') renderPoints(); }
     else if (e.target.id === 'gmScFrom' || e.target.id === 'gmScTo') { const sc = gmScope(); sc[e.target.id === 'gmScFrom' ? 'from' : 'to'] = Math.max(0, Math.floor(Number(e.target.value) || 0)) || ''; gmScopeSave(); }
   });
@@ -8112,7 +8207,7 @@ function renderPoints() {
     const tabs=document.getElementById('cuTabs'), sel=document.getElementById('cuStudent'), body=document.getElementById('cuBody');
     if(!tabs)return;
     tabs.innerHTML=Object.keys(CU).map(k=>'<button type="button" class="'+(k===cur?'':'secondary')+'" data-cu="'+k+'">'+CU[k].t+'</button>').join('');
-    const names=allStudentNames();
+    const hdC=new Set(readHiddenRosterNames()),names=allStudentNames().filter(n=>!hdC.has(studentKey(n)));
     if(!names.includes(stu))stu=names[0]||'';
     sel.innerHTML=names.map(n=>'<option'+(n===stu?' selected':'')+'>'+E(n)+'</option>').join('');
     const c=CU[cur], L=items(cur);
@@ -8322,6 +8417,78 @@ function gmDuelRes(ok) {
     new MutationObserver(apply).observe(table.tBodies[0], { childList: true, subtree: true });
     apply();
   });
+})();
+</script>
+<script>
+/* ===== v101: إشعار الحقوق + الصلاة على النبي + حارس السلامة ===== */
+(function () {
+  'use strict';
+  /* ← غيّر اسم المالك والسنة من هنا فقط */
+  const OWNER = 'Moamen Hasib', YEAR = '2026', VER = 'v104';
+  /* شكل خط الاسم: غيّر القيمة دي بس */
+  const NAME_CSS = "font-family:Cairo,Tajawal,system-ui,sans-serif;font-weight:800;letter-spacing:.3px";
+  const WA = '201015689125', WA_SHOW = '01015689125'; /* واتساب المالك */
+  const SAL = 'اللهم صلِّ وسلِّم على نبينا محمد ﷺ';
+  const LINE1 = '© ' + YEAR + ' ' + OWNER + ' — جميع الحقوق محفوظة';
+  const WM = '\u200b\u200c\u200d\u200c\u200b'; /* بصمة مخفية داخل النص */
+  const CSS = ':host{all:initial}.b{display:block;text-align:center;padding:16px 12px 8px;font-family:Tajawal,Cairo,system-ui,sans-serif;color:var(--muted,#6b7a75);line-height:1.9}' +
+    '.c{font-size:12px;opacity:.9}.s{font-size:14px;font-weight:700;color:var(--primary,#972b52);margin-top:2px}' +
+    '.a{margin-top:8px;font:inherit;font-size:12px;background:none;border:1px solid var(--border,#e7e1d3);border-radius:999px;padding:4px 14px;color:inherit;cursor:pointer}';
+  const roots = new WeakMap();
+  function about() {
+    if (typeof pxDialog !== 'function') return;
+    pxDialog('عن التطبيق',
+      '<p><b>تِبيان</b> — الإصدار ' + VER + '</p>' +
+      '<p>تصميم وتطوير: <b><bdi style="' + NAME_CSS + '">' + OWNER + '</bdi></b></p>' +
+      '<p><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('السلام عليكم، بخصوص تطبيق تِبيان') + '" target="_blank" rel="noopener" style="display:inline-block;padding:8px 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;text-decoration:none">تواصل عبر واتساب</a> <span dir="ltr" style="font-size:.85em;opacity:.8">' + WA_SHOW + '</span></p>' +
+      '<p>' + LINE1 + '</p><p>' + SAL + '</p>' +
+      '<p style="font-size:.9em">الترخيص: جميع الحقوق محفوظة. يُمنع النسخ أو التعديل أو إعادة التوزيع أو البيع أو إزالة هذا الإشعار دون إذن كتابي من المالك.</p>' +
+      '<p style="font-size:.85em;opacity:.85">الاعتمادات: الخطوط Cairo وTajawal وAmiri برخصة SIL OFL — نص المصحف من واجهة Al Quran Cloud — مواقيت الصلاة من AlAdhan API.</p>');
+  }
+  function build(kind) {
+    const host = document.createElement('div');
+    host.setAttribute('data-tb-own', kind);
+    const root = host.attachShadow({ mode: 'closed' });
+    root.innerHTML = '<style>' + CSS + '</style><div class="b"><div class="c">© ' + YEAR + ' <bdi style="' + NAME_CSS + '">' + OWNER + '</bdi> — جميع الحقوق محفوظة' + WM + '</div><div class="s">' + SAL + '</div>' +
+      (kind === 'sheet' ? '<button type="button" class="a">عن التطبيق</button>' : '') + '</div>';
+    const btn = root.querySelector('.a'); if (btn) btn.addEventListener('click', about);
+    roots.set(host, root);
+    return host;
+  }
+  function force(h) {
+    [['display', 'block'], ['visibility', 'visible'], ['opacity', '1'], ['position', 'static'], ['transform', 'none'], ['height', 'auto'],
+      ['max-height', 'none'], ['overflow', 'visible'], ['clip-path', 'none'], ['pointer-events', 'auto']].forEach(p => h.style.setProperty(p[0], p[1], 'important'));
+    h.hidden = false;
+  }
+  const slots = { main: () => document.querySelector('main'), sheet: () => document.getElementById('bnSheet') };
+  const hosts = {};
+  function healthy(kind) {
+    const h = hosts[kind], par = slots[kind](); if (!h || !par || h.parentNode !== par || !h.isConnected) return false;
+    const r = roots.get(h); if (!r || r.textContent.indexOf(LINE1) < 0 || r.textContent.indexOf(SAL) < 0) return false;
+    if (kind === 'sheet') return true;
+    const cs = getComputedStyle(h), b = h.getBoundingClientRect();
+    return cs.display !== 'none' && cs.visibility === 'visible' && +cs.opacity > 0.5 && b.height > 10 && b.width > 60;
+  }
+  let busy = false;
+  function check() {
+    if (busy) return; busy = true;
+    try {
+      Object.keys(slots).forEach(k => {
+        const par = slots[k](); if (!par) return;
+        if (!healthy(k)) { if (hosts[k]) hosts[k].remove(); hosts[k] = build(k); par.appendChild(hosts[k]); }
+        force(hosts[k]);
+      });
+      const ok = healthy('main') && healthy('sheet');
+      document.documentElement.toggleAttribute('data-tbok', ok);
+    } finally { busy = false; }
+  }
+  let t = null;
+  const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(check, 250); });
+  mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+  setInterval(check, 2000);
+  check();
+  try { Object.defineProperty(window, '__tbOwn', { value: Object.freeze({ ok: () => healthy('main') && healthy('sheet'), about }), writable: false, configurable: false }); } catch (e) {}
+  try { console.log('%c' + LINE1 + '\n' + SAL, 'font:700 13px Tajawal,sans-serif;color:#972b52'); } catch (e) {}
 })();
 </script>
 </body>
