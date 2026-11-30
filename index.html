@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v109
+  تِبيان (Tibyan) — الإصدار v110
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -2794,7 +2794,7 @@ function updateLiveDateAndTime() {
 }
 
 
-/* ===== v109: نوافذ داخلية بدل رسائل المتصفح (من غير ظهور رابط الموقع) ===== */
+/* ===== v110: نوافذ داخلية بدل رسائل المتصفح (من غير ظهور رابط الموقع) ===== */
 function tbDialog(o) {
   return new Promise(resolve => {
     const ov = document.createElement('div');
@@ -2847,7 +2847,7 @@ function tbPrompt(message, kind) {
   return tbDialog({ message, input: kind || 'text', cancel: null, buttons: [{ label: 'تأكيد', value: i => i.value }, { label: 'إلغاء', cls: 'secondary', value: null }] });
 }
 
-/* ===== v109: تعارض المواعيد ===== */
+/* ===== v110: تعارض المواعيد ===== */
 function timesOverlap(f1, t1, f2, t2) { return !!(f1 && t1 && f2 && t2) && f1 < t2 && f2 < t1; }
 function fmtSlot(f, t) { return (typeof formatTime12Ar === 'function' ? formatTime12Ar(f) + ' - ' + formatTime12Ar(t) : f + ' - ' + t); }
 
@@ -3733,6 +3733,13 @@ function openAddStudentDialog() {
   title.style.margin = '0';
   card.appendChild(title);
 
+  const grpBtn = document.createElement('button');
+  grpBtn.type = 'button';
+  grpBtn.className = 'secondary';
+  grpBtn.textContent = '👥 مجموعة طلاب (اختار أو أنشئ)';
+  grpBtn.addEventListener('click', () => { ov.remove(); chooseGroupForSchedule(); });
+  card.appendChild(grpBtn);
+
   const nameInp = document.createElement('input');
   nameInp.type = 'text';
   nameInp.placeholder = 'اسم الطالب';
@@ -3825,6 +3832,17 @@ function openAddStudentDialog() {
   save.addEventListener('click', async () => {
     const clean = normalizeStudentName(nameInp.value);
     if (!clean) { showToast('اكتب اسم الطالب أولًا'); nameInp.focus(); return; }
+    if (hasCombinedName(clean)) {
+      const parts = splitCombinedNames(clean);
+      if (await tbConfirm('كتبت ' + parts.length + ' أسماء (' + parts.join('، ') + '). أعملهم مجموعة، وكل طالب له تسميعه وحضوره وغيابه؟', 'اعمل مجموعة')) {
+        parts.forEach(n => ensureRosterStudent(n));
+        const gl = readGroups(); const gid = 'g' + Date.now().toString(36);
+        gl.push({ id: gid, name: parts.slice(0, 2).join(' + ') + (parts.length > 2 ? ' …' : ''), members: parts, days: [], dayTimes: {} });
+        writeGroups(gl);
+        ov.remove(); refreshAllViews(); groupScheduleFlow(gid);
+      }
+      return;
+    }
     if (!selected.size) { showToast('اختر يومًا واحدًا على الأقل'); return; }
     const dayTimes = {};
     for (const d of DAYS.filter(x => selected.has(x))) {
@@ -5354,7 +5372,7 @@ function updateDoneToggle() {
   b.textContent = showDonePlan ? '🙈 إخفاء اللي سمّعوا' : '👁 اللي سمّعوا (' + n + ')';
 }
 
-/* ===== v109: إضافة طلاب التسميع تلقائيًا ===== */
+/* ===== v110: إضافة طلاب التسميع تلقائيًا ===== */
 function autoPlanKey() { return 'quran_platform_autoplan_removed_v1'; }
 function readAutoPlanRemoved() {
   try { const o = JSON.parse(safeStorageGet(autoPlanKey()) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
@@ -5401,7 +5419,7 @@ function autoPullPlanToday() {
   return added;
 }
 
-/* ===== v109: نظام المجموعات ===== */
+/* ===== v110: نظام المجموعات ===== */
 function groupsKey() { return 'quran_platform_groups_v1'; }
 function readGroups() {
   try { const a = JSON.parse(safeStorageGet(groupsKey()) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
@@ -5588,6 +5606,17 @@ async function createGroupFlow() {
   writeGroups(list);
   refreshAllViews();
   showToast('تم إنشاء المجموعة — حدّد موعدها من زر 📅');
+  return list[list.length - 1].id;
+}
+async function chooseGroupForSchedule() {
+  const groups = readGroups();
+  const buttons = groups.map(g => ({ label: '👥 ' + g.name + ' (' + g.members.length + ')', cls: 'secondary', value: g.id }));
+  buttons.push({ label: '＋ مجموعة جديدة', value: 'new' });
+  buttons.push({ label: 'إلغاء', cls: 'secondary', value: null });
+  const ch = await tbDialog({ title: 'موعد مجموعة', message: groups.length ? 'اختار المجموعة اللي هتحدد موعدها:' : 'لسه مفيش مجموعات — اعمل واحدة:', buttons, cancel: null });
+  if (!ch) return;
+  const gid = ch === 'new' ? await createGroupFlow() : ch;
+  if (gid) groupScheduleFlow(gid);
 }
 async function addGroupMembersFlow(gid) {
   const g = readGroups().find(x => x.id === gid);
@@ -7622,14 +7651,14 @@ initPinLock();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 /* ===== v105: إشعار التحديث + جولة المستخدم الجديد ===== */
-const TB_VER = 'v107';
-/* الجديد في هذه النسخة: يظهر سطره الأول في شريط التحديث، وكلها في بطاقة «الجديد» بعد التحديث. غيّرها مع كل نسخة */
+const TB_VER = 'v110';
+/* الجديد في هذه النسخة: يظهر سطره الأول في شريط التحديث، وكلها في بطاقة «الجديد» تظهر فورًا بعد التحديث. غيّر TB_VER و TB_NEWS مع كل نسخة (اكتب الفايدة، مش بس اسم الميزة) */
 const TB_NEWS = [
-  { t: 'أصوات للتطبيق', d: 'نغمات للحضور والغياب والتسميع والدفع والحذف والاسترجاع والتنقل، واحتفال عند إنهاء حصص اليوم. من زر الألوان فوق: تلقائي (مع الثيم) أو ناعم أو مرح أو صامت، وتحكم في مستوى الصوت. الصامت بيسكّت كمان تنبيه المواعيد والماء.' },
-  { t: 'هيدر أنحف وشريط سفلي عايم', d: 'الهيدر بقى أنحف بدون الآية، والشريط السفلي كبسولة عايمة وفي نصه زر سريع (حضور اليوم، غياب سريع، إضافة طالب، تسميع جديد). «المزيد» بقى في الهيدر، ونافذة الماء جوه «المزيد».' },
-  { t: 'ثيمات تصميم جاهزة', d: 'من زر الألوان فوق: ٨ تصاميم (إسلامي دافئ، بطاقات كبيرة، ألعاب، داكن فاخر، زمردي ليلي، رملي، عنابي، أخضر مصحف). الاختيار بيتحفظ، والألوان البسيطة القديمة لسه موجودة.' },
-  { t: 'أسئلة تجويد ومتون وأصوات للألعاب', d: 'في «النقاط والألعاب» قسم جديد «تجويد ومتون» (أحكام التجويد، أكمل المتن)، وأصوات للمؤقت وللفوز مع زر كتم.' },
-  { t: 'تأجيل الحصة بتاريخ ووقت', d: 'نافذة التأجيل بقى فيها التاريخ والوقت، والوقت الافتراضي هو وقت الحصة الأصلية.' }
+  { t: 'المجموعات 👥', d: 'تبويب «الطلاب» ← أول قسم «المجموعات» (وكمان زر «مجموعة طلاب» في نافذة إضافة طالب). اعمل مجموعة وضيف أو شيل طلاب في أي وقت، وحدّد موعدها مرة واحدة. فايدتها: كل طالب فيها له تسميعه وحضوره وغيابه، ومش هتكتب أسماءهم كل مرة.' },
+  { t: 'تنبيه تعارض المواعيد', d: 'لو ضفت طالب في وقت متداخل مع طالب تاني بيظهر تنبيه، وتقدر تضيفه معاه كمجموعة. فايدته: متحجزش حصتين في نفس الوقت من غير ما تاخد بالك.' },
+  { t: 'التسميع بقى أسرع', d: 'طلاب النهاردة بيتضافوا تلقائي، وزر «تحديد تسميع جديد» فيه بحث واختيار بلمسة (أو مجموعة كاملة). فايدته: من غير كتابة أسماء، حتى لو عندك ٥٠ طالب.' },
+  { t: 'اللي سمّع بيختفي', d: 'بعد تأكيد «سمّع» الطالب بيختفي من قايمة التسميع (فيه تراجع وزر «اللي سمّعوا»). فايدته: القايمة تفضل فيها اللي لسه ماسمّعش بس.' },
+  { t: 'رسائل التأكيد من غير لينك', d: 'كل رسائل التأكيد بقت جوه التطبيق من غير ما يظهر رابط الموقع. فايدته: شكل أنضف وأوضح.' }
 ];
 let tbUpdSnoozed = false;
 function tbShowUpdateBanner() {
@@ -7696,7 +7725,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       markSeen();
       show(TB_NEWS, 'تمام', () => {});
     }
-  }, 900));
+  }, 350));
 })();
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 
