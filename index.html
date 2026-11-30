@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v112
+  تِبيان (Tibyan) — الإصدار v114
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -2794,7 +2794,7 @@ function updateLiveDateAndTime() {
 }
 
 
-/* ===== v112: نوافذ داخلية بدل رسائل المتصفح (من غير ظهور رابط الموقع) ===== */
+/* ===== v114: نوافذ داخلية بدل رسائل المتصفح (من غير ظهور رابط الموقع) ===== */
 function tbDialog(o) {
   return new Promise(resolve => {
     const ov = document.createElement('div');
@@ -2847,7 +2847,7 @@ function tbPrompt(message, kind) {
   return tbDialog({ message, input: kind || 'text', cancel: null, buttons: [{ label: 'تأكيد', value: i => i.value }, { label: 'إلغاء', cls: 'secondary', value: null }] });
 }
 
-/* ===== v112: تعارض المواعيد ===== */
+/* ===== v114: تعارض المواعيد ===== */
 function timesOverlap(f1, t1, f2, t2) { return !!(f1 && t1 && f2 && t2) && f1 < t2 && f2 < t1; }
 function fmtSlot(f, t) { return (typeof formatTime12Ar === 'function' ? formatTime12Ar(f) + ' - ' + formatTime12Ar(t) : f + ' - ' + t); }
 
@@ -3005,12 +3005,12 @@ function pullStudentsFromAppt() {
     readRows('plan').filter(r => r[1] === todayISO).map(r => studentKey(r[0])).filter(Boolean)
   );
   let added = 0;
-  apptNames.forEach(name => {
+  tbBatch(() => apptNames.forEach(name => {
     if (!existing.has(studentKey(name))) {
       addRow('plan', [name, todayISO, 'أساسي', '', '', '', '', '', getStudentAbsenceCount(name), ''], false);
       added += 1;
     }
-  });
+  }));
   if (added > 0) {
     saveData('plan');
     showToast(`تمت إضافة ${added} طالب إلى تسميع اليوم`);
@@ -3035,7 +3035,15 @@ function saveData(kind) {
   refreshAllViews();
 }
 
+function tbBatch(fn) {
+  window.__tbBatch = (window.__tbBatch || 0) + 1;
+  try { fn(); } finally {
+    window.__tbBatch--;
+    if (!window.__tbBatch && window.__tbPending) { window.__tbPending = false; refreshAllViews(); }
+  }
+}
 function refreshAllViews() {
+  if (window.__tbBatch) { window.__tbPending = true; return; }
   renderWeeklyScheduleTable();
   renderDailySchedule();
   refreshStudentsDatalist();
@@ -3908,7 +3916,7 @@ function syncWeeklyScheduleForToday() {
     readRows('appt').map(r => studentKey(r[0])).filter(Boolean)
   );
   let added = 0;
-  matching.forEach(name => {
+  tbBatch(() => matching.forEach(name => {
     if (!existingNames.has(studentKey(name))) {
       const slotObj = getDaySlot(mapObj[studentKey(name)], todayDay);
       const slotTime = slotObj.from;
@@ -3919,7 +3927,7 @@ function syncWeeklyScheduleForToday() {
       addRow('appt', [name, '', 'حفظ عادي', todayDay, todayISO, slotTime, slotEnd, 'مؤكد', noteStr], false);
       added += 1;
     }
-  });
+  }));
   if (added > 0) {
     saveData('appt');
     showToast(`تم تحميل ${added} طالب من جدول يوم ${todayDay} إلى المواعيد`);
@@ -5375,7 +5383,7 @@ function updateDoneToggle() {
   b.textContent = showDonePlan ? '🙈 إخفاء اللي سمّعوا' : '👁 اللي سمّعوا (' + n + ')';
 }
 
-/* ===== v112: إضافة طلاب التسميع تلقائيًا ===== */
+/* ===== v114: إضافة طلاب التسميع تلقائيًا ===== */
 function autoPlanKey() { return 'quran_platform_autoplan_removed_v1'; }
 function readAutoPlanRemoved() {
   try { const o = JSON.parse(safeStorageGet(autoPlanKey()) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
@@ -5406,11 +5414,11 @@ function autoPullPlanToday() {
   const have = new Set(readRows('plan').filter(r => r[1] === today).map(r => studentKey(r[0])).filter(Boolean));
   const removed = new Set(readAutoPlanRemoved()[today] || []);
   let added = 0;
-  names.forEach((n, k) => {
+  tbBatch(() => names.forEach((n, k) => {
     if (have.has(k) || removed.has(k)) return;
     addRow('plan', [n, today, 'أساسي', '', '', '', '', '', getStudentAbsenceCount(n), ''], false);
     added++;
-  });
+  }));
   if (added) {
     [...getTable('plan').tBodies[0].rows].forEach(tr => {
       const c = getRowControls(tr);
@@ -5422,9 +5430,9 @@ function autoPullPlanToday() {
   return added;
 }
 
-/* ===== v112: نظام المجموعات ===== */
+/* ===== v114: نظام المجموعات ===== */
 function groupsKey() { return 'quran_platform_circles_v1'; }
-/* مجموعات الحلقة (v109-v112 كانت بتتخزن بالغلط في مفتاح مجموعات النقاط) — ننقلها لمفتاحها وندي النقاط مجموعاتها */
+/* مجموعات الحلقة (v109-v114 كانت بتتخزن بالغلط في مفتاح مجموعات النقاط) — ننقلها لمفتاحها وندي النقاط مجموعاتها */
 function migrateGroupsKey() {
   try {
     const old = JSON.parse(safeStorageGet('quran_platform_groups_v1') || '[]');
@@ -5603,7 +5611,7 @@ async function openAddPlanPicker() {
   const res = await pickStudents({ title: 'مين هيسمّع؟', pool, allowBlank: true, groupChips: readGroups() });
   if (!res) return;
   if (res.blank) { addRow('plan', [], true); return; }
-  res.names.forEach(n => { ensureRosterStudent(n); addRow('plan', [n, today, 'أساسي', '', '', '', '', '', getStudentAbsenceCount(n), ''], false); });
+  tbBatch(() => res.names.forEach(n => { ensureRosterStudent(n); addRow('plan', [n, today, 'أساسي', '', '', '', '', '', getStudentAbsenceCount(n), ''], false); }));
   [...getTable('plan').tBodies[0].rows].forEach(tr => { if (isBlankPlanRow(tr)) tr.remove(); });
   saveData('plan'); filterRows('plan');
   showToast('تمت إضافة ' + res.names.length + ' طالب');
@@ -5642,7 +5650,7 @@ async function addGroupMembersFlow(gid) {
   if (!res || !res.names.length) return;
   const list = readGroups();
   const gg = list.find(x => x.id === gid);
-  res.names.forEach(n => { ensureRosterStudent(n); gg.members.push(n); applyGroupScheduleToMember(gg, n); });
+  tbBatch(() => res.names.forEach(n => { ensureRosterStudent(n); gg.members.push(n); applyGroupScheduleToMember(gg, n); }));
   writeGroups(list);
   refreshAllViews();
   showToast('تمت إضافة ' + res.names.length + ' للمجموعة' + (gg.days.length ? ' بنفس موعدها' : ''));
@@ -5738,7 +5746,7 @@ async function groupScheduleFlow(gid) {
   const g2 = list2.find(x => x.id === gid);
   g2.days = res.days; g2.dayTimes = dayTimes;
   writeGroups(list2);
-  g2.members.forEach(m => applyGroupScheduleToMember(g2, m));
+  tbBatch(() => g2.members.forEach(m => applyGroupScheduleToMember(g2, m)));
   refreshAllViews();
   showToast('تم تطبيق موعد المجموعة على ' + g2.members.length + ' طالب');
 }
@@ -5763,7 +5771,7 @@ async function convertCombinedStudent(name) {
     writeWeeklyScheduleMap(wk);
   }
   const groups = readGroups(); groups.push(g); writeGroups(groups);
-  g.members.forEach(m => { if (g.days.length) applyGroupScheduleToMember(g, m); });
+  tbBatch(() => g.members.forEach(m => { if (g.days.length) applyGroupScheduleToMember(g, m); }));
   const today = getTodayISO();
   [['appt', 4, 7, ['تم', 'غائب']], ['plan', 1, 4, ['سمّع']]].forEach(([kind, di, si, doneVals]) => {
     const tb = getTable(kind).tBodies[0];
@@ -5772,7 +5780,7 @@ async function convertCombinedStudent(name) {
       if (normalizeStudentName(c[0]?.value) !== name) return;
       if ((c[di]?.value || '') < today || doneVals.includes(c[si]?.value)) return;
       const vals = c.map(x => x.value);
-      parts.forEach(pn => { const v = [...vals]; v[0] = pn; addRow(kind, v, false); });
+      tbBatch(() => parts.forEach(pn => { const v = [...vals]; v[0] = pn; addRow(kind, v, false); }));
       tr.remove();
     });
     saveData(kind);
@@ -6832,6 +6840,7 @@ function recordWaterDrink(iconEl) {
   }
 }
 
+const SND = { modeKey: 'tibyan_snd_mode', volKey: 'tibyan_snd_vol' };
 function initWaterReminder() {
   readWaterTodayData();
   if (!Number(safeStorageGet(WATER_STORAGE_KEY) || 0)) {
@@ -6922,7 +6931,7 @@ function initWaterReminder() {
     }
   });
 }
-initWaterReminder();
+try { initWaterReminder(); } catch (e) { console.error('water init', e); }
 setInterval(updateLiveDateAndTime, 1000);
 
 // ===== المصحف الميسر بالتجويد والحركات (114 سورة كاملة) =====
@@ -7679,9 +7688,12 @@ initPinLock();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 /* ===== v105: إشعار التحديث + جولة المستخدم الجديد ===== */
-const TB_VER = 'v112';
+const TB_VER = 'v114';
 /* الجديد في هذه النسخة: يظهر سطره الأول في شريط التحديث، وكلها في بطاقة «الجديد» تظهر فورًا بعد التحديث. غيّر TB_VER و TB_NEWS مع كل نسخة (اكتب الفايدة، مش بس اسم الميزة) */
 const TB_NEWS = [
+  { t: 'لعبة جديدة: ألقاب السور', d: 'تبويب «النقاط» ← الألعاب ← «ألقاب السور». أسئلة زي «أي سورة تُلقَّب بعروس القرآن؟» ومعلومات عن السور (أطولها وأقصرها وغيرها). فايدتها: الطلاب يتعلموا أسماء السور وألقابها بشكل ممتع، ومن غير إنترنت، وتقدر تمنح نقاط للفايز.' },
+  { t: 'إصلاح الوقوف بعد العصر', d: 'كان التطبيق بيقف وبيبطّل يتنقل لو اتفتح بعد الساعة ٤ العصر لأول مرة في اليوم (من تذكير الماء). اتصلح، والتنقل بقى شغال في أي وقت. فايدته: التطبيق مش هيهنّج عليك.' },
+  { t: 'أسرع مع المجموعات الكبيرة', d: 'تطبيق موعد على مجموعة كبيرة وإضافة طلاب التسميع بقى أسرع بكتير. فايدته: ٥٠ طالب في ثواني بدل ما التطبيق يبان واقف.' },
   { t: 'إصلاح مهم', d: 'مجموعات الحلقة كانت بتتخزن في نفس مكان مجموعات النقاط وبتتلخبط معاها. دلوقتي كل واحدة في مكانها ومجموعاتك اتنقلت تلقائي. فايدته: النقاط والمجموعات ما يأثروش على بعض.' },
   { t: 'تظبيط ظهور التسميع', d: 'اللي سمّع النهاردة بس هو اللي بيختفي من القايمة (وبيرجع من زر «اللي سمّعوا»)، وسجلات الأيام اللي فاتت ظاهرة زي الأول. فايدته: مفيش سجل يبان كأنه اتمسح، وبياناتك كلها محفوظة.' },
   { t: 'المجموعات 👥', d: 'تبويب «الطلاب» ← أول قسم «المجموعات» (وكمان زر «مجموعة طلاب» في نافذة إضافة طالب). اعمل مجموعة وضيف أو شيل طلاب في أي وقت، وحدّد موعدها مرة واحدة. فايدتها: كل طالب فيها له تسميعه وحضوره وغيابه، ومش هتكتب أسماءهم كل مرة.' },
@@ -8780,6 +8792,37 @@ function gmMakeQuiz() {
   }
   return qs;
 }
+/* ألقاب السور: [اسم السورة، لقبها أو اسمها الآخر] — ألقاب مشهورة عند أهل العلم */
+const LN_ITEMS = [
+  ['الرحمن', 'عروس القرآن'], ['يس', 'قلب القرآن'], ['البقرة', 'سنام القرآن'],
+  ['الفاتحة', 'أم الكتاب'], ['الملك', 'المانعة (المنجية)'], ['التوبة', 'الفاضحة'],
+  ['الأنفال', 'سورة بدر'], ['الإسراء', 'بني إسرائيل'], ['غافر', 'سورة المؤمن'],
+  ['فصلت', 'حم السجدة'], ['محمد', 'سورة القتال'], ['الإنسان', 'سورة الدهر'],
+  ['القلم', 'سورة ن'], ['المسد', 'سورة اللهب'], ['الطلاق', 'النساء القصرى'],
+  ['المائدة', 'سورة العقود'], ['الزمر', 'سورة الغرف'], ['الجاثية', 'سورة الشريعة'],
+  ['الحشر', 'سورة بني النضير'], ['الإخلاص', 'سورة التوحيد']
+];
+/* أسئلة معلومات عن السور: [السؤال، اسم السورة الصحيح] */
+const LN_FACTS = [
+  ['أطول سورة في القرآن؟', 'البقرة'], ['أقصر سورة في القرآن؟', 'الكوثر'],
+  ['السورة الوحيدة التي لا تبدأ بالبسملة؟', 'التوبة'], ['السورة التي فيها آية الكرسي؟', 'البقرة'],
+  ['السورة التي يُستحب قراءتها يوم الجمعة؟', 'الكهف'], ['السورة التي تعدل ثلث القرآن؟', 'الإخلاص'],
+  ['السورة التي نزلت أول آياتها أول ما نزل من القرآن؟', 'العلق'],
+  ['آخر سورة نزلت كاملة؟', 'النصر'], ['السورة التي وردت فيها البسملة مرتين (واحدة في أولها وواحدة في آية)؟', 'النمل'],
+  ['السورتان اللتان تسميان «الزهراوين»: البقرة و…؟', 'آل عمران'],
+  ['المعوّذتان هما الفلق و…؟', 'الناس'], ['السورة التي سمّاها الله «أحسن القصص»؟', 'يوسف']
+];
+function gmMakeLaqab() {
+  const S = ALL_114_SURAHS.map(x => x[1]), has = new Set(S);
+  const items = gmShuffle(LN_ITEMS.filter(x => has.has(x[0])));
+  const facts = gmShuffle(LN_FACTS.filter(x => has.has(x[1])));
+  const fwd = it => ({ q: it[1].startsWith('سورة ') ? 'أي سورة تُسمّى أيضًا «' + it[1] + '»؟' : 'أي سورة تُلقَّب بـ«' + it[1] + '»؟', a: it[0], o: gmPickDistinct(S.filter(n => n !== it[0]), it[0], 4) });
+  const rev = it => ({ q: 'ما اللقب أو الاسم الآخر لسورة «' + it[0] + '»؟', a: it[1], o: gmPickDistinct(LN_ITEMS.filter(x => x[0] !== it[0]).map(x => x[1]), it[1], 4) });
+  const f = facts[0];
+  const qs = [fwd(items[0]), fwd(items[1]), fwd(items[2]), rev(items[3]),
+    { q: f[0], a: f[1], o: gmPickDistinct(S.filter(n => n !== f[1] && !f[0].includes(n)), f[1], 4) }];
+  return gmShuffle(qs);
+}
 function gmStuBar(stu) {
   const list = [...stu.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   if (!stu.has(pxG.stu) && list.length) pxG.stu = list[0].key;
@@ -8794,6 +8837,7 @@ function pxGamesView(stu) {
   const m = pxG.mode;
   if (m === 'hub') {
     return '<div class="gm-hub"><div class="px-lbl" style="grid-column:1/-1;margin:0">اختبار بالآيات</div><p class="px-note" style="grid-column:1/-1;margin:0 0 4px">اختار اللعبة، وبعدها حدّد «نطاق الاختبار»: قصار السور، أو جزء، أو سورة (ومن آية لآية)، أو ربع. أول مرة لنطاق جديد بتحتاج إنترنت، وبعدها بيشتغل بدونه.</p><button type="button" class="gm-tile" data-gm="vc">' + gmIcons.quiz + '<b>أكمل الآية</b><span>اختر الكلمة الناقصة في آخر الآية</span></button><button type="button" class="gm-tile" data-gm="vs">' + gmIcons.ord + '<b>من أي سورة؟</b><span>تعرّف على السورة من آيتها</span></button><button type="button" class="gm-tile wide" data-gm="vo">' + gmIcons.scr + '<b>رتّب كلمات الآية</b><span>ركّب الآية من كلماتها المبعثرة</span></button><div class="px-lbl" style="grid-column:1/-1;margin:0">تجويد ومتون</div><button type="button" class="gm-tile" data-gm="tj">' + gmIcons.quiz + '<b>أحكام التجويد</b><span>كلمة وتقول حكمها + أسئلة تعريفية</span></button><button type="button" class="gm-tile" data-gm="mt">' + gmIcons.ord + '<b>أكمل المتن</b><span>من تحفة الأطفال والجزرية</span></button><div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب أخرى</div><button type="button" class="gm-tile" data-gm="quiz">' + gmIcons.quiz + '<b>سؤال وجواب</b><span>٥ أسئلة عن ترتيب السور وعدد آياتها</span></button>' +
+      '<button type="button" class="gm-tile" data-gm="ln">' + gmIcons.quiz + '<b>ألقاب السور</b><span>مين «عروس القرآن»؟ أسئلة عن أسماء السور وألقابها</span></button>' +
       '<button type="button" class="gm-tile" data-gm="mem">' + gmIcons.mem + '<b>لعبة الذاكرة</b><span>طابق اسم السورة برقمها</span></button>' +
       '<button type="button" class="gm-tile" data-gm="ord">' + gmIcons.ord + '<b>رتّب السور</b><span>رتّب ٤ سور حسب ترتيبها في المصحف</span></button>' +
       '<button type="button" class="gm-tile" data-gm="hl">' + gmIcons.hl + '<b>أيهما أكثر آيات؟</b><span>سلسلة صح متتالية، ٥ تكسب</span></button>' +
@@ -8869,6 +8913,10 @@ function pxGamesView(stu) {
 }
 function gmStart(mode) {
   pxG.mode = mode;
+  if (mode === 'ln') {
+    pxG.quiz = { qs: gmMakeLaqab(), i: 0, score: 0, pick: null, again: 'ln', why: 'ألقاب السور' };
+    pxG.mode = 'quiz'; renderPoints(); return;
+  }
   if (mode === 'quiz') pxG.quiz = { qs: gmMakeQuiz(), i: 0, score: 0, pick: null };
   if (mode === 'mem') {
     const pool = gmShuffle(ALL_114_SURAHS.filter(x => x[0] > 78 || x[0] === 1 || x[0] === 36 || x[0] === 55 || x[0] === 67)).slice(0, 6);
@@ -9227,7 +9275,7 @@ function renderPoints() {
 })();
 
 /* ===== إعداد الألعاب: اللاعب الأول والتايمر ===== */
-const GM_SETUP = ['quiz', 'vc', 'vs', 'vo', 'hl', 'tj', 'mt'];
+const GM_SETUP = ['quiz', 'vc', 'vs', 'vo', 'hl', 'tj', 'mt', 'ln'];
 let gmTm = { key: '', id: 0 };
 function gmGo(m) {
   if (GM_SETUP.includes(m) && !pxG.cfgOk) { pxG.pending = m; pxG.mode = 'setup'; renderPoints(); return; }
@@ -9560,7 +9608,6 @@ function gmDuelRes(ok) {
 
 /* ===== v107: أصوات التطبيق (WebAudio مولَّدة، بدون ملفات، أوفلاين) =====
    الشكل: ناعم / مرح / صامت، ومستوى الصوت. الإعدادات في نافذة الألوان. */
-const SND = { modeKey: 'tibyan_snd_mode', volKey: 'tibyan_snd_vol' };
 function sndMode() { const m = safeStorageGet(SND.modeKey); return m === 'fun' || m === 'off' || m === 'soft' ? m : 'auto'; }
 function sndEff() {
   const m = sndMode(); if (m !== 'auto') return m;
