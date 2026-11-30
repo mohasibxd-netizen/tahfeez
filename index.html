@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v107
+  تِبيان (Tibyan) — الإصدار v108
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -2131,6 +2131,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
     <div class="toolbar">
       <button type="button" id="btnAddPlan">＋ تحديد تسميع جديد</button>
       <button type="button" class="secondary" id="btnPullStudents">📥 سحب الطلاب من المواعيد</button>
+      <button type="button" class="secondary" id="btnToggleDonePlan">👁 اللي سمّعوا (0)</button>
       <button type="button" class="secondary active-filter" data-qf="plan:all" data-filter-kind="plan" data-filter-val="all">الكل</button>
       <button type="button" class="secondary" data-qf="plan:أساسي" data-filter-kind="plan" data-filter-val="أساسي">أساسي</button>
       <button type="button" class="secondary" data-qf="plan:ماضي قريب" data-filter-kind="plan" data-filter-val="ماضي قريب">ماضي قريب</button>
@@ -2790,6 +2791,135 @@ function updateLiveDateAndTime() {
   }
 }
 
+
+/* ===== v108: نوافذ داخلية بدل رسائل المتصفح (من غير ظهور رابط الموقع) ===== */
+function tbDialog(o) {
+  return new Promise(resolve => {
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+    const card = document.createElement('div');
+    card.className = 'modal-card';
+    card.dir = 'rtl';
+    card.style.cssText = 'background:var(--surface);color:var(--text);width:100%;max-width:400px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto';
+    if (o.title) { const h = document.createElement('h3'); h.textContent = o.title; h.style.margin = '0'; card.appendChild(h); }
+    if (o.message) { const m = document.createElement('div'); m.textContent = o.message; m.style.cssText = 'white-space:pre-line;line-height:1.8;font-weight:700'; card.appendChild(m); }
+    let inp = null;
+    if (o.input) {
+      inp = document.createElement('input');
+      inp.type = o.input === 'pin' ? 'password' : 'text';
+      if (o.input === 'pin') inp.inputMode = 'numeric';
+      card.appendChild(inp);
+    }
+    (o.nodes || []).forEach(n => card.appendChild(n));
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
+    const cancelVal = ('cancel' in o) ? o.cancel : null;
+    const done = v => { ov.remove(); document.removeEventListener('keydown', onKey, true); resolve(v); };
+    const onKey = e => {
+      if (e.key === 'Escape') { e.preventDefault(); done(cancelVal); }
+      else if (e.key === 'Enter' && inp && document.activeElement === inp) { e.preventDefault(); done(inp.value); }
+    };
+    const btnEls = [];
+    (o.buttons || []).forEach(b => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = b.label;
+      if (b.cls) btn.className = b.cls;
+      btn.addEventListener('click', () => { const v = typeof b.value === 'function' ? b.value(inp) : b.value; if (v === undefined) return; done(v); });
+      row.appendChild(btn);
+      btnEls.push(btn);
+    });
+    card.appendChild(row);
+    ov.addEventListener('click', e => { if (e.target === ov) done(cancelVal); });
+    document.addEventListener('keydown', onKey, true);
+    ov.appendChild(card);
+    document.body.appendChild(ov);
+    if (inp) inp.focus();
+    if (o.onReady) o.onReady(btnEls, card, inp);
+  });
+}
+function tbConfirm(message, okLabel) {
+  return tbDialog({ message, cancel: false, buttons: [{ label: okLabel || 'تأكيد', value: true }, { label: 'إلغاء', cls: 'secondary', value: false }] });
+}
+function tbPrompt(message, kind) {
+  return tbDialog({ message, input: kind || 'text', cancel: null, buttons: [{ label: 'تأكيد', value: i => i.value }, { label: 'إلغاء', cls: 'secondary', value: null }] });
+}
+
+/* ===== v108: تعارض المواعيد ===== */
+function timesOverlap(f1, t1, f2, t2) { return !!(f1 && t1 && f2 && t2) && f1 < t2 && f2 < t1; }
+function fmtSlot(f, t) { return (typeof formatTime12Ar === 'function' ? formatTime12Ar(f) + ' - ' + formatTime12Ar(t) : f + ' - ' + t); }
+
+function findWeeklyConflicts(name, dayTimes) {
+  const mapObj = readWeeklyScheduleMap();
+  const me = studentKey(name);
+  const res = [];
+  Object.keys(mapObj).forEach(k => {
+    const it = mapObj[k];
+    if (!it || k === me || !Array.isArray(it.days) || !normalizeStudentName(it.name)) return;
+    Object.keys(dayTimes).forEach(d => {
+      if (!it.days.includes(d)) return;
+      const sl = getDaySlot(it, d);
+      if (!timesOverlap(dayTimes[d].from, dayTimes[d].to, sl.from, sl.to)) return;
+      const g = it.groups && it.groups[d];
+      const same = sl.from === dayTimes[d].from && sl.to === dayTimes[d].to;
+      if (g && same && mapObj[me] && mapObj[me].groups && mapObj[me].groups[d] === g) return;
+      res.push({ day: d, key: k, name: normalizeStudentName(it.name), from: sl.from, to: sl.to });
+    });
+  });
+  return res;
+}
+
+async function askConflict(lines, canGroup) {
+  const buttons = [];
+  if (canGroup) buttons.push({ label: '👥 أضيفه معه كمجموعة', value: 'group' });
+  buttons.push({ label: 'احفظ رغم التعارض', cls: 'secondary', value: 'keep' });
+  buttons.push({ label: 'تعديل الوقت', cls: 'secondary', value: 'edit' });
+  return tbDialog({ title: '⚠️ فيه تعارض في المواعيد', message: lines.join('\n'), cancel: 'edit', buttons });
+}
+
+let apptConflictTimer = null;
+const apptConflictAsked = new Set();
+function scheduleApptConflictCheck(tr) {
+  clearTimeout(apptConflictTimer);
+  apptConflictTimer = setTimeout(() => checkApptConflict(tr), 900);
+}
+async function checkApptConflict(tr) {
+  if (!tr || !tr.isConnected) return;
+  const c = getRowControls(tr);
+  const name = normalizeStudentName(c[0]?.value), date = c[4]?.value, f = c[5]?.value, t = c[6]?.value, st = c[7]?.value;
+  const inactive = ['ملغي', 'مؤجّل', 'غائب', 'تم'];
+  if (!name || !date || !f || !t || t <= f || inactive.includes(st)) return;
+  const hits = [];
+  [...getTable('appt').tBodies[0].rows].forEach(o => {
+    if (o === tr) return;
+    const oc = getRowControls(o);
+    const on = normalizeStudentName(oc[0]?.value);
+    if (!on || studentKey(on) === studentKey(name) || oc[4]?.value !== date || inactive.includes(oc[7]?.value)) return;
+    if (!timesOverlap(f, t, oc[5]?.value, oc[6]?.value)) return;
+    const grouped = (c[8]?.value || '').includes('👥') && (oc[8]?.value || '').includes('👥') && oc[5].value === f && oc[6].value === t;
+    if (grouped) return;
+    hits.push({ row: o, name: on, from: oc[5].value, to: oc[6].value });
+  });
+  if (!hits.length) return;
+  const sig = [name, date, f, t, hits.map(h => h.name).join(',')].join('|');
+  if (apptConflictAsked.has(sig)) return;
+  apptConflictAsked.add(sig);
+  const lines = ['«' + name + '» (' + fmtSlot(f, t) + ') بيتعارض مع:'].concat(hits.map(h => '• «' + h.name + '» (' + fmtSlot(h.from, h.to) + ')'));
+  const choice = await askConflict(lines, true);
+  if (choice === 'group') {
+    const h0 = hits[0];
+    c[5].value = h0.from; c[6].value = h0.to;
+    const tag = '👥 مجموعة مع ' + h0.name;
+    c[8].value = ((c[8].value || '').replace(/👥[^|]*$/, '').trim() + ' ' + tag).trim();
+    const oc = getRowControls(h0.row);
+    if (!(oc[8].value || '').includes('👥')) oc[8].value = ((oc[8].value || '') + ' 👥 مجموعة مع ' + name).trim();
+    saveData('appt'); filterRows('appt');
+    showToast('تمت إضافته مع «' + h0.name + '» كمجموعة');
+  } else if (choice === 'edit') {
+    c[5].focus();
+  }
+}
+
 function showToast(msg) {
   const el = document.getElementById('toast');
   if (!el) return;
@@ -2868,11 +2998,11 @@ function pullStudentsFromAppt() {
     showToast('سجّل اسم طالب في المواعيد أولًا');
     return;
   }
+  const todayISO = getTodayISO();
   const existing = new Set(
-    readRows('plan').map(r => studentKey(r[0])).filter(Boolean)
+    readRows('plan').filter(r => r[1] === todayISO).map(r => studentKey(r[0])).filter(Boolean)
   );
   let added = 0;
-  const todayISO = getTodayISO();
   apptNames.forEach(name => {
     if (!existing.has(studentKey(name))) {
       addRow('plan', [name, todayISO, 'أساسي', '', '', '', '', '', getStudentAbsenceCount(name), ''], false);
@@ -3060,8 +3190,10 @@ function addRow(kind, values = [], focusFirst = false) {
           absInp.value = String(getStudentAbsenceCount(ctrl.value));
         }
       }
+      if (kind === 'plan' && idx === 4) tr.dataset.keepOpen = '1';
       saveData(kind);
       filterRows(kind);
+      if (kind === 'appt' && idx >= 3 && idx <= 7) scheduleApptConflictCheck(tr);
     };
 
     ctrl.addEventListener('change', () => { clearTimeout(ctrl._t); handleChange(); });
@@ -3105,10 +3237,18 @@ function addRow(kind, values = [], focusFirst = false) {
         controls[missing[0]].focus();
         return;
       }
+      const prevState = controls[4] ? controls[4].value : '';
       if (controls[4]) controls[4].value = 'سمّع';
+      delete tr.dataset.keepOpen;
       saveData('plan');
       filterRows('plan');
-      showToast(`تم تأكيد تسميع «${studentName}»`);
+      showToast(`تم تأكيد تسميع «${studentName}» واختفى من القائمة`);
+      showActionPill('↩ تراجع عن تأكيد «' + studentName + '»', () => {
+        if (controls[4]) controls[4].value = prevState;
+        tr.dataset.keepOpen = '1';
+        saveData('plan'); filterRows('plan');
+        showToast('رجع التسميع للقائمة');
+      });
     }
   });
 
@@ -3117,9 +3257,10 @@ function addRow(kind, values = [], focusFirst = false) {
   delBtn.className = 'danger';
   delBtn.textContent = 'حذف';
 
-  delBtn.addEventListener('click', () => {
+  delBtn.addEventListener('click', async () => {
     const nm = normalizeStudentName(getRowControls(tr)[0]?.value);
-    if (nm && !confirm('حذف سجل «' + nm + '»؟ يمكنك التراجع بعدها لمدة 8 ثوانٍ.')) return;
+    if (nm && !(await tbConfirm('حذف سجل «' + nm + '»؟ يمكنك التراجع بعدها لمدة 8 ثوانٍ.', 'حذف'))) return;
+    if (kind === 'plan' && nm) markAutoPlanRemoved(nm, getRowControls(tr)[1]?.value);
     const vals = getRowControls(tr).map(c => c.value);
     tr.remove();
     let cascade = null;
@@ -3444,6 +3585,22 @@ function setStudentDayTime(studentName, day, field, val) {
   mapObj[key] = { ...cur, name: clean, dayTimes, confirmed: false };
   writeWeeklyScheduleMap(mapObj);
   renderWeeklyScheduleTable();
+  const cur2 = dayTimes[day];
+  if (cur2 && cur2.from && cur2.to && cur2.to > cur2.from) {
+    const cf = findWeeklyConflicts(clean, { [day]: cur2 });
+    if (cf.length) {
+      askConflict(['«' + clean + '» يوم ' + day + ' بيتعارض مع:'].concat(cf.map(c => '• «' + c.name + '» (' + fmtSlot(c.from, c.to) + ')')), true).then(ch => {
+        if (ch !== 'group') return;
+        const m2 = readWeeklyScheduleMap();
+        const gid = ((m2[cf[0].key] || {}).groups || {})[day] || ('g' + Date.now().toString(36));
+        m2[key].dayTimes[day] = { from: cf[0].from, to: cf[0].to };
+        m2[key].groups = { ...(m2[key].groups || {}), [day]: gid };
+        m2[cf[0].key].groups = { ...(m2[cf[0].key].groups || {}), [day]: gid };
+        writeWeeklyScheduleMap(m2); renderWeeklyScheduleTable();
+        showToast('تمت إضافته مع «' + cf[0].name + '» كمجموعة');
+      });
+    }
+  }
 }
 
 function describeStudentSchedule(item) {
@@ -3547,10 +3704,10 @@ function restoreStudentSchedule(backup) {
   saveData('appt');
 }
 
-function removeStudentWeeklyRow(studentName) {
+async function removeStudentWeeklyRow(studentName) {
   const clean = normalizeStudentName(studentName);
   if (!clean) return;
-  if (!confirm('إزالة «' + clean + '» من جدول الأيام والمواعيد القادمة؟ سجل الحضور والتسميع القديم يفضل محفوظ.')) return;
+  if (!(await tbConfirm('إزالة «' + clean + '» من جدول الأيام والمواعيد القادمة؟ سجل الحضور والتسميع القديم يفضل محفوظ.', 'إزالة'))) return;
   const backup = purgeStudentSchedule(clean, true);
   const trashId = addToTrash('student', clean, backup);
   saveData('appt');
@@ -3662,7 +3819,7 @@ function openAddStudentDialog() {
   const close = () => ov.remove();
   cancel.addEventListener('click', close);
   ov.addEventListener('click', e => { if (e.target === ov) close(); });
-  save.addEventListener('click', () => {
+  save.addEventListener('click', async () => {
     const clean = normalizeStudentName(nameInp.value);
     if (!clean) { showToast('اكتب اسم الطالب أولًا'); nameInp.focus(); return; }
     if (!selected.size) { showToast('اختر يومًا واحدًا على الأقل'); return; }
@@ -3674,12 +3831,32 @@ function openAddStudentDialog() {
       dayTimes[d] = { from: f, to: t };
     }
     const firstDay = DAYS.find(x => selected.has(x));
+    const conflicts = findWeeklyConflicts(clean, dayTimes);
+    const newGroups = {};
+    const otherGroups = {};
+    if (conflicts.length) {
+      const lines = ['«' + clean + '» بيتعارض مع:'].concat(conflicts.map(c => '• يوم ' + c.day + ': «' + c.name + '» (' + fmtSlot(c.from, c.to) + ')'));
+      const choice = await askConflict(lines, true);
+      if (choice === 'edit') return;
+      if (choice === 'group') {
+        const done = {};
+        conflicts.forEach(c => {
+          if (done[c.day]) return;
+          done[c.day] = true;
+          const gid = (readWeeklyScheduleMap()[c.key]?.groups || {})[c.day] || ('g' + Date.now().toString(36) + c.day.length);
+          dayTimes[c.day] = { from: c.from, to: c.to };
+          newGroups[c.day] = gid;
+          (otherGroups[c.key] = otherGroups[c.key] || {})[c.day] = gid;
+        });
+      }
+    }
     unhideRosterStudent(clean);
     if (startInp.value) setStudentSubscriptionDetails(clean, { startDate: startInp.value }, true);
     const mapObj = readWeeklyScheduleMap();
     const key = studentKey(clean);
     const cur = mapObj[key] || {};
-    mapObj[key] = { ...cur, name: clean, days: DAYS.filter(d => selected.has(d)), time: dayTimes[firstDay].from, endTime: dayTimes[firstDay].to, dayTimes, confirmed: false };
+    mapObj[key] = { ...cur, name: clean, days: DAYS.filter(d => selected.has(d)), time: dayTimes[firstDay].from, endTime: dayTimes[firstDay].to, dayTimes, groups: { ...(cur.groups || {}), ...newGroups }, confirmed: false };
+    Object.keys(otherGroups).forEach(k => { if (mapObj[k]) mapObj[k].groups = { ...(mapObj[k].groups || {}), ...otherGroups[k] }; });
     writeWeeklyScheduleMap(mapObj);
     confirmStudentWeeklySlot(clean, dayTimes[firstDay].from, dayTimes[firstDay].to);
     close();
@@ -4391,8 +4568,8 @@ function renderTrash() {
     rb.addEventListener('click', () => restoreTrashItem(it.id));
     const db = document.createElement('button');
     db.type = 'button'; db.className = 'danger'; db.textContent = 'حذف نهائي';
-    db.addEventListener('click', () => {
-      if (!confirm('حذف «' + it.label + '» نهائيًا؟ مش هتقدر ترجعه بعد كده.')) return;
+    db.addEventListener('click', async () => {
+      if (!(await tbConfirm('حذف «' + it.label + '» نهائيًا؟ مش هتقدر ترجعه بعد كده.', 'حذف نهائي'))) return;
       dropTrash(it.id); renderTrash(); showToast('تم الحذف نهائيًا');
     });
     act.appendChild(rb); act.appendChild(db);
@@ -4418,14 +4595,14 @@ function restoreStudentFromBackup(b) {
   if ((b.apptRows || []).length) saveData('appt');
 }
 
-function restoreTrashItem(id) {
+async function restoreTrashItem(id) {
   const it = readTrash().find(x => x.id === id);
   if (!it) return;
   const pl = it.payload || {};
   if (it.type === 'student') {
     const key = studentKey(pl.name);
     const exists = readRosterStudents().some(x => studentKey(x.name) === key) && !readHiddenRosterNames().includes(key);
-    if (exists && !confirm('فيه طالب بنفس الاسم حاليًا. استبداله ببيانات المحذوف؟')) return;
+    if (exists && !(await tbConfirm('فيه طالب بنفس الاسم حاليًا. استبداله ببيانات المحذوف؟', 'استبدال'))) return;
     restoreStudentFromBackup(pl);
   } else if (it.type === 'absence') {
     const log = readAbsenceLog();
@@ -4441,10 +4618,10 @@ function restoreTrashItem(id) {
   showToast('تم استرجاع «' + it.label + '»');
 }
 
-function emptyTrash() {
+async function emptyTrash() {
   const n = readTrash().length;
   if (!n) { showToast('سجل المحذوفات فاضي'); return; }
-  if (!confirm('مسح كل المحذوفات (' + n + ') نهائيًا؟ مش هتقدر ترجعهم.')) return;
+  if (!(await tbConfirm('مسح كل المحذوفات (' + n + ') نهائيًا؟ مش هتقدر ترجعهم.', 'مسح الكل'))) return;
   writeTrash([]); renderTrash(); showToast('تم تفريغ المحذوفات');
 }
 
@@ -5163,6 +5340,141 @@ function filterByQuick(kind, value) {
   else filterRows(kind);
 }
 
+let showDonePlan = false;
+function updateDoneToggle() {
+  const b = document.getElementById('btnToggleDonePlan');
+  if (!b) return;
+  const n = [...getTable('plan').tBodies[0].rows].filter(tr => getRowControls(tr)[4]?.value === 'سمّع').length;
+  b.textContent = showDonePlan ? '🙈 إخفاء اللي سمّعوا' : '👁 اللي سمّعوا (' + n + ')';
+}
+
+/* ===== v108: إضافة طلاب التسميع تلقائيًا ===== */
+function autoPlanKey() { return 'quran_platform_autoplan_removed_v1'; }
+function readAutoPlanRemoved() {
+  try { const o = JSON.parse(safeStorageGet(autoPlanKey()) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
+}
+function markAutoPlanRemoved(name, date) {
+  const d = date || getTodayISO();
+  const o = readAutoPlanRemoved();
+  const out = {}; out[d] = o[d] || [];
+  const k = studentKey(name);
+  if (!out[d].includes(k)) out[d].push(k);
+  safeStorageSet(autoPlanKey(), JSON.stringify(out));
+}
+function autoPullPlanToday() {
+  const today = getTodayISO();
+  const todayDay = getArabicDayName(today);
+  const inactive = ['ملغي', 'مؤجّل', 'غائب'];
+  const names = new Map();
+  readRows('appt').forEach(r => {
+    const n = normalizeStudentName(r[0]);
+    if (n && r[4] === today && !inactive.includes(r[7])) names.set(studentKey(n), n);
+  });
+  const wk = readWeeklyScheduleMap();
+  Object.values(wk).forEach(it => {
+    const n = it && normalizeStudentName(it.name);
+    if (n && Array.isArray(it.days) && it.days.includes(todayDay)) names.set(studentKey(n), n);
+  });
+  if (!names.size) return 0;
+  const have = new Set(readRows('plan').filter(r => r[1] === today).map(r => studentKey(r[0])).filter(Boolean));
+  const removed = new Set(readAutoPlanRemoved()[today] || []);
+  let added = 0;
+  names.forEach((n, k) => {
+    if (have.has(k) || removed.has(k)) return;
+    addRow('plan', [n, today, 'أساسي', '', '', '', '', '', getStudentAbsenceCount(n), ''], false);
+    added++;
+  });
+  if (added) {
+    [...getTable('plan').tBodies[0].rows].forEach(tr => {
+      const c = getRowControls(tr);
+      if (!normalizeStudentName(c[0]?.value) && !c[3]?.value) tr.remove();
+    });
+    saveData('plan');
+    filterRows('plan');
+  }
+  return added;
+}
+
+async function openAddPlanPicker() {
+  const today = getTodayISO();
+  const have = new Set(readRows('plan').filter(r => r[1] === today).map(r => studentKey(r[0])).filter(Boolean));
+  const names = [...new Set([...document.querySelectorAll('#studentsList option')].map(o => o.value).filter(Boolean))]
+    .filter(n => !have.has(studentKey(n)));
+  if (!names.length) { addRow('plan', [], true); return; }
+
+  const picked = new Set();
+  const search = document.createElement('input');
+  search.type = 'search';
+  search.placeholder = '🔍 ابحث باسم الطالب...';
+  const hint = document.createElement('div');
+  hint.style.cssText = 'color:var(--muted);font-size:13px;min-height:18px';
+  const box = document.createElement('div');
+  box.style.cssText = 'display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto';
+  let addBtn = null;
+
+  const refreshBtn = () => {
+    if (!addBtn) return;
+    addBtn.textContent = picked.size ? 'إضافة (' + picked.size + ')' : 'إضافة';
+    addBtn.disabled = !picked.size;
+    addBtn.style.opacity = picked.size ? '1' : '.5';
+    hint.textContent = picked.size ? 'المختارين: ' + [...picked].join('، ') : 'اضغط على اسم الطالب لاختياره';
+  };
+  const render = () => {
+    const q = studentKey(search.value);
+    box.innerHTML = '';
+    const list = names.filter(n => !q || studentKey(n).includes(q));
+    list.forEach(n => {
+      const on = picked.has(n);
+      const r = document.createElement('button');
+      r.type = 'button';
+      r.className = on ? '' : 'secondary';
+      r.style.cssText = 'display:flex;justify-content:space-between;align-items:center;text-align:right;width:100%;padding:12px 14px';
+      const t = document.createElement('span'); t.textContent = n;
+      const m = document.createElement('span'); m.textContent = on ? '✓' : '';
+      r.appendChild(t); r.appendChild(m);
+      r.addEventListener('click', () => { if (picked.has(n)) picked.delete(n); else picked.add(n); render(); });
+      box.appendChild(r);
+    });
+    const typed = normalizeStudentName(search.value);
+    if (typed && !list.length) {
+      const r = document.createElement('button');
+      r.type = 'button'; r.className = 'secondary';
+      r.style.cssText = 'text-align:right;width:100%;padding:12px 14px';
+      r.textContent = '＋ إضافة «' + typed + '» كاسم جديد';
+      r.addEventListener('click', () => { names.unshift(typed); picked.add(typed); search.value = ''; render(); });
+      box.appendChild(r);
+    } else if (!list.length) {
+      const e = document.createElement('div'); e.textContent = 'مفيش نتيجة'; e.style.color = 'var(--muted)'; box.appendChild(e);
+    }
+    refreshBtn();
+  };
+  search.addEventListener('input', render);
+  search.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const q = studentKey(search.value);
+    const list = names.filter(n => !q || studentKey(n).includes(q));
+    if (list.length === 1) { picked.add(list[0]); search.value = ''; render(); }
+  });
+
+  const res = await tbDialog({
+    title: 'مين هيسمّع؟',
+    nodes: [search, hint, box], cancel: null,
+    onReady: (btns) => { addBtn = btns[0]; render(); setTimeout(() => search.focus(), 50); },
+    buttons: [
+      { label: 'إضافة', value: () => picked.size ? { names: [...picked] } : undefined },
+      { label: 'صف فاضي', cls: 'secondary', value: () => ({ names: [], blank: true }) },
+      { label: 'إلغاء', cls: 'secondary', value: null }
+    ]
+  });
+  if (!res) return;
+  if (res.blank) { addRow('plan', [], true); return; }
+  res.names.forEach(n => addRow('plan', [n, today, 'أساسي', '', '', '', '', '', getStudentAbsenceCount(n), ''], false));
+  [...getTable('plan').tBodies[0].rows].forEach(tr => { const c = getRowControls(tr); if (!normalizeStudentName(c[0]?.value) && !c[3]?.value) tr.remove(); });
+  saveData('plan'); filterRows('plan');
+  showToast('تمت إضافة ' + res.names.length + ' طالب');
+}
+
 function filterRows(kind) {
   const searchInp = document.getElementById(kind === 'appt' ? 'searchAppt' : 'searchPlan');
   const q = (searchInp?.value || '').trim().toLowerCase();
@@ -5184,10 +5496,12 @@ function filterRows(kind) {
       }
     }
     const okSearch = !q || rowSearchText(tr).includes(q);
-    tr.style.display = (okQuick && okSearch) ? '' : 'none';
+    const hideDone = kind === 'plan' && !showDonePlan && controls[4]?.value === 'سمّع' && !tr.dataset.keepOpen;
+    tr.style.display = (okQuick && okSearch && !hideDone) ? '' : 'none';
   });
 
   updateCount(kind);
+  if (kind === 'plan') updateDoneToggle();
 }
 
 function filterAttendanceTable() {
@@ -5341,11 +5655,11 @@ function importBackup(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = () => {
+  reader.onload = async () => {
     try {
       const parsed = JSON.parse(reader.result);
       if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.appointments)) throw new Error('invalid');
-      if (!confirm('سيتم استبدال كل البيانات الحالية بمحتوى النسخة الاحتياطية. هل تريد المتابعة؟')) return;
+      if (!(await tbConfirm('سيتم استبدال كل البيانات الحالية بمحتوى النسخة الاحتياطية. هل تريد المتابعة؟', 'استبدال'))) { event.target.value = ''; return; }
       if (parsed.storage && typeof parsed.storage === 'object') {
         Object.keys(collectAppStorage()).forEach(k => {
           try { localStorage.removeItem(k); } catch (e) { delete memoryStore[k]; }
@@ -5583,6 +5897,7 @@ function bindEvents() {
       document.querySelectorAll('.panel').forEach(p => {
         p.classList.toggle('active', p.id === targetId);
       });
+      if (targetId === 'recitationPlan') { try { autoPullPlanToday(); } catch (e) {} }
       refreshAllViews();
     });
   });
@@ -5603,7 +5918,8 @@ function bindEvents() {
   document.getElementById('btnAddAppt')?.addEventListener('click', openAddStudentDialog);
   document.getElementById('btnAddWeeklyStudent')?.addEventListener('click', promptAddWeeklyStudent);
   document.getElementById('btnSyncWeeklyToAppt')?.addEventListener('click', syncWeeklyScheduleForToday);
-  document.getElementById('btnAddPlan')?.addEventListener('click', () => addRow('plan', [], true));
+  document.getElementById('btnAddPlan')?.addEventListener('click', openAddPlanPicker);
+  document.getElementById('btnToggleDonePlan')?.addEventListener('click', () => { showDonePlan = !showDonePlan; filterRows('plan'); });
   document.getElementById('btnPullStudents')?.addEventListener('click', pullStudentsFromAppt);
   document.getElementById('btnQuickAbsent')?.addEventListener('click', recordQuickAbsence);
   document.getElementById('btnSyncAll')?.addEventListener('click', () => {
@@ -5646,6 +5962,7 @@ initPalette();
 updateLiveDateAndTime();
 loadKind('appt');
 loadKind('plan');
+try { autoPullPlanToday(); filterRows('plan'); } catch (e) {}
 
 /* ===== جدول اليوم + التنبيهات + التقويم (v69) ===== */
 
@@ -6895,11 +7212,11 @@ ${window.cuReportHtml ? window.cuReportHtml(name) : ''}
 function initExtras() {
   const m = document.getElementById('repMonth'); if (m) m.value = getTodayISO().slice(0, 7);
   document.getElementById('btnReport')?.addEventListener('click', openMonthlyReport);
-  document.getElementById('btnMerge')?.addEventListener('click', () => {
+  document.getElementById('btnMerge')?.addEventListener('click', async () => {
     const a = document.getElementById('mergeFrom').value, b = document.getElementById('mergeTo').value;
     if (!a || !b) { showToast('اختر الاسمين'); return; }
     if (a === b) { showToast('الاسمان متطابقان'); return; }
-    if (!confirm('دمج «' + a + '» داخل «' + b + '»؟ لا يمكن التراجع عن هذا الإجراء.')) return;
+    if (!(await tbConfirm('دمج «' + a + '» داخل «' + b + '»؟ لا يمكن التراجع عن هذا الإجراء.', 'دمج'))) return;
     mergeStudents(a, b); showToast('تم الدمج');
   });
   const cfg = waterCfg(), wm = document.getElementById('waterMins'), wg = document.getElementById('waterGoal');
@@ -6969,16 +7286,16 @@ function initPinLock() {
     if (document.hidden) hiddenAt = Date.now();
     else if (pinRead() && hiddenAt && Date.now() - hiddenAt > 120000) open();
   });
-  document.getElementById('btnPinSet')?.addEventListener('click', () => {
+  document.getElementById('btnPinSet')?.addEventListener('click', async () => {
     const inp = document.getElementById('pinNew'), v = inp.value.trim();
     if (!/^\d{4}$/.test(v)) { showToast('اكتب 4 أرقام فقط'); return; }
-    if (pinRead()) { const cur = prompt('أدخل الرقم السري الحالي'); if (cur === null) return; if (!pinCheck(cur.trim())) { showToast('الرقم الحالي غير صحيح'); return; } }
+    if (pinRead()) { const cur = await tbPrompt('أدخل الرقم السري الحالي', 'pin'); if (cur === null) return; if (!pinCheck(cur.trim())) { showToast('الرقم الحالي غير صحيح'); return; } }
     const s = Math.random().toString(36).slice(2, 10);
     safeStorageSet(PIN_KEY, JSON.stringify({ s, h: pinHash(s + v) }));
     inp.value = ''; pinSetState(); showToast('تم حفظ الرقم السري');
   });
-  document.getElementById('btnPinRemove')?.addEventListener('click', () => {
-    const cur = prompt('أدخل الرقم السري لإلغاء القفل');
+  document.getElementById('btnPinRemove')?.addEventListener('click', async () => {
+    const cur = await tbPrompt('أدخل الرقم السري لإلغاء القفل', 'pin');
     if (cur === null) return;
     if (!pinCheck(cur.trim())) { showToast('الرقم غير صحيح'); return; }
     safeStorageSet(PIN_KEY, ''); pinSetState(); showToast('تم إلغاء القفل');
@@ -8522,11 +8839,11 @@ function renderPoints() {
     h+='<details style="margin-top:8px"><summary>إضافة / تعديل نص الكتاب</summary><p style="font-size:.85em">سطر لكل بيت أو درس. للدرس بشرح: العنوان | الشرح. أو اختر ملف نص (.txt).</p><input type="file" id="cuFile" accept=".txt,text/plain"><textarea id="cuText" rows="8" style="width:100%">'+E(L.join('\n'))+'</textarea><button type="button" class="secondary" data-do="saveText">حفظ النص</button></details>';
     body.innerHTML=h;
   }
-  document.addEventListener('click',e=>{
+  document.addEventListener('click',async e=>{
     const z=document.getElementById('curriculaZone'); if(!z||!z.contains(e.target))return;
     ld();
     const vb=e.target.closest('[data-v]'); if(vb){view=vb.dataset.v;render();return;}
-    const ln=e.target.closest('[data-line]'); if(ln){if(confirm('تبدأ '+stu+' من هنا؟')){st.pos[cur+'|'+stu]=+ln.dataset.line;save();view='study';render();}return;}
+    const ln=e.target.closest('[data-line]'); if(ln){if(await tbConfirm('تبدأ '+stu+' من هنا؟','ابدأ')){st.pos[cur+'|'+stu]=+ln.dataset.line;save();view='study';render();}return;}
     const t=e.target.closest('[data-cu]'); if(t){cur=t.dataset.cu;render();return;}
     const b=e.target.closest('[data-do]'); if(!b)return;
     const L=items(cur), pk=cur+'|'+stu, p=st.pos[pk]||0, a=b.dataset.do;
@@ -8809,12 +9126,12 @@ function gmDuelRes(ok) {
       '<details style="margin-top:8px"><summary>إضافة مكافأة من عندك</summary><input id="trName" placeholder="اسم المكافأة" style="width:100%;margin:6px 0"><input id="trCost" type="number" placeholder="التكلفة بالنقاط" style="width:100%;margin-bottom:6px"><button type="button" id="trAdd">إضافة</button></details>' +
       '<h3>آخر ما سجّلته</h3>' + (T.log.length ? T.log.map((x, i) => [x, i]).slice(-6).reverse().map(([x, i]) => '<div ' + row + '><span>' + E(x.d || '') + ' · ' + E(x.w) + ' · ' + (x.p > 0 ? '+' : '') + toArNum(x.p) + '</span><button type="button" class="secondary" data-tu="' + i + '">تراجع</button></div>').join('') : '<p class="px-sub">لسه مفيش تسجيلات.</p>');
   }
-  document.addEventListener('click', e => {
+  document.addEventListener('click', async e => {
     const z = document.getElementById('teacherZone'); if (!z || !z.contains(e.target)) return;
     ldT();
     const a = e.target.closest('[data-ta]'), r = e.target.closest('[data-tr]'), u = e.target.closest('[data-tu]'), d = e.target.closest('[data-td]'), sg = e.target.closest('[data-ts]');
-    if (u) { const x = T.log[+u.dataset.tu]; if (x && confirm('تراجع عن «' + x.w + '»؟')) { T.log.splice(+u.dataset.tu, 1); save(); showToast('تم التراجع'); render(); } }
-    else if (d) { const x = T.rw[+d.dataset.td]; if (x && confirm('حذف المكافأة «' + x.n + '»؟')) { T.rw.splice(+d.dataset.td, 1); save(); render(); } }
+    if (u) { const x = T.log[+u.dataset.tu]; if (x && await tbConfirm('تراجع عن «' + x.w + '»؟', 'تراجع')) { T.log.splice(+u.dataset.tu, 1); save(); showToast('تم التراجع'); render(); } }
+    else if (d) { const x = T.rw[+d.dataset.td]; if (x && await tbConfirm('حذف المكافأة «' + x.n + '»؟', 'حذف')) { T.rw.splice(+d.dataset.td, 1); save(); render(); } }
     else if (sg) { const x = SUGG[+sg.dataset.ts]; if (x && !T.rw.some(q => q.n === x.n)) { T.rw.push({ n: x.n, c: x.c }); save(); showToast('اتضافت للمكافآت'); render(); } }
     else if (a) { const x = ACT[+a.dataset.ta]; T.log.push({ w: x[0], p: x[1], d: getTodayISO() }); save(); showToast('+' + x[1] + ' نقاط، بارك الله فيك'); render(); }
     else if (r) { const x = T.rw[+r.dataset.tr]; if (bal() >= x.c) { T.log.push({ w: 'استبدال: ' + x.n, p: -x.c, d: getTodayISO() }); save(); showToast('بالهنا والشفا، تستاهل'); render(); } }
