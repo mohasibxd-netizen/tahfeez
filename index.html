@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v114
+  تِبيان (Tibyan) — الإصدار v116
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -2388,10 +2388,20 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
       <select id="ptAdhanVoice" aria-label="صوت الأذان">
         <option value="makkah">أذان الحرم المكي</option>
         <option value="madinah">أذان المسجد النبوي</option>
-        <option value="egypt">أذان مصري (الشيخ محمد رفعت)</option>
+        <option value="egypt">أذان مصري</option>
+        <option value="afasy">الشيخ مشاري العفاسي</option>
+        <option value="afasy2">الشيخ مشاري العفاسي (٢)</option>
+        <option value="afasy_dubai">الشيخ مشاري العفاسي — دبي</option>
+        <option value="nafees">الشيخ أحمد النفيس</option>
+        <option value="zahrani">الشيخ منصور الزهراني</option>
+        <option value="ozcan">الحافظ مصطفى أوزجان — تركيا</option>
+        <option value="custom">رابط أذان من عندك…</option>
         <option value="chime">نغمة تنبيه هادئة</option>
       </select>
+      <input type="url" id="ptAdhanCustom" placeholder="رابط ملف الأذان (https://…mp3)" dir="ltr" style="display:none">
       <button type="button" class="secondary" id="ptTestAdhan">🔊 تجربة الأذان</button>
+      <button type="button" class="secondary" id="ptSync">🔄 تحديث المواقيت الآن</button>
+      <label class="pt-notify" id="ptWakeLbl" style="display:none"><input type="checkbox" id="ptWake"> 🔆 إبقاء الشاشة مضاءة (الأذان بيشتغل والتطبيق مفتوح بس)</label>
       <label class="pt-notify"><input type="checkbox" id="ptPre"> تنبيه قبل الصلاة بـ١٠ دقائق</label>
     <div class="toolbar pt-per-prayer" id="ptPerPrayerBox" aria-label="تنبيه كل صلاة">
       <span class="hint-text">تنبيه الصلوات:</span>
@@ -2794,7 +2804,7 @@ function updateLiveDateAndTime() {
 }
 
 
-/* ===== v114: نوافذ داخلية بدل رسائل المتصفح (من غير ظهور رابط الموقع) ===== */
+/* ===== v116: نوافذ داخلية بدل رسائل المتصفح (من غير ظهور رابط الموقع) ===== */
 function tbDialog(o) {
   return new Promise(resolve => {
     const ov = document.createElement('div');
@@ -2847,7 +2857,7 @@ function tbPrompt(message, kind) {
   return tbDialog({ message, input: kind || 'text', cancel: null, buttons: [{ label: 'تأكيد', value: i => i.value }, { label: 'إلغاء', cls: 'secondary', value: null }] });
 }
 
-/* ===== v114: تعارض المواعيد ===== */
+/* ===== v116: تعارض المواعيد ===== */
 function timesOverlap(f1, t1, f2, t2) { return !!(f1 && t1 && f2 && t2) && f1 < t2 && f2 < t1; }
 function fmtSlot(f, t) { return (typeof formatTime12Ar === 'function' ? formatTime12Ar(f) + ' - ' + formatTime12Ar(t) : f + ' - ' + t); }
 
@@ -3753,6 +3763,11 @@ function openAddStudentDialog() {
   nameInp.placeholder = 'اسم الطالب';
   nameInp.setAttribute('list', 'studentsList');
   card.appendChild(nameInp);
+  const modeInp = document.createElement('select');
+  modeInp.setAttribute('aria-label', 'نظام الحضور');
+  modeInp.add(new Option('نظام الحضور', ''));
+  MODES.forEach(m => modeInp.add(new Option(m, m)));
+  card.appendChild(modeInp);
 
   const startLbl = document.createElement('div');
   startLbl.textContent = 'أول يوم اشتراك:';
@@ -3763,7 +3778,7 @@ function openAddStudentDialog() {
   startInp.setAttribute('aria-label', 'أول يوم اشتراك');
   startInp.value = getTodayISO();
   card.appendChild(startInp);
-  const prefillStart = () => { const sd = getStudentStartDate(nameInp.value); if (sd) startInp.value = sd; };
+  const prefillStart = () => { const sd = getStudentStartDate(nameInp.value); if (sd) startInp.value = sd; const old = readRosterStudents().find(i => studentKey(i.name) === studentKey(nameInp.value)); if (old && old.mode) modeInp.value = old.mode; };
   nameInp.addEventListener('change', prefillStart);
 
   const daysLbl = document.createElement('div');
@@ -3881,6 +3896,7 @@ function openAddStudentDialog() {
     }
     unhideRosterStudent(clean);
     if (startInp.value) setStudentSubscriptionDetails(clean, { startDate: startInp.value }, true);
+    if (modeInp.value) setStudentSubscriptionDetails(clean, { mode: modeInp.value }, true);
     const mapObj = readWeeklyScheduleMap();
     const key = studentKey(clean);
     const cur = mapObj[key] || {};
@@ -4747,7 +4763,8 @@ function setStudentSubscriptionDetails(studentName, patch = {}, silentToast = fa
     paidMonth: nextMonth,
     paidDate: nextDate,
     paidConfirmed: nextPaid === 'مدفوع' ? nextConfirmed : false,
-    startDate: patch.startDate !== undefined ? patch.startDate : (cur.startDate || '')
+    startDate: patch.startDate !== undefined ? patch.startDate : (cur.startDate || ''),
+    mode: patch.mode !== undefined ? patch.mode : (cur.mode || '')
   };
 
   if (idx >= 0) {
@@ -4985,7 +5002,13 @@ function renderStudentsTotalTable() {
     nameTd.appendChild(repBtn);
 
     const modeTd = tr.insertCell();
-    modeTd.textContent = s.mode || '—';
+    const modeSel2 = document.createElement('select');
+    modeSel2.setAttribute('aria-label', `نظام حضور ${s.name}`);
+    modeSel2.add(new Option('— نظام الحضور —', ''));
+    MODES.forEach(m => modeSel2.add(new Option(m, m)));
+    modeSel2.value = MODES.includes(s.mode) ? s.mode : '';
+    modeSel2.addEventListener('change', () => { setStudentSubscriptionDetails(s.name, { mode: modeSel2.value }, true); showToast(`نظام حضور «${s.name}»: ${modeSel2.value || 'غير محدد'}`); });
+    modeTd.appendChild(modeSel2);
 
     const startTd = tr.insertCell();
     const startInp2 = document.createElement('input');
@@ -5383,7 +5406,7 @@ function updateDoneToggle() {
   b.textContent = showDonePlan ? '🙈 إخفاء اللي سمّعوا' : '👁 اللي سمّعوا (' + n + ')';
 }
 
-/* ===== v114: إضافة طلاب التسميع تلقائيًا ===== */
+/* ===== v116: إضافة طلاب التسميع تلقائيًا ===== */
 function autoPlanKey() { return 'quran_platform_autoplan_removed_v1'; }
 function readAutoPlanRemoved() {
   try { const o = JSON.parse(safeStorageGet(autoPlanKey()) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
@@ -5430,9 +5453,9 @@ function autoPullPlanToday() {
   return added;
 }
 
-/* ===== v114: نظام المجموعات ===== */
+/* ===== v116: نظام المجموعات ===== */
 function groupsKey() { return 'quran_platform_circles_v1'; }
-/* مجموعات الحلقة (v109-v114 كانت بتتخزن بالغلط في مفتاح مجموعات النقاط) — ننقلها لمفتاحها وندي النقاط مجموعاتها */
+/* مجموعات الحلقة (v109-v116 كانت بتتخزن بالغلط في مفتاح مجموعات النقاط) — ننقلها لمفتاحها وندي النقاط مجموعاتها */
 function migrateGroupsKey() {
   try {
     const old = JSON.parse(safeStorageGet('quran_platform_groups_v1') || '[]');
@@ -7121,17 +7144,45 @@ async function renderMushafSurah(surahNum) {
 // ===== مواقيت الصلاة (حساب فلكي محلي) =====
 const PT_KEY = 'quran_platform_prayer_v1';
 const PT_CITIES = {
-  cairo: ['القاهرة', 30.0444, 31.2357, 'Africa/Cairo'], alex: ['الإسكندرية', 31.2001, 29.9187, 'Africa/Cairo'],
-  asyut: ['أسيوط', 27.1783, 31.1859, 'Africa/Cairo'], mecca: ['مكة المكرمة', 21.3891, 39.8579, 'Asia/Riyadh'],
-  medina: ['المدينة المنورة', 24.4672, 39.6111, 'Asia/Riyadh'], riyadh: ['الرياض', 24.7136, 46.6753, 'Asia/Riyadh'],
-  dubai: ['دبي', 25.2048, 55.2708, 'Asia/Dubai'], amman: ['عمّان', 31.9539, 35.9106, 'Asia/Amman'],
-  casa: ['الدار البيضاء', 33.5731, -7.5898, 'Africa/Casablanca']
+  /* مصر — المحافظات (عواصمها) */
+  cairo: ['القاهرة', 30.0444, 31.2357, 'Africa/Cairo', 'eg'], giza: ['الجيزة', 30.0131, 31.2089, 'Africa/Cairo', 'eg'],
+  alex: ['الإسكندرية', 31.2001, 29.9187, 'Africa/Cairo', 'eg'], qalyubia: ['القليوبية (بنها)', 30.4660, 31.1848, 'Africa/Cairo', 'eg'],
+  sharqia: ['الشرقية (الزقازيق)', 30.5877, 31.5020, 'Africa/Cairo', 'eg'], dakahlia: ['الدقهلية (المنصورة)', 31.0409, 31.3785, 'Africa/Cairo', 'eg'],
+  gharbia: ['الغربية (طنطا)', 30.7865, 31.0004, 'Africa/Cairo', 'eg'], monufia: ['المنوفية (شبين الكوم)', 30.5972, 30.9876, 'Africa/Cairo', 'eg'],
+  beheira: ['البحيرة (دمنهور)', 31.0341, 30.4682, 'Africa/Cairo', 'eg'], kafr: ['كفر الشيخ', 31.1107, 30.9388, 'Africa/Cairo', 'eg'],
+  damietta: ['دمياط', 31.4165, 31.8133, 'Africa/Cairo', 'eg'], portsaid: ['بورسعيد', 31.2653, 32.3019, 'Africa/Cairo', 'eg'],
+  ismailia: ['الإسماعيلية', 30.5965, 32.2715, 'Africa/Cairo', 'eg'], suez: ['السويس', 29.9668, 32.5498, 'Africa/Cairo', 'eg'],
+  nsinai: ['شمال سيناء (العريش)', 31.1316, 33.7984, 'Africa/Cairo', 'eg'], ssinai: ['جنوب سيناء (الطور)', 28.2410, 33.6222, 'Africa/Cairo', 'eg'],
+  matruh: ['مطروح', 31.3543, 27.2373, 'Africa/Cairo', 'eg'], fayoum: ['الفيوم', 29.3084, 30.8428, 'Africa/Cairo', 'eg'],
+  beni: ['بني سويف', 29.0661, 31.0994, 'Africa/Cairo', 'eg'], minya: ['المنيا', 28.1099, 30.7503, 'Africa/Cairo', 'eg'],
+  asyut: ['أسيوط', 27.1783, 31.1859, 'Africa/Cairo', 'eg'], sohag: ['سوهاج', 26.5569, 31.6948, 'Africa/Cairo', 'eg'],
+  qena: ['قنا', 26.1551, 32.7160, 'Africa/Cairo', 'eg'], luxor: ['الأقصر', 25.6872, 32.6396, 'Africa/Cairo', 'eg'],
+  aswan: ['أسوان', 24.0889, 32.8998, 'Africa/Cairo', 'eg'], redsea: ['البحر الأحمر (الغردقة)', 27.2579, 33.8116, 'Africa/Cairo', 'eg'],
+  newvalley: ['الوادي الجديد (الخارجة)', 25.4390, 30.5586, 'Africa/Cairo', 'eg'],
+  /* مدن مصرية أخرى */
+  oct6: ['٦ أكتوبر', 29.9285, 30.9188, 'Africa/Cairo', 'eg2'], sharm: ['شرم الشيخ', 27.9158, 34.3300, 'Africa/Cairo', 'eg2'],
+  dahab: ['دهب', 28.5091, 34.5136, 'Africa/Cairo', 'eg2'], marsaalam: ['مرسى علم', 25.0676, 34.8790, 'Africa/Cairo', 'eg2'],
+  siwa: ['سيوة', 29.2032, 25.5195, 'Africa/Cairo', 'eg2'], alamein: ['العلمين', 30.8307, 28.9546, 'Africa/Cairo', 'eg2'],
+  /* دول عربية وأخرى */
+  mecca: ['مكة المكرمة', 21.3891, 39.8579, 'Asia/Riyadh', 'ar'], medina: ['المدينة المنورة', 24.4672, 39.6111, 'Asia/Riyadh', 'ar'],
+  jeddah: ['جدة', 21.4858, 39.1925, 'Asia/Riyadh', 'ar'], riyadh: ['الرياض', 24.7136, 46.6753, 'Asia/Riyadh', 'ar'],
+  dubai: ['دبي', 25.2048, 55.2708, 'Asia/Dubai', 'ar'], kuwait: ['الكويت', 29.3759, 47.9774, 'Asia/Kuwait', 'ar'],
+  doha: ['الدوحة', 25.2854, 51.5310, 'Asia/Qatar', 'ar'], manama: ['المنامة', 26.2285, 50.5860, 'Asia/Bahrain', 'ar'],
+  muscat: ['مسقط', 23.5880, 58.3829, 'Asia/Muscat', 'ar'], amman: ['عمّان', 31.9539, 35.9106, 'Asia/Amman', 'ar'],
+  jerusalem: ['القدس', 31.7683, 35.2137, 'Asia/Jerusalem', 'ar'], beirut: ['بيروت', 33.8938, 35.5018, 'Asia/Beirut', 'ar'],
+  damascus: ['دمشق', 33.5138, 36.2765, 'Asia/Damascus', 'ar'], baghdad: ['بغداد', 33.3152, 44.3661, 'Asia/Baghdad', 'ar'],
+  khartoum: ['الخرطوم', 15.5007, 32.5599, 'Africa/Khartoum', 'ar'], tripoli: ['طرابلس (ليبيا)', 32.8872, 13.1913, 'Africa/Tripoli', 'ar'],
+  tunis: ['تونس', 36.8065, 10.1815, 'Africa/Tunis', 'ar'], algiers: ['الجزائر', 36.7538, 3.0588, 'Africa/Algiers', 'ar'],
+  rabat: ['الرباط', 34.0209, -6.8416, 'Africa/Casablanca', 'ar'], casa: ['الدار البيضاء', 33.5731, -7.5898, 'Africa/Casablanca', 'ar'],
+  istanbul: ['إسطنبول', 41.0082, 28.9784, 'Europe/Istanbul', 'ar'], london: ['لندن', 51.5074, -0.1278, 'Europe/London', 'ar']
 };
 const PT_METHODS = { egypt: { f: 19.5, i: 17.5 }, ummqura: { f: 18.5, im: 90 }, mwl: { f: 18, i: 17 } };
 const PT_ROWS = [['fajr', 'الفجر'], ['sunrise', 'الشروق'], ['dhuhr', 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
 let ptState = { city: 'cairo', method: 'egypt', notify: false, adhan: 'makkah', geo: null };
 try { ptState = Object.assign(ptState, JSON.parse(safeStorageGet(PT_KEY) || '{}')); } catch (e) {}
 let ptBuiltDay = '', ptDays = null, ptLastNotified = 0, ptPreNotified = 0;
+const ptBootAt = Date.now();
+let ptBlockedAt = 0;
 
 function ptLoc() {
   if (ptState.city === 'geo' && ptState.geo) return { lat: ptState.geo.lat, lng: ptState.geo.lng, tz: ptState.geo.tz };
@@ -7181,29 +7232,35 @@ function ptDay(k) {
 function ptSourceUpdate() {
   const el = document.getElementById('ptSource'); if (!el) return;
   const loc = ptLoc(), online = !!ptCache[ptCacheKey(loc, ptYMD(loc, 0))];
-  el.textContent = online ? 'المواقيت محفوظة للاستخدام بدون إنترنت.' : 'مواقيت تقريبية بدون إنترنت.';
+  const when = ptState.lastSync ? new Intl.DateTimeFormat('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ptState.lastSync)) : '';
+  el.textContent = online ? 'المواقيت من الإنترنت ومحفوظة للأسبوع الجاي' + (when ? ' — آخر تحديث: ' + when : '') + '. بتتحدث تلقائيًا كل ٦ ساعات وأنت متصل.' : 'مواقيت تقريبية محسوبة بدون إنترنت — هتتحدث تلقائيًا أول ما تتصل.';
 }
-async function ptFetchOnline() {
-  if (ptFetching || !navigator.onLine) { ptSourceUpdate(); return; }
+async function ptFetchOnline(force) {
+  if (ptFetching) return false;
+  if (!navigator.onLine) { ptSourceUpdate(); return false; }
   ptFetching = true;
-  const loc = ptLoc(); let changed = false;
+  const loc = ptLoc(); let changed = false, ok = false;
   try {
-    for (const k of [-1, 0, 1]) {
+    for (const k of [-1, 0, 1, 2, 3, 4, 5, 6, 7]) {
       const p = ptYMD(loc, k), key = ptCacheKey(loc, p);
-      if (ptCache[key]) continue;
+      if (!force && ptCache[key]) continue;
       const url = 'https://api.aladhan.com/v1/timings/' + String(p[2]).padStart(2, '0') + '-' + String(p[1]).padStart(2, '0') + '-' + p[0] + '?latitude=' + loc.lat + '&longitude=' + loc.lng + '&method=' + (PT_API_METHOD[ptState.method] || 5);
       const j = await (await fetch(url)).json(), t = j.data.timings, tz = (j.data.meta && j.data.meta.timezone) || loc.tz;
       const at = n => { const m = /(\d{1,2}):(\d{2})/.exec(t[n]); return ptLocalToDate(p[0], p[1], p[2], +m[1], +m[2], tz).toISOString(); };
       ptCache[key] = { fajr: at('Fajr'), sunrise: at('Sunrise'), dhuhr: at('Dhuhr'), asr: at('Asr'), maghrib: at('Maghrib'), isha: at('Isha') };
       changed = true;
     }
+    ok = true;
   } catch (e) {}
   ptFetching = false;
   if (changed) {
-    const keys = Object.keys(ptCache); keys.slice(0, Math.max(0, keys.length - 15)).forEach(x => delete ptCache[x]);
-    safeStorageSet(PT_CACHE_KEY, JSON.stringify(ptCache)); ptDays = null; ptTick();
+    const keys = Object.keys(ptCache); keys.slice(0, Math.max(0, keys.length - 60)).forEach(x => delete ptCache[x]);
+    safeStorageSet(PT_CACHE_KEY, JSON.stringify(ptCache));
+    if (ok) { ptState.lastSync = Date.now(); safeStorageSet(PT_KEY, JSON.stringify(ptState)); }
+    ptDays = null; ptTick();
   }
   ptSourceUpdate();
+  return ok;
 }
 window.addEventListener('online', () => { ptDays = null; ptTick(); });
 
@@ -7249,13 +7306,22 @@ function ptTick() {
     ptPreNotified = +next[1];
     playWaterChime(); showToast('باقي ١٠ دقائق على صلاة ' + name(next[0]));
   }
-  const justEntered = now - +prev[1] < 2500 && now >= +prev[1] && ptLastNotified !== +prev[1];
+  /* نافذة ٥ دقايق (بدل ثانيتين) عشان لو المتصفح بطّأ المؤقت أو رجعت للتطبيق متأخر ما يفوتش الأذان */
+  const late = now - +prev[1];
+  const lastSaved = +(safeStorageGet('quran_platform_pt_last') || 0);
+  const justEntered = late >= 0 && late <= 300000 && ptLastNotified !== +prev[1] && lastSaved !== +prev[1];
   if (justEntered) {
     ptLastNotified = +prev[1];
+    safeStorageSet('quran_platform_pt_last', String(+prev[1]));
+    const fresh = Date.now() - ptBootAt > 4000 || late <= 30000;
     const prayerAllowed = ptPrayerEnabled(prev[0]);
-    if (ptState.notify && prayerAllowed) {
-      playAdhanSound(false);
-      triggerInAppAlert('🕌 موعد الصلاة', 'حان الآن موعد صلاة ' + name(prev[0]), 'prayerTimes', 'الذهاب للصلاة');
+    if (ptState.notify && prayerAllowed && fresh) {
+      if (late <= 90000) {
+        playAdhanSound(false);
+        triggerInAppAlert('🕌 موعد الصلاة', 'حان الآن موعد صلاة ' + name(prev[0]), 'prayerTimes', 'الذهاب للصلاة');
+      } else {
+        triggerInAppAlert('🕌 موعد الصلاة', 'دخل وقت صلاة ' + name(prev[0]) + ' من ' + ptAr(Math.max(1, Math.round(late / 60000))) + ' دقايق', 'prayerTimes', 'الذهاب للصلاة');
+      }
     }
   }
 }
@@ -7267,7 +7333,9 @@ function ptPrayerEnabled(k) {
 }
 
 let alertTargetTab = null;
-function triggerInAppAlert(title, message, targetTab, actionLabel) {
+let alertAction = null;
+function triggerInAppAlert(title, message, targetTab, actionLabel, actionFn) {
+  alertAction = actionFn || null;
   const bd = document.getElementById('appAlertBackdrop');
   const tEl = document.getElementById('appAlertTitle');
   const bEl = document.getElementById('appAlertBody');
@@ -7277,7 +7345,7 @@ function triggerInAppAlert(title, message, targetTab, actionLabel) {
   alertTargetTab = targetTab || null;
   if (aBtn) {
     aBtn.textContent = actionLabel || 'فتح القسم';
-    aBtn.style.display = alertTargetTab ? '' : 'none';
+    aBtn.style.display = (alertTargetTab || alertAction) ? '' : 'none';
   }
   showToast(message || title);
   if (bd) bd.classList.add('open');
@@ -7292,6 +7360,7 @@ function triggerInAppAlert(title, message, targetTab, actionLabel) {
   document.getElementById('appAlertActionBtn')?.addEventListener('click', () => {
     const tab = alertTargetTab;
     closeFn();
+    if (alertAction) { const f = alertAction; alertAction = null; f(); return; }
     if (tab) {
       document.querySelector('.seg-tab[data-tab="' + tab + '"]')?.click();
     }
@@ -7357,7 +7426,14 @@ function triggerInAppAlert(title, message, targetTab, actionLabel) {
   setInterval(checkMorningAdhkarAlert, 5000);
 })();
 
+const ALADHAN_CDN = 'https://cdn.aladhan.com/audio/adhans/';
 const ADHAN_SOURCES = {
+  afasy: [ALADHAN_CDN + 'a7.mp3'],
+  afasy2: [ALADHAN_CDN + 'a9.mp3'],
+  afasy_dubai: [ALADHAN_CDN + 'a4.mp3'],
+  nafees: [ALADHAN_CDN + 'a1.mp3'],
+  zahrani: [ALADHAN_CDN + 'a11-mansour-al-zahrani.mp3'],
+  ozcan: [ALADHAN_CDN + 'a2.mp3'],
   makkah: [
     'https://www.islamcan.com/audio/adhan/azan1.mp3',
     'https://media.sd.ultralinks.org/adhan/makkah.mp3'
@@ -7399,7 +7475,8 @@ function playAdhanSound(isTest = false) {
     stopAdhanSound();
     return;
   }
-  const urls = ADHAN_SOURCES[voice] || ADHAN_SOURCES.makkah;
+  const urls = voice === 'custom' ? [ptState.adhanUrl].filter(u => /^https:\/\//i.test(u || '')) : (ADHAN_SOURCES[voice] || ADHAN_SOURCES.makkah);
+  if (!urls.length) { showToast('اكتب رابط الأذان الأول (يبدأ بـ https://)'); return; }
   let idx = 0;
   const tryPlay = () => {
     if (idx >= urls.length) {
@@ -7411,7 +7488,15 @@ function playAdhanSound(isTest = false) {
     aud.src = urls[idx++];
     aud.currentTime = 0;
     updateAdhanTestBtn(true);
-    aud.play().catch(() => tryPlay());
+    aud.play().catch(err => {
+      if (err && err.name === 'NotAllowedError') {
+        updateAdhanTestBtn(false);
+        ptBlockedAt = Date.now();
+        triggerInAppAlert('🕌 الأذان', 'المتصفح منع تشغيل الصوت تلقائيًا. اضغط الزر لتشغيل الأذان.', null, '▶ شغّل الأذان', () => playAdhanSound(true));
+        return;
+      }
+      tryPlay();
+    });
   };
   aud.onended = () => updateAdhanTestBtn(false);
   aud.onerror = () => tryPlay();
@@ -7421,13 +7506,17 @@ function playAdhanSound(isTest = false) {
 function ptSave() { safeStorageSet(PT_KEY, JSON.stringify(ptState)); ptDays = null; ptFillCities(); ptTick(); }
 function ptFillCities() {
   const sel = document.getElementById('ptCity');
-  let html = Object.entries(PT_CITIES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+  const grp = (g, label) => `<optgroup label="${label}">` + Object.entries(PT_CITIES).filter(([k, v]) => v[4] === g).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('') + '</optgroup>';
+  let html = grp('eg', 'مصر — المحافظات') + grp('eg2', 'مدن مصرية أخرى') + grp('ar', 'دول عربية وأخرى');
   if (ptState.geo) html = `<option value="geo">${ptState.geo.n || 'موقعي'}</option>` + html;
   sel.innerHTML = html; sel.value = (ptState.city === 'geo' && !ptState.geo) ? 'cairo' : ptState.city;
   document.getElementById('ptMethod').value = ptState.method;
   document.getElementById('ptNotify').checked = !!ptState.notify;
   const av = document.getElementById('ptAdhanVoice');
   if (av) av.value = ptState.adhan || 'makkah';
+  const ac = document.getElementById('ptAdhanCustom');
+  if (ac) { ac.value = ptState.adhanUrl || ''; ac.style.display = (ptState.adhan === 'custom') ? '' : 'none'; }
+  const wk = document.getElementById('ptWake'); if (wk) wk.checked = !!ptState.wake;
   document.getElementById('ptPre').checked = !!ptState.pre;
 }
 function initPrayerTimes() {
@@ -7445,7 +7534,32 @@ function initPrayerTimes() {
       ptState.city = 'geo'; ptSave(); showToast('تم ضبط المواقيت على موقعك');
     }, () => showToast('تعذّر تحديد الموقع، اختر مدينتك من القائمة'), { timeout: 10000 });
   });
+  document.getElementById('ptAdhanCustom')?.addEventListener('change', e => { ptState.adhanUrl = e.target.value.trim(); ptSave(); });
+  document.getElementById('ptSync')?.addEventListener('click', async () => {
+    showToast('جاري تحديث المواقيت…');
+    const ok = await ptFetchOnline(true);
+    showToast(ok ? 'تم تحديث المواقيت من الإنترنت' : 'تعذّر التحديث — تأكد من الاتصال بالإنترنت');
+  });
+  if ('wakeLock' in navigator) {
+    document.getElementById('ptWakeLbl').style.display = '';
+    document.getElementById('ptWake').addEventListener('change', e => { ptState.wake = e.target.checked; ptSave(); ptWakeApply(); });
+  }
+  const ptAuto = () => { if (navigator.onLine && Date.now() - (ptState.lastSync || 0) > 6 * 3600e3) ptFetchOnline(true); };
+  setInterval(ptAuto, 30 * 60 * 1000);
+  window.addEventListener('online', ptAuto);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { ptTick(); ptAuto(); ptWakeApply(); } });
+  window.addEventListener('pageshow', () => ptTick());
+  setTimeout(ptAuto, 4000);
+  ptWakeApply();
   ptTick(); setInterval(ptTick, 1000);
+}
+let ptWakeLock = null;
+async function ptWakeApply() {
+  try {
+    if (ptState.wake && 'wakeLock' in navigator && document.visibilityState === 'visible') {
+      if (!ptWakeLock) { ptWakeLock = await navigator.wakeLock.request('screen'); ptWakeLock.addEventListener('release', () => { ptWakeLock = null; }); }
+    } else if (ptWakeLock) { await ptWakeLock.release(); ptWakeLock = null; }
+  } catch (e) {}
 }
 initPrayerTimes();
 
@@ -7688,25 +7802,22 @@ initPinLock();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 /* ===== v105: إشعار التحديث + جولة المستخدم الجديد ===== */
-const TB_VER = 'v114';
-/* الجديد في هذه النسخة: يظهر سطره الأول في شريط التحديث، وكلها في بطاقة «الجديد» تظهر فورًا بعد التحديث. غيّر TB_VER و TB_NEWS مع كل نسخة (اكتب الفايدة، مش بس اسم الميزة) */
+/* بطاقات «الجديد»: تعريف بالخدمات اللي بيقدمها التطبيق فقط (الميزة + مكانها + إيه اللي بتديه للمستخدم).
+   مفيش فيها إصلاحات أو مشاكل. غيّر TB_NEWS_ID مع كل خدمة جديدة بس، وإصدارات الإصلاح من غير تغيير الرقم ما بتظهرش بطاقات. */
+const TB_NEWS_ID = 'n116';
 const TB_NEWS = [
-  { t: 'لعبة جديدة: ألقاب السور', d: 'تبويب «النقاط» ← الألعاب ← «ألقاب السور». أسئلة زي «أي سورة تُلقَّب بعروس القرآن؟» ومعلومات عن السور (أطولها وأقصرها وغيرها). فايدتها: الطلاب يتعلموا أسماء السور وألقابها بشكل ممتع، ومن غير إنترنت، وتقدر تمنح نقاط للفايز.' },
-  { t: 'إصلاح الوقوف بعد العصر', d: 'كان التطبيق بيقف وبيبطّل يتنقل لو اتفتح بعد الساعة ٤ العصر لأول مرة في اليوم (من تذكير الماء). اتصلح، والتنقل بقى شغال في أي وقت. فايدته: التطبيق مش هيهنّج عليك.' },
-  { t: 'أسرع مع المجموعات الكبيرة', d: 'تطبيق موعد على مجموعة كبيرة وإضافة طلاب التسميع بقى أسرع بكتير. فايدته: ٥٠ طالب في ثواني بدل ما التطبيق يبان واقف.' },
-  { t: 'إصلاح مهم', d: 'مجموعات الحلقة كانت بتتخزن في نفس مكان مجموعات النقاط وبتتلخبط معاها. دلوقتي كل واحدة في مكانها ومجموعاتك اتنقلت تلقائي. فايدته: النقاط والمجموعات ما يأثروش على بعض.' },
-  { t: 'تظبيط ظهور التسميع', d: 'اللي سمّع النهاردة بس هو اللي بيختفي من القايمة (وبيرجع من زر «اللي سمّعوا»)، وسجلات الأيام اللي فاتت ظاهرة زي الأول. فايدته: مفيش سجل يبان كأنه اتمسح، وبياناتك كلها محفوظة.' },
-  { t: 'المجموعات 👥', d: 'تبويب «الطلاب» ← أول قسم «المجموعات» (وكمان زر «مجموعة طلاب» في نافذة إضافة طالب). اعمل مجموعة وضيف أو شيل طلاب في أي وقت، وحدّد موعدها مرة واحدة. فايدتها: كل طالب فيها له تسميعه وحضوره وغيابه، ومش هتكتب أسماءهم كل مرة.' },
-  { t: 'تنبيه تعارض المواعيد', d: 'لو ضفت طالب في وقت متداخل مع طالب تاني بيظهر تنبيه، وتقدر تضيفه معاه كمجموعة. فايدته: متحجزش حصتين في نفس الوقت من غير ما تاخد بالك.' },
-  { t: 'التسميع بقى أسرع', d: 'طلاب النهاردة بيتضافوا تلقائي، وزر «تحديد تسميع جديد» فيه بحث واختيار بلمسة (أو مجموعة كاملة). فايدته: من غير كتابة أسماء، حتى لو عندك ٥٠ طالب.' },
-  { t: 'اللي سمّع بيختفي', d: 'بعد تأكيد «سمّع» الطالب بيختفي من قايمة التسميع (فيه تراجع وزر «اللي سمّعوا»). فايدته: القايمة تفضل فيها اللي لسه ماسمّعش بس.' },
-  { t: 'رسائل التأكيد من غير لينك', d: 'كل رسائل التأكيد بقت جوه التطبيق من غير ما يظهر رابط الموقع. فايدته: شكل أنضف وأوضح.' }
+  { t: 'مواقيت الصلاة والأذان 🕌', d: 'تبويب «المواقيت»: مواقيت دقيقة لـ٢٧ محافظة مصرية وعدد من المدن العربية، بتتحدث من الإنترنت تلقائيًا وبتشتغل كمان بدون نت. اختار صوت الأذان من ٩ أصوات (منهم مشاري العفاسي وأحمد النفيس ومنصور الزهراني ومصطفى أوزجان) أو حط رابط أذان من عندك، وفعّل تنبيه قبل الصلاة.' },
+  { t: 'المجموعات 👥', d: 'تبويب «الطلاب» ← «المجموعات»: اجمع الطلاب اللي بيحضروا في نفس الموعد في مجموعة وحدّد موعدها مرة واحدة. كل طالب فيها له تسميعه وحضوره وغيابه، وتقدر تضيف أو تشيل أعضاء في أي وقت.' },
+  { t: 'تنبيه تعارض المواعيد', d: 'وأنت بتضيف موعد، التطبيق بينبهك لو الوقت متداخل مع طالب تاني، وتقدر تجمعهم في مجموعة بضغطة واحدة.' },
+  { t: 'تسميع اليوم بسرعة', d: 'تبويب «التسميع»: طلاب النهاردة بيظهروا تلقائيًا، وتقدر تضيف غيرهم بالبحث أو تختار مجموعة كاملة. بعد تأكيد «سمّع» الطالب بيخرج من القايمة وتلاقيه في زر «اللي سمّعوا».' },
+  { t: 'لعبة ألقاب السور 🎮', d: 'تبويب «النقاط» ← «الألعاب» ← «ألقاب السور»: أسئلة زي «أي سورة تُلقَّب بعروس القرآن؟» ومعلومات عن السور، وتقدر تمنح نقاط للفايز.' },
+  { t: 'نظام حضور كل طالب', d: 'حدّد نظام حضور الطالب (أون لاين / أوف لاين) وقت إضافته من نافذة «إضافة طالب»، وغيّره في أي وقت من كارت الطالب.' }
 ];
 let tbUpdSnoozed = false;
 function tbShowUpdateBanner() {
   if (tbUpdSnoozed || document.getElementById('tbUpd')) return;
   const b = document.createElement('div'); b.id = 'tbUpd'; b.setAttribute('role', 'status');
-  b.innerHTML = '<span><b>فيه نسخة جديدة من تِبيان</b><small>الجديد: ' + TB_NEWS[0].t + '</small></span><button type="button" id="tbUpdGo">تحديث الآن</button><button type="button" class="secondary" id="tbUpdLater">لاحقًا</button>';
+  b.innerHTML = '<span><b>فيه نسخة جديدة من تِبيان</b><small>تحديث بخدمات وتحسينات جديدة</small></span><button type="button" id="tbUpdGo">تحديث الآن</button><button type="button" class="secondary" id="tbUpdLater">لاحقًا</button>';
   document.body.appendChild(b);
   document.getElementById('tbUpdGo').addEventListener('click', () => location.reload());
   document.getElementById('tbUpdLater').addEventListener('click', () => { tbUpdSnoozed = true; b.remove(); });
@@ -7757,12 +7868,12 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     render();
   }
   window.tbReplayTour = () => { if (!document.getElementById('tbTour')) show(steps, 'تمام', () => go('homeScreen')); };
-  const markSeen = () => safeStorageSet(VER_KEY, TB_VER);
+  const markSeen = () => safeStorageSet(VER_KEY, TB_NEWS_ID);
   window.addEventListener('load', () => setTimeout(() => {
     if (window.__tbFresh && !safeStorageGet(TOUR_KEY)) {
       markSeen();
       show(steps, 'ابدأ الاستخدام', () => { safeStorageSet(TOUR_KEY, '1'); go('homeScreen'); });
-    } else if (!window.__tbFresh && safeStorageGet(VER_KEY) !== TB_VER) {
+    } else if (!window.__tbFresh && safeStorageGet(VER_KEY) !== TB_NEWS_ID) {
       /* مستخدم قديم فتح نسخة جديدة: يعرف الجديد مرة واحدة */
       markSeen();
       show(TB_NEWS, 'تمام', () => {});
@@ -9753,7 +9864,7 @@ function tbSnd(kind) {
       '<p><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('السلام عليكم، بخصوص تطبيق تِبيان') + '" target="_blank" rel="noopener" style="display:inline-block;padding:8px 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;text-decoration:none">تواصل عبر واتساب</a></p>' +
       '<p>' + LINE1 + '</p><p>' + SAL + '</p>' +
       '<p style="font-size:.9em">الترخيص: جميع الحقوق محفوظة. يُمنع النسخ أو التعديل أو إعادة التوزيع أو البيع أو إزالة هذا الإشعار دون إذن كتابي من المالك.</p>' +
-      '<details style="font-size:.85em;opacity:.85"><summary style="cursor:pointer">الاعتمادات</summary><p style="margin:6px 0 0">الخطوط Cairo وTajawal وAmiri برخصة SIL OFL — نص المصحف من واجهة Al Quran Cloud — مواقيت الصلاة من AlAdhan API.</p></details>');
+      '<details style="font-size:.85em;opacity:.85"><summary style="cursor:pointer">الاعتمادات</summary><p style="margin:6px 0 0">أصوات الأذان من AlAdhan.com (Islamic Network) وحقوقها لأصحابها. الخطوط Cairo وTajawal وAmiri برخصة SIL OFL — نص المصحف من واجهة Al Quran Cloud — مواقيت الصلاة من AlAdhan API.</p></details>');
   }
   function build(kind) {
     const host = document.createElement('div');
