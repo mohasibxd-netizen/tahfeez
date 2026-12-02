@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v116
+  تِبيان (Tibyan) — الإصدار v123
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -99,6 +99,7 @@ html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — 
 .hm-start[hidden]{display:none}
 .hm-start-txt{margin:0 0 12px;font-size:14.5px;line-height:1.8;color:var(--text)}
 .hm-start-btns{display:flex;gap:8px;flex-wrap:wrap}
+.hm-backup[hidden]{display:none}.hm-backup-txt{margin:0;font-size:13.5px;line-height:1.8;color:var(--muted)}.hm-backup.due{border-color:var(--warn)}.hm-backup.due .hm-backup-txt{color:var(--warn);font-weight:700}
 .hm-start-btns button{flex:1 1 130px;font:inherit;font-size:13.5px;font-weight:800;border-radius:999px;padding:9px 14px;cursor:pointer}
 #tbTour{position:fixed;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:10000;max-width:460px;margin-inline:auto;background:var(--surface);color:var(--text);border:1px solid var(--border-strong);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
 #tbTour h3{margin:0 0 6px;font-size:17px;font-weight:800;color:var(--primary)}
@@ -1742,6 +1743,10 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .gm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .gm-top .px-badge{font-size:12.5px}
 .gm-q{font-size:17px;font-weight:800;line-height:1.7;text-align:center;padding:14px 8px;margin:0}
+.gm-hints{margin:8px 0 0;padding:12px 34px 12px 16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);line-height:1.9;font-weight:700;font-size:15.5px}
+.gm-hints li{margin:2px 0}
+.ds-local{font-size:12.5px;opacity:.9;margin-top:2px;font-weight:700}
+.hm-local{display:block;font-size:11.5px;opacity:.85;font-weight:700;margin-top:1px}
 .gm-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gm-opt{padding:14px 8px;font-size:16px;font-weight:700;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:none}
 .gm-opt.right{background:var(--ok-bg);color:var(--ok);border-color:transparent}
@@ -1902,7 +1907,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
 <div class="pal-pop" id="palPop">
       <div class="backup-card theme-card">
         <div class="pop-tabs" id="popTabs" role="tablist">
-          <button type="button" class="secondary sel" data-pt="themes" role="tab" aria-selected="true">🎨 الثيمات</button>
+          <button type="button" class="secondary sel" data-pt="themes" role="tab" aria-selected="true">الثيمات</button>
           <button type="button" class="secondary" data-pt="sounds" role="tab" aria-selected="false">🔊 الأصوات</button>
         </div>
         <div data-pane="themes">
@@ -1978,6 +1983,14 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
       <div id="hmToday"></div>
     </div>
 
+    <div class="hm-card hm-backup" id="hmBackup" hidden>
+      <div class="hm-card-head">
+        <span class="hm-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg><span>النسخة الاحتياطية</span></span>
+        <button type="button" class="hm-link" id="hmBackupBtn">احفظ نسخة</button>
+      </div>
+      <p class="hm-backup-txt" id="hmBackupTxt"></p>
+    </div>
+
     <div class="hm-grid">
       <div class="hm-card hm-mini">
         <div class="hm-card-head"><span class="hm-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span id="hmAdhkarTitle">أذكار المساء</span></span></div>
@@ -2030,11 +2043,11 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
         <tbody></tbody>
       </table>
     </div>
-    <p class="hint-text">اضغط «إضافة طالب» واكتب الاسم واختر أيام الأسبوع والساعة — الموعد بيتكرر كل أسبوع في نفس الأيام.</p>
+    <p class="hint-text">اضغط «إضافة طالب» واكتب الاسم واختر أيام الأسبوع والساعة — يتكرر الموعد كل أسبوع في الأيام نفسها.</p>
 
     <div class="sub-box" id="weeklyScheduleMatrixBox" style="margin-bottom:14px;">
       <div class="sub-box-header">
-        <h3>🗓️ جدول أيام الأسبوع الثابت / الدوري للطلاب</h3>
+        <h3>جدول أيام الأسبوع الثابت / الدوري للطلاب</h3>
         <div class="stats">
           <button type="button" class="secondary" id="btnSyncWeeklyToAppt">↙️ تحميل طلاب اليوم للحضور</button>
         </div>
@@ -2099,7 +2112,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
       <button type="button" class="secondary" id="btnAlertPerm">إشعارات الجهاز</button>
       <button type="button" class="secondary" id="btnExportIcs">📆 إضافة للتقويم (تنبيه قبل ١٥ د)</button>
     </div>
-    <p class="hint-text">التنبيه بيشتغل والتطبيق مفتوح. عشان يرن والتطبيق مقفول اضغط «إضافة للتقويم» وهيتحط تنبيه ١٥ دقيقة قبل كل موعد في تقويم موبايلك.</p>
+    <p class="hint-text">يعمل التنبيه والتطبيق مفتوح. ولكي يرنّ والتطبيق مغلق، اضغط «إضافة للتقويم» فيُضاف تنبيه قبل كل موعد بـ١٥ دقيقة في تقويم هاتفك.</p>
   </section>
 
   <section id="recitationPlan" class="panel" role="tabpanel">
@@ -2109,13 +2122,13 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
     </div>
 
     <details class="how-to" id="planHowTo">
-      <summary>إزاي أستخدم الشاشة دي؟</summary>
+      <summary>كيف أستخدم هذه الشاشة؟</summary>
       <ol>
         <li>اضغط «تحديد تسميع جديد» أو «سحب الطلاب من المواعيد».</li>
-        <li>اختار الطالب واكتب <b>المقرر</b> اللي هيسمّعه النهاردة.</li>
-        <li>بعد التسميع اختار <b>الإتقان</b>: حافظ، مش حافظ، أو إعادة.</li>
+        <li>اختر الطالب واكتب <b>المقرر</b> الذي سيسمّعه اليوم.</li>
+        <li>بعد التسميع اختر <b>الإتقان</b>: حافظ، مش حافظ، أو إعادة.</li>
         <li>قيّم <b>الحفظ</b> و<b>التجويد</b> من 1 (يحتاج تأسيسًا) إلى 5 (متقن).</li>
-        <li>اضغط <b>تأكيد</b> لتسجيل التسميع. «مقرر إضافي» لو الطالب سمّع أكتر من نوع في نفس اليوم.</li>
+        <li>اضغط <b>تأكيد</b> لتسجيل التسميع. «مقرر إضافي» إن سمّع الطالب أكثر من نوع في اليوم نفسه.</li>
       </ol>
     </details>
 
@@ -2131,7 +2144,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
     <div class="toolbar">
       <button type="button" id="btnAddPlan">＋ تحديد تسميع جديد</button>
       <button type="button" class="secondary" id="btnPullStudents">📥 سحب الطلاب من المواعيد</button>
-      <button type="button" class="secondary" id="btnToggleDonePlan">👁 اللي سمّعوا (0)</button>
+      <button type="button" class="secondary" id="btnToggleDonePlan">👁 من سمّعوا (0)</button>
       <button type="button" class="secondary active-filter" data-qf="plan:all" data-filter-kind="plan" data-filter-val="all">الكل</button>
       <button type="button" class="secondary" data-qf="plan:أساسي" data-filter-kind="plan" data-filter-val="أساسي">أساسي</button>
       <button type="button" class="secondary" data-qf="plan:ماضي قريب" data-filter-kind="plan" data-filter-val="ماضي قريب">ماضي قريب</button>
@@ -2161,7 +2174,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
         <tbody></tbody>
       </table>
     </div>
-    <p class="hint-text">الخطوات: ١) اكتب اسم الطالب والمقرر. ٢) بعد ما يسمّع اختار الإتقان وتقييم الحفظ والتجويد. ٣) اضغط «تأكيد».</p>
+    <p class="hint-text">الخطوات: ١) اكتب اسم الطالب والمقرر. ٢) بعد أن يسمّع، اختر الإتقان وتقييم الحفظ والتجويد. ٣) اضغط «تأكيد».</p>
   </section>
 
   <!-- 3. الحضور والغياب والمتابعة -->
@@ -2175,8 +2188,8 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
       <button type="button" id="btnSyncAll">🔄 تحديث الربط</button>
       <div class="att-filter-group" role="group" aria-label="حالة التسميع والغياب">
         <button type="button" class="secondary active-filter" data-qf="att:all" data-filter-kind="att" data-filter-val="all">الكل</button>
-        <button type="button" class="secondary" data-qf="att:سمّع" data-filter-kind="att" data-filter-val="سمّع">✅ سمّع النهاردة</button>
-        <button type="button" class="secondary" data-qf="att:لم يسمّع" data-filter-kind="att" data-filter-val="لم يسمّع">⏳ لسه ما سمّعش</button>
+        <button type="button" class="secondary" data-qf="att:سمّع" data-filter-kind="att" data-filter-val="سمّع">✅ سمّع اليوم</button>
+        <button type="button" class="secondary" data-qf="att:لم يسمّع" data-filter-kind="att" data-filter-val="لم يسمّع">⏳ لم يسمّع بعد</button>
         <button type="button" class="secondary" data-qf="att:غاب" data-filter-kind="att" data-filter-val="غاب">🚫 لديهم غياب</button>
       </div>
       <input id="searchAtt" class="search-box" type="search" placeholder="بحث باسم الطالب، المقرر، أو الغياب...">
@@ -2208,7 +2221,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
             <th>المقرر المحدد اليوم (قرآن / متن)</th>
             <th>تسميع اليوم</th>
             <th>متوسط الحفظ / التجويد</th>
-            <th>سمّع كام مرة الأسبوع ده؟</th>
+            <th>كم مرة سمّع هذا الأسبوع؟</th>
             <th>غاب كام يوم؟</th>
             <th>إجمالي المواعيد / التسميع</th>
             <th>ملاحظات</th>
@@ -2221,7 +2234,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
 
     <div class="sub-box">
       <div class="sub-box-header">
-        <h3>📌 سجل الغياب المرتبط</h3>
+        <h3>سجل الغياب المرتبط</h3>
         <div class="stats">
           <span class="stat-pill bad" id="absenceLogCount">إجمالي حالات الغياب المسجلة: 0</span>
         </div>
@@ -2246,7 +2259,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
 
   <!-- 4. النسخ والتصدير والطباعة -->
   <section id="pointsZone" class="panel" role="tabpanel">
-    <div class="panel-top"><h2>🌳 النقاط والألعاب</h2></div>
+    <div class="panel-top"><h2>النقاط والألعاب</h2></div>
     <div id="pxTabs"><button type="button" class="secondary active-filter" data-pv="students">الطلاب</button><button type="button" class="secondary" data-pv="leaders">الأوائل</button><button type="button" class="secondary" data-pv="store">المتجر</button><button type="button" class="secondary" data-pv="groups">المجموعات</button><button type="button" class="secondary" data-pv="games">الألعاب</button></div>
     <div id="pxBody"></div>
   </section>
@@ -2268,7 +2281,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
         <p class="hint-text">قفل برقم سري من ٤ أرقام. احفظ نسخة احتياطية قبل تفعيله.</p>
       </div>
       <div class="backup-card" id="reportCard">
-        <h4>📄 تقرير شهري لطالب</h4>
+        <h4>تقرير شهري لطالب</h4>
         <p class="hint-text">تقرير شهري جاهز للطباعة أو PDF.</p>
         <select id="repStudent" aria-label="الطالب"></select>
         <input type="month" id="repMonth" aria-label="الشهر">
@@ -2284,8 +2297,8 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
 
       <div class="backup-card">
         <h4>نسخة احتياطية كاملة (JSON)</h4>
-        <p>احفظ جميع بيانات المواعيد والتسميع في ملف آمن على جهازك للرجوع إليه وقت الحاجة.</p>
-        <button type="button" id="btnExportBackup">💾 تحميل نسخة JSON</button>
+        <p>احفظ كل بياناتك في ملف واحد. شاركه إلى Google Drive أو واتساب أو الإيميل، أو نزّله على الجهاز.</p>
+        <button type="button" id="btnExportBackup">حفظ نسخة احتياطية</button>
       </div>
 
       <div class="backup-card">
@@ -2401,7 +2414,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
       <input type="url" id="ptAdhanCustom" placeholder="رابط ملف الأذان (https://…mp3)" dir="ltr" style="display:none">
       <button type="button" class="secondary" id="ptTestAdhan">🔊 تجربة الأذان</button>
       <button type="button" class="secondary" id="ptSync">🔄 تحديث المواقيت الآن</button>
-      <label class="pt-notify" id="ptWakeLbl" style="display:none"><input type="checkbox" id="ptWake"> 🔆 إبقاء الشاشة مضاءة (الأذان بيشتغل والتطبيق مفتوح بس)</label>
+      <label class="pt-notify" id="ptWakeLbl" style="display:none"><input type="checkbox" id="ptWake"> 🔆 إبقاء الشاشة مضاءة (يعمل الأذان والتطبيق مفتوح فقط)</label>
       <label class="pt-notify"><input type="checkbox" id="ptPre"> تنبيه قبل الصلاة بـ١٠ دقائق</label>
     <div class="toolbar pt-per-prayer" id="ptPerPrayerBox" aria-label="تنبيه كل صلاة">
       <span class="hint-text">تنبيه الصلوات:</span>
@@ -2494,7 +2507,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
       <button type="button" class="danger" id="btnEmptyTrash">🗑️ تفريغ المحذوفات</button>
     </div>
     <div id="trashList"></div>
-    <p class="hint-text">أي حاجة بتتحذف بتفضل هنا 30 يوم وتقدر ترجعها، وبعدها بتتمسح تلقائيًا. السجل بيدخل في النسخة الاحتياطية.</p>
+    <p class="hint-text">يبقى أي عنصر محذوف هنا 30 يومًا ويمكنك استرجاعه، ثم يُمسح تلقائيًا. ويُضاف هذا السجل إلى النسخة الاحتياطية.</p>
   </section>
 
   <section id="mushafZone" class="panel" role="tabpanel">
@@ -2603,7 +2616,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
 <div class="water-modal-backdrop" id="appAlertBackdrop" style="z-index:999" role="dialog" aria-modal="true" aria-labelledby="appAlertTitle">
   <div class="water-modal">
     <div class="water-modal-top">
-      <h3 id="appAlertTitle">🔔 إشعار تِبيان</h3>
+      <h3 id="appAlertTitle">إشعار تِبيان</h3>
       <button type="button" class="water-close-btn" id="appAlertClose" aria-label="إغلاق">✕</button>
     </div>
     <div id="appAlertBody" style="font-size:15px;font-weight:700;line-height:1.7;margin-bottom:14px"></div>
@@ -2637,6 +2650,62 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
   </div>
 </div>
 
+<script src="strings.js"></script>
+<script>
+/* v123: طبقة الترجمة. بالعربي لا تفعل شيئًا (النتيجة مطابقة لـ v122). للتجربة: افتح الرابط بـ ?lang=en أو ?lang=ar */
+(function () {
+  var lang = 'ar', busy = false;
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'ar') localStorage.setItem('quran_platform_ui_lang_v1', q);
+    lang = localStorage.getItem('quran_platform_ui_lang_v1') === 'en' ? 'en' : 'ar';
+  } catch (e) {}
+  var D = window.TB_STRINGS || {}, P = window.TB_PATTERNS || [];
+  var SPLIT = /^([^\u0600-\u06FFA-Za-z0-9«»(]*)([\s\S]*?)(\s*)$/, AR = /[\u0600-\u06FF]/;
+  function core(k) {
+    if (Object.prototype.hasOwnProperty.call(D, k)) return D[k];
+    for (var i = 0; i < P.length; i++) { var m = P[i][0].exec(k); if (m) return P[i][1](m, core); }
+    return null;
+  }
+  function tr(s) {
+    if (lang !== 'en' || typeof s !== 'string' || !AR.test(s)) return s;
+    var p = SPLIT.exec(s); if (!p || !p[2]) return s;
+    var r = core(p[2].replace(/\s+/g, ' '));
+    return r == null ? s : p[1] + r + p[3];
+  }
+  function fixAttrs(el) {
+    ['placeholder', 'title', 'aria-label'].forEach(function (a) {
+      var v = el.getAttribute && el.getAttribute(a); if (v) { var r = tr(v); if (r !== v) el.setAttribute(a, r); }
+    });
+  }
+  function scan(root) {
+    if (lang !== 'en' || !root) return;
+    busy = true;
+    try {
+      if (root.nodeType === 3) { var v0 = root.nodeValue, r0 = tr(v0); if (r0 !== v0) root.nodeValue = r0; return; }
+      if (root.nodeType !== 1) return;
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+      while ((n = w.nextNode())) { var t = n.parentNode && n.parentNode.nodeName; if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEXTAREA') list.push(n); }
+      list.forEach(function (x) { var v = x.nodeValue, r = tr(v); if (r !== v) x.nodeValue = r; });
+      fixAttrs(root);
+      root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(fixAttrs);
+    } finally { busy = false; }
+  }
+  window.tr = tr; window.tbUiLang = function () { return lang; };
+  if (lang !== 'en') return;
+  function start() {
+    scan(document.body);
+    new MutationObserver(function (ms) {
+      if (busy) return;
+      ms.forEach(function (m) {
+        if (m.type === 'characterData') scan(m.target);
+        else m.addedNodes.forEach(scan);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
 <script>
 const DAYS = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const DAY_ICS = { 'السبت': 'SA', 'الأحد': 'SU', 'الاثنين': 'MO', 'الثلاثاء': 'TU', 'الأربعاء': 'WE', 'الخميس': 'TH', 'الجمعة': 'FR' };
@@ -2705,11 +2774,22 @@ function safeStorageGet(key) {
 function safeStorageSet(key, value) {
   try {
     window.localStorage.setItem(key, value);
+    tbMarkDirty(key);
     return true;
   } catch (e) {
     memoryStore[key] = value;
     return false;
   }
+}
+/* v122: عدّاد تعديلات منذ آخر نسخة احتياطية (يُحفظ مباشرة ولا يدخل النسخة) */
+function tbMarkDirty(key) {
+  try {
+    if (!key || key.indexOf('quran_platform_') !== 0) return;
+    if (/water|theme_v1|pin_v1|ptcache|last_backup|dirty_v1|backup_nag|keymig|drive_fileid/.test(key)) return;
+    const n = (Number(window.localStorage.getItem('quran_platform_dirty_v1')) || 0) + 1;
+    window.localStorage.setItem('quran_platform_dirty_v1', String(n));
+    if (n === 15 && typeof tbOnDirtyLimit === 'function') tbOnDirtyLimit();
+  } catch (e) {}
 }
 
 function getTodayISO(refDate = new Date()) {
@@ -2804,7 +2884,7 @@ function updateLiveDateAndTime() {
 }
 
 
-/* ===== v116: نوافذ داخلية بدل رسائل المتصفح (من غير ظهور رابط الموقع) ===== */
+/* ===== v118: نوافذ داخلية بدل رسائل المتصفح (من غير ظهور رابط الموقع) ===== */
 function tbDialog(o) {
   return new Promise(resolve => {
     const ov = document.createElement('div');
@@ -2857,7 +2937,7 @@ function tbPrompt(message, kind) {
   return tbDialog({ message, input: kind || 'text', cancel: null, buttons: [{ label: 'تأكيد', value: i => i.value }, { label: 'إلغاء', cls: 'secondary', value: null }] });
 }
 
-/* ===== v116: تعارض المواعيد ===== */
+/* ===== v118: تعارض المواعيد ===== */
 function timesOverlap(f1, t1, f2, t2) { return !!(f1 && t1 && f2 && t2) && f1 < t2 && f2 < t1; }
 function fmtSlot(f, t) { return (typeof formatTime12Ar === 'function' ? formatTime12Ar(f) + ' - ' + formatTime12Ar(t) : f + ' - ' + t); }
 
@@ -2886,7 +2966,7 @@ async function askConflict(lines, canGroup) {
   if (canGroup) buttons.push({ label: '👥 أضيفه معه كمجموعة', value: 'group' });
   buttons.push({ label: 'احفظ رغم التعارض', cls: 'secondary', value: 'keep' });
   buttons.push({ label: 'تعديل الوقت', cls: 'secondary', value: 'edit' });
-  return tbDialog({ title: '⚠️ فيه تعارض في المواعيد', message: lines.join('\n'), cancel: 'edit', buttons });
+  return tbDialog({ title: 'تعارض في المواعيد', message: lines.join('\n'), cancel: 'edit', buttons });
 }
 
 let apptConflictTimer = null;
@@ -2916,7 +2996,7 @@ async function checkApptConflict(tr) {
   const sig = [name, date, f, t, hits.map(h => h.name).join(',')].join('|');
   if (apptConflictAsked.has(sig)) return;
   apptConflictAsked.add(sig);
-  const lines = ['«' + name + '» (' + fmtSlot(f, t) + ') بيتعارض مع:'].concat(hits.map(h => '• «' + h.name + '» (' + fmtSlot(h.from, h.to) + ')'));
+  const lines = ['«' + name + '» (' + fmtSlot(f, t) + ') يتعارض مع:'].concat(hits.map(h => '• «' + h.name + '» (' + fmtSlot(h.from, h.to) + ')'));
   const choice = await askConflict(lines, true);
   if (choice === 'group') {
     const h0 = hits[0];
@@ -3253,7 +3333,7 @@ function addRow(kind, values = [], focusFirst = false) {
       const needed = [[5, 'الإتقان'], [6, 'تقييم الحفظ'], [7, 'تقييم التجويد']];
       const missing = needed.find(([i]) => controls[i] && !controls[i].value);
       if (missing) {
-        showToast('اختار «' + missing[1] + '» الأول، وبعدها اضغط تأكيد');
+        showToast('اختر «' + missing[1] + '» أولًا، ثم اضغط «تأكيد»');
         controls[missing[0]].focus();
         return;
       }
@@ -3609,7 +3689,7 @@ function setStudentDayTime(studentName, day, field, val) {
   if (cur2 && cur2.from && cur2.to && cur2.to > cur2.from) {
     const cf = findWeeklyConflicts(clean, { [day]: cur2 });
     if (cf.length) {
-      askConflict(['«' + clean + '» يوم ' + day + ' بيتعارض مع:'].concat(cf.map(c => '• «' + c.name + '» (' + fmtSlot(c.from, c.to) + ')')), true).then(ch => {
+      askConflict(['«' + clean + '» يوم ' + day + ' يتعارض مع:'].concat(cf.map(c => '• «' + c.name + '» (' + fmtSlot(c.from, c.to) + ')')), true).then(ch => {
         if (ch !== 'group') return;
         const m2 = readWeeklyScheduleMap();
         const gid = ((m2[cf[0].key] || {}).groups || {})[day] || ('g' + Date.now().toString(36));
@@ -3754,7 +3834,7 @@ function openAddStudentDialog() {
   const grpBtn = document.createElement('button');
   grpBtn.type = 'button';
   grpBtn.className = 'secondary';
-  grpBtn.textContent = '👥 مجموعة طلاب (اختار أو أنشئ)';
+  grpBtn.textContent = '👥 مجموعة طلاب (اختر أو أنشئ)';
   grpBtn.addEventListener('click', () => { ov.remove(); chooseGroupForSchedule(); });
   card.appendChild(grpBtn);
 
@@ -3768,6 +3848,16 @@ function openAddStudentDialog() {
   modeInp.add(new Option('نظام الحضور', ''));
   MODES.forEach(m => modeInp.add(new Option(m, m)));
   card.appendChild(modeInp);
+  const tzInp = document.createElement('select');
+  tzInp.setAttribute('aria-label', 'بلد الطالب');
+  tzInp.add(new Option('بلد الطالب (إن كان خارج مصر)', ''));
+  TB_TZ.forEach(([v, l]) => tzInp.add(new Option(l, v)));
+  card.appendChild(tzInp);
+  const lgInp = document.createElement('select');
+  lgInp.setAttribute('aria-label', 'لغة رسائل الطالب');
+  lgInp.add(new Option('لغة الرسائل', '')); lgInp.add(new Option('عربي', 'ar')); lgInp.add(new Option('English', 'en'));
+  lgInp.value = tbDefaultLang();
+  card.appendChild(lgInp);
 
   const startLbl = document.createElement('div');
   startLbl.textContent = 'أول يوم اشتراك:';
@@ -3857,7 +3947,7 @@ function openAddStudentDialog() {
     if (!clean) { showToast('اكتب اسم الطالب أولًا'); nameInp.focus(); return; }
     if (hasCombinedName(clean)) {
       const parts = splitCombinedNames(clean);
-      if (await tbConfirm('كتبت ' + parts.length + ' أسماء (' + parts.join('، ') + '). أعملهم مجموعة، وكل طالب له تسميعه وحضوره وغيابه؟', 'اعمل مجموعة')) {
+      if (await tbConfirm('كتبت ' + parts.length + ' أسماء (' + parts.join('، ') + '). أأجعلهم مجموعة، ولكل طالب تسميعه وحضوره وغيابه؟', 'أنشئ مجموعة')) {
         parts.forEach(n => ensureRosterStudent(n));
         const gl = readGroups(); const gid = 'g' + Date.now().toString(36);
         gl.push({ id: gid, name: parts.slice(0, 2).join(' + ') + (parts.length > 2 ? ' …' : ''), members: parts, days: [], dayTimes: {} });
@@ -3879,7 +3969,7 @@ function openAddStudentDialog() {
     const newGroups = {};
     const otherGroups = {};
     if (conflicts.length) {
-      const lines = ['«' + clean + '» بيتعارض مع:'].concat(conflicts.map(c => '• يوم ' + c.day + ': «' + c.name + '» (' + fmtSlot(c.from, c.to) + ')'));
+      const lines = ['«' + clean + '» يتعارض مع:'].concat(conflicts.map(c => '• يوم ' + c.day + ': «' + c.name + '» (' + fmtSlot(c.from, c.to) + ')'));
       const choice = await askConflict(lines, true);
       if (choice === 'edit') return;
       if (choice === 'group') {
@@ -3897,6 +3987,7 @@ function openAddStudentDialog() {
     unhideRosterStudent(clean);
     if (startInp.value) setStudentSubscriptionDetails(clean, { startDate: startInp.value }, true);
     if (modeInp.value) setStudentSubscriptionDetails(clean, { mode: modeInp.value }, true);
+    if (tzInp.value || lgInp.value) setStudentSubscriptionDetails(clean, { tz: tzInp.value, lang: lgInp.value }, true);
     const mapObj = readWeeklyScheduleMap();
     const key = studentKey(clean);
     const cur = mapObj[key] || {};
@@ -4079,7 +4170,7 @@ function renderWeeklyScheduleTable() {
           inp.type = 'time';
           inp.value = (st.dayTimes && st.dayTimes[d] && st.dayTimes[d][f]) || '';
           inp.setAttribute('aria-label', `${lab} ${d} لـ ${st.name}`);
-          inp.title = `${lab} (فاضي = نفس الوقت العام)`;
+          inp.title = `${lab} (فارغ = الوقت العام نفسه)`;
           inp.addEventListener('change', () => setStudentDayTime(st.name, d, f, inp.value));
           const l = document.createElement('label');
           l.textContent = lab;
@@ -4091,7 +4182,7 @@ function renderWeeklyScheduleTable() {
       });
       const note = document.createElement('div');
       note.className = 'dt-note';
-      note.textContent = 'اترك الخانة فاضية ليأخذ اليوم الوقت العام فوق.';
+      note.textContent = 'اترك الخانة فارغة ليأخذ اليوم الوقت العام أعلاه.';
       det.appendChild(note);
       timeTd.appendChild(det);
     }
@@ -4284,8 +4375,8 @@ function renderAttendanceHub() {
 
   statsEl.innerHTML =
     `<span class="stat-pill">عدد الطلاب: ${list.length}</span>` +
-    `<span class="stat-pill ok">سمّعوا النهاردة: ${heardStudents}</span>` +
-    `<span class="stat-pill warn">لسه ما سمّعوش: ${notHeardStudents}</span>` +
+    `<span class="stat-pill ok">سمّعوا اليوم: ${heardStudents}</span>` +
+    `<span class="stat-pill warn">لم يسمّعوا بعد: ${notHeardStudents}</span>` +
     `<span class="stat-pill bad">لديهم غياب: ${absentStudents}</span>`;
 
   tbody.innerHTML = '';
@@ -4578,10 +4669,10 @@ function addToTrash(type, label, payload) {
 function dropTrash(id) { writeTrash(readTrash().filter(it => it.id !== id)); }
 
 function trashTypeLabel(it) {
-  if (it.type === 'student') return '👤 طالب';
-  if (it.type === 'absence') return '🚫 غياب';
-  if (it.type === 'appt') return '📅 موعد';
-  if (it.type === 'plan') return '📖 تسميع';
+  if (it.type === 'student') return 'طالب';
+  if (it.type === 'absence') return 'غياب';
+  if (it.type === 'appt') return 'موعد';
+  if (it.type === 'plan') return 'تسميع';
   return 'عنصر';
 }
 function trashGroup(it) { return it.type === 'student' ? 'student' : it.type === 'absence' ? 'absence' : 'row'; }
@@ -4596,7 +4687,7 @@ function renderTrash() {
   stats.innerHTML = `<span class="stat-pill ${all.length ? 'warn' : ''}">المحذوفات: ${all.length}</span>`;
   box.innerHTML = '';
   if (!list.length) {
-    box.innerHTML = tibyanEmptyCardHtml('لا توجد عناصر محذوفة', 'أي طالب أو غياب أو موعد تحذفه هيظهر هنا وتقدر ترجعه.');
+    box.innerHTML = tibyanEmptyCardHtml('لا توجد عناصر محذوفة', 'يظهر هنا أي طالب أو غياب أو موعد تحذفه، ويمكنك استرجاعه.');
     return;
   }
   list.forEach(it => {
@@ -4606,7 +4697,7 @@ function renderTrash() {
     card.className = 'trash-card';
     card.innerHTML =
       `<div class="tc-top"><span class="tc-name">${escapeHTML(it.label)}</span><span class="badge neutral">${trashTypeLabel(it)}</span></div>` +
-      `<div class="tc-meta">اتحذف: ${escapeHTML(when)} — يتبقى ${left} يوم قبل المسح التلقائي</div>`;
+      `<div class="tc-meta">حُذف: ${escapeHTML(when)} — يتبقى ${left} يوم قبل المسح التلقائي</div>`;
     const act = document.createElement('div');
     act.className = 'tc-actions';
     const rb = document.createElement('button');
@@ -4615,7 +4706,7 @@ function renderTrash() {
     const db = document.createElement('button');
     db.type = 'button'; db.className = 'danger'; db.textContent = 'حذف نهائي';
     db.addEventListener('click', async () => {
-      if (!(await tbConfirm('حذف «' + it.label + '» نهائيًا؟ مش هتقدر ترجعه بعد كده.', 'حذف نهائي'))) return;
+      if (!(await tbConfirm('حذف «' + it.label + '» نهائيًا؟ لا يمكن التراجع عن ذلك.', 'حذف نهائي'))) return;
       dropTrash(it.id); renderTrash(); showToast('تم الحذف نهائيًا');
     });
     act.appendChild(rb); act.appendChild(db);
@@ -4666,8 +4757,8 @@ async function restoreTrashItem(id) {
 
 async function emptyTrash() {
   const n = readTrash().length;
-  if (!n) { showToast('سجل المحذوفات فاضي'); return; }
-  if (!(await tbConfirm('مسح كل المحذوفات (' + n + ') نهائيًا؟ مش هتقدر ترجعهم.', 'مسح الكل'))) return;
+  if (!n) { showToast('سجل المحذوفات فارغ'); return; }
+  if (!(await tbConfirm('مسح كل المحذوفات (' + n + ') نهائيًا؟ لا يمكن التراجع عن ذلك.', 'مسح الكل'))) return;
   writeTrash([]); renderTrash(); showToast('تم تفريغ المحذوفات');
 }
 
@@ -4764,7 +4855,10 @@ function setStudentSubscriptionDetails(studentName, patch = {}, silentToast = fa
     paidDate: nextDate,
     paidConfirmed: nextPaid === 'مدفوع' ? nextConfirmed : false,
     startDate: patch.startDate !== undefined ? patch.startDate : (cur.startDate || ''),
-    mode: patch.mode !== undefined ? patch.mode : (cur.mode || '')
+    mode: patch.mode !== undefined ? patch.mode : (cur.mode || ''),
+    tz: patch.tz !== undefined ? patch.tz : (cur.tz || ''),
+    lang: patch.lang !== undefined ? patch.lang : (cur.lang || ''),
+    phone: patch.phone !== undefined ? patch.phone : (cur.phone || '')
   };
 
   if (idx >= 0) {
@@ -5000,6 +5094,17 @@ function renderStudentsTotalTable() {
     repBtn.setAttribute('aria-label', `تقرير الطالب ${s.name}`);
     repBtn.addEventListener('click', () => openStudentReport(s.name));
     nameTd.appendChild(repBtn);
+    const prof = getStudentProfile(s.name);
+    const info = document.createElement('div');
+    info.style.cssText = 'font-size:12.5px;opacity:.85;margin-top:4px';
+    info.textContent = (prof.tz ? tbTzLabel(prof.tz) : '') + (prof.lang ? (prof.tz ? ' · ' : '') + (prof.lang === 'en' ? 'English' : 'العربية') : '');
+    if (info.textContent) nameTd.appendChild(info);
+    const profBtn = document.createElement('button');
+    profBtn.type = 'button'; profBtn.className = 'secondary';
+    profBtn.textContent = 'بلد الطالب ولغته';
+    profBtn.setAttribute('aria-label', `بلد ${s.name} ولغته`);
+    profBtn.addEventListener('click', () => openStudentProfileDialog(s.name));
+    nameTd.appendChild(profBtn);
 
     const modeTd = tr.insertCell();
     const modeSel2 = document.createElement('select');
@@ -5303,7 +5408,7 @@ function renderAdhkarSectionBase() {
     const catSpan = document.createElement('span');
     catSpan.className = 'dhikr-cat-badge';
     const catName = d.category || 'عام';
-    catSpan.textContent = catName === 'الصباح' ? '🌅 أذكار الصباح' : (catName === 'المساء' ? '🌇 أذكار المساء' : '📿 أذكار عامة');
+    catSpan.textContent = catName === 'الصباح' ? 'أذكار الصباح' : (catName === 'المساء' ? 'أذكار المساء' : 'أذكار عامة');
 
     const titleEl = document.createElement('p');
     titleEl.className = 'dhikr-title';
@@ -5398,15 +5503,208 @@ function filterByQuick(kind, value) {
 function isBlankPlanRow(tr) {
   return getRowControls(tr).every((c, i) => i === 1 || i === 2 || i === 8 || !String(c.value || '').trim());
 }
+/* ===== v118: الطلاب من برّه مصر — بلد/لغة/رقم لكل طالب + موعد الحصة بتوقيته + رسالة تذكير ===== */
+const TB_TZ = [
+  ['Africa/Cairo', 'مصر'], ['Asia/Riyadh', 'السعودية'], ['Asia/Dubai', 'الإمارات'], ['Asia/Kuwait', 'الكويت'], ['Asia/Qatar', 'قطر'],
+  ['Asia/Bahrain', 'البحرين'], ['Asia/Muscat', 'عُمان'], ['Asia/Amman', 'الأردن'], ['Asia/Beirut', 'لبنان'], ['Asia/Damascus', 'سوريا'],
+  ['Asia/Baghdad', 'العراق'], ['Asia/Aden', 'اليمن'], ['Africa/Khartoum', 'السودان'], ['Africa/Tripoli', 'ليبيا'], ['Africa/Tunis', 'تونس'],
+  ['Africa/Algiers', 'الجزائر'], ['Africa/Casablanca', 'المغرب'], ['Europe/Istanbul', 'تركيا'], ['Europe/London', 'بريطانيا'],
+  ['Europe/Paris', 'فرنسا'], ['Europe/Berlin', 'ألمانيا'], ['Europe/Amsterdam', 'هولندا'], ['Europe/Madrid', 'إسبانيا'], ['Europe/Rome', 'إيطاليا'],
+  ['Europe/Stockholm', 'السويد'], ['Europe/Moscow', 'روسيا (موسكو)'], ['America/New_York', 'أمريكا — نيويورك (الشرق)'],
+  ['America/Chicago', 'أمريكا — شيكاغو (الوسط)'], ['America/Denver', 'أمريكا — دنفر'], ['America/Los_Angeles', 'أمريكا — لوس أنجلوس'],
+  ['America/Toronto', 'كندا — تورنتو'], ['America/Vancouver', 'كندا — فانكوفر'], ['America/Sao_Paulo', 'البرازيل'], ['Africa/Lagos', 'نيجيريا'],
+  ['Africa/Nairobi', 'كينيا'], ['Africa/Johannesburg', 'جنوب أفريقيا'], ['Asia/Tehran', 'إيران'], ['Asia/Kabul', 'أفغانستان'], ['Asia/Karachi', 'باكستان'],
+  ['Asia/Kolkata', 'الهند'], ['Asia/Dhaka', 'بنجلاديش'], ['Asia/Kuala_Lumpur', 'ماليزيا'], ['Asia/Jakarta', 'إندونيسيا (جاكرتا)'],
+  ['Asia/Singapore', 'سنغافورة'], ['Asia/Manila', 'الفلبين'], ['Asia/Shanghai', 'الصين'], ['Asia/Tokyo', 'اليابان'],
+  ['Australia/Sydney', 'أستراليا (سيدني)'], ['Pacific/Auckland', 'نيوزيلندا']
+];
+function tbTzLabel(tz) { const x = TB_TZ.find(t => t[0] === tz); return x ? x[1] : (tz || ''); }
+function tbDeviceTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo'; } catch (e) { return 'Africa/Cairo'; } }
+const tbDtfCache = {};
+function tbOffsetMin(tz, ts) {
+  const f = tbDtfCache[tz] || (tbDtfCache[tz] = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+  const o = {}; f.formatToParts(new Date(ts)).forEach(x => { o[x.type] = x.value; });
+  const asUTC = Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute, +o.second);
+  return Math.round((asUTC - Math.floor(ts / 1000) * 1000) / 60000);
+}
+function tbWallToInstant(dateISO, hhmm, tz) {
+  const [y, m, d] = dateISO.split('-').map(Number), [H, M] = hhmm.split(':').map(Number);
+  const guess = Date.UTC(y, m - 1, d, H, M);
+  let ts = guess - tbOffsetMin(tz, guess) * 60000;
+  ts = guess - tbOffsetMin(tz, ts) * 60000;
+  return ts;
+}
+function getStudentProfile(name) {
+  const it = readRosterStudents().find(i => studentKey(i.name) === studentKey(name)) || {};
+  return { tz: it.tz || '', lang: it.lang || '', phone: it.phone || '' };
+}
+/* موعد الحصة عند الطالب: null لو مفيش بلد أو التوقيت نفسه */
+function tbStudentTime(name, hhmm, dateISO) {
+  try {
+    const pr = getStudentProfile(name);
+    if (!pr.tz || !hhmm || !dateISO) return null;
+    const mine = tbDeviceTz();
+    if (pr.tz === mine) return null;
+    const ts = tbWallToInstant(dateISO, hhmm, mine);
+    if (tbOffsetMin(pr.tz, ts) === tbOffsetMin(mine, ts)) return null;
+    const day = tz => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ts));
+    const shift = Math.round((Date.parse(day(pr.tz)) - Date.parse(day(mine))) / 86400000);
+    const t = (loc, extra) => new Intl.DateTimeFormat(loc, { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: pr.tz, ...(extra || {}) }).format(new Date(ts));
+    const wd = loc => new Intl.DateTimeFormat(loc, { weekday: 'long', timeZone: pr.tz }).format(new Date(ts));
+    return { tz: pr.tz, shift, ar: t('ar-EG'), en: t('en-US'), enTz: new Intl.DateTimeFormat('en-US', { timeZone: pr.tz, timeZoneName: 'short' }).formatToParts(new Date(ts)).find(x => x.type === 'timeZoneName')?.value || '', wdAr: wd('ar-EG'), wdEn: wd('en-US') };
+  } catch (e) { return null; }
+}
+function tbDateForDayName(dayName) {
+  for (let k = 0; k < 7; k++) { const iso = getTodayISO(new Date(Date.now() + k * 86400000)); if (getArabicDayName(iso) === dayName) return iso; }
+  return getTodayISO();
+}
+function tbPhoneDigits(v) { return String(v || '').replace(/[^\d]/g, '').replace(/^00/, ''); }
+
+async function openStudentProfileDialog(name) {
+  const pr = getStudentProfile(name);
+  const mk = (tag, css) => { const e = document.createElement(tag); if (css) e.style.cssText = css; return e; };
+  const lab = txt => { const l = mk('div', 'font-weight:700;margin-top:4px'); l.textContent = txt; return l; };
+  const tzSel = mk('select'); tzSel.add(new Option('نفس توقيتي', ''));
+  TB_TZ.forEach(([v, l]) => tzSel.add(new Option(l, v))); tzSel.value = pr.tz;
+  const lgSel = mk('select'); lgSel.add(new Option('غير محددة', '')); lgSel.add(new Option('العربية', 'ar')); lgSel.add(new Option('English', 'en')); lgSel.value = pr.lang;
+  const ph = mk('input'); ph.type = 'tel'; ph.dir = 'ltr'; ph.placeholder = 'بالصيغة الدولية، مثل 447700900123'; ph.value = pr.phone;
+  /* توضيح الخصوصية (v120): لا يخرج أي بيان عن الطالب من الجهاز */
+  const privNote = mk('div', 'font-size:12.5px;line-height:1.8;color:var(--muted);margin-top:6px');
+  privNote.textContent = 'يُحفظ بلد الطالب ولغته ورقم واتساب على جهازك فقط، ولا يُرسَل أيٌّ منها إلى أي جهة. وتُرسَل رسالة التذكير من حسابك على واتساب بعد مراجعتك لها.';
+  const res = await tbDialog({
+    title: 'بيانات الطالب «' + name + '»', message: 'يُستخدم بلد الطالب لعرض موعد الحلقة بتوقيته، وتحدّد اللغةُ لغةَ رسالة التذكير.',
+    nodes: [lab('بلد الطالب'), tzSel, lab('لغة الرسائل'), lgSel, lab('رقم واتساب (اختياري)'), ph, privNote], cancel: null,
+    buttons: [{ label: 'حفظ', value: () => ({ tz: tzSel.value, lang: lgSel.value, phone: tbPhoneDigits(ph.value) }) }, { label: 'إلغاء', cls: 'secondary', value: null }]
+  });
+  if (!res) return;
+  setStudentSubscriptionDetails(name, res, true);
+  showToast('تم حفظ بيانات «' + name + '»');
+}
+
+/* ===== v119 — المرحلة ١: دليل أسلوب النصوص (فصحى مبسّطة مهذّبة) =====
+   ١) صيغة «يُرجى / يمكنك / نسأل الله» بدل الأوامر المباشرة والعامية.
+   ٢) مصطلحات ثابتة: طالب، حلقة، تسميع، ولي الأمر.
+   ٣) فئات الطلاب: «ناطقون بالعربية» / «ناطقون بغيرها» / «الفئتان معًا».
+   ٤) أي نص جديد يُكتب بهذا الأسلوب.
+   ٥) (v120) لا إيموجي في الرسائل والإشعارات والعناوين؛ الأيقونات للأزرار فقط عبر طبقة SVG.
+   ٧) (v121) أرقام الوقت تمر عبر arMinutes() لضبط المفرد والمثنى والجمع.
+   ٦) (v120) الرمز 👥 المخزَّن داخل ملاحظة الموعد علامة بيانات (مجموعة) ولا يُحذف. */
+const TB_REMIND_TPL_KEY = 'quran_platform_remind_tpl_v1';
+const TB_REMIND_DEFAULT = {
+  ar: {
+    lesson: 'السلام عليكم ورحمة الله وبركاته، {name}\nنذكّركم بموعد حلقة القرآن يوم {day} {time}{zone}.\nيسعدنا لقاؤكم، وجزاكم الله خيرًا.',
+    absent: 'السلام عليكم ورحمة الله وبركاته، {name}\nافتقدناكم اليوم في حلقة القرآن، نسأل الله أن يكون المانع خيرًا.\nيسعدنا تواصلكم متى تيسّر لتحديد موعد بديل.'
+  },
+  en: {
+    lesson: 'Assalamu alaykum {name},\nThis is a kind reminder of your Quran lesson on {day} {time}{zone}.\nWe look forward to seeing you, in sha Allah.',
+    absent: 'Assalamu alaykum {name},\nWe missed you at today’s Quran lesson, and we hope all is well.\nPlease let us know when it is convenient to arrange a make-up session.'
+  }
+};
+function tbRemindStore() { try { return JSON.parse(safeStorageGet(TB_REMIND_TPL_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function tbRemindTpl(lang, kind) {
+  const s = tbRemindStore();
+  if (s[lang] && typeof s[lang][kind] === 'string' && s[lang][kind].trim()) return s[lang][kind];
+  return TB_REMIND_DEFAULT[lang][kind];
+}
+function tbRemindTplSave(lang, kind, text) {
+  const s = tbRemindStore(); s[lang] = s[lang] || {};
+  if (text == null) delete s[lang][kind]; else s[lang][kind] = text;
+  safeStorageSet(TB_REMIND_TPL_KEY, JSON.stringify(s));
+}
+function tbRemindFill(tpl, v) {
+  return tpl.replace(/\{(name|day|time|zone)\}/g, (m, k) => v[k] || '')
+    .replace(/[ \t]{2,}/g, ' ').replace(/ +([.،,])/g, '$1').replace(/[ \t]+\n/g, '\n');
+}
+async function tbTemplateEditor(lang, kind) {
+  const t = document.createElement('textarea');
+  t.rows = 7; t.style.cssText = 'width:100%;line-height:1.7'; t.dir = lang === 'en' ? 'ltr' : 'rtl';
+  t.value = tbRemindTpl(lang, kind);
+  const hint = document.createElement('div');
+  hint.style.cssText = 'font-size:13px;line-height:1.8;opacity:.85';
+  hint.textContent = 'يمكنك استخدام الرموز التالية وسيستبدلها التطبيق تلقائيًا: {name} اسم الطالب، {day} اليوم، {time} الموعد، {zone} بلد الطالب. يُحفظ التعديل ويُستخدم في جميع الرسائل بهذه اللغة.';
+  const res = await tbDialog({
+    title: 'صيغة الرسالة (' + (lang === 'en' ? 'الإنجليزية' : 'العربية') + ')', nodes: [t, hint], cancel: null,
+    buttons: [
+      { label: 'حفظ', value: () => { if (!t.value.trim()) { showToast('يُرجى كتابة نص الرسالة'); return undefined; } return { act: 'save', text: t.value }; } },
+      { label: 'استعادة الصيغة الأصلية', cls: 'secondary', value: { act: 'reset' } },
+      { label: 'إلغاء', cls: 'secondary', value: null }
+    ]
+  });
+  if (!res) return;
+  if (res.act === 'reset') { tbRemindTplSave(lang, kind, null); showToast('تمت استعادة الصيغة الأصلية'); }
+  else { tbRemindTplSave(lang, kind, res.text); showToast('تم حفظ الصيغة'); }
+}
+
+async function studentReminderFlow(name, from, dayName) {
+  const pr = getStudentProfile(name);
+  const dateISO = tbDateForDayName(dayName);
+  const loc = tbStudentTime(name, from, dateISO);
+  const lang = pr.lang === 'en' ? 'en' : 'ar';
+  const timeAr = loc ? loc.ar : (from ? formatTime12Ar(from) : '');
+  const timeEn = loc ? loc.en : (from ? new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' }).format(new Date(Date.UTC(2000, 0, 1, +from.split(':')[0], +from.split(':')[1]))) : '');
+  let vals;
+  if (lang === 'en') {
+    const dEn = loc ? loc.wdEn : new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: tbDeviceTz() }).format(new Date(tbWallToInstant(dateISO, from || '12:00', tbDeviceTz())));
+    vals = { name, day: dEn, time: timeEn ? 'at ' + timeEn : '', zone: loc ? ' (' + tbTzLabelEn(loc.tz) + ' time' + (loc.enTz ? ', ' + loc.enTz : '') + ')' : '' };
+  } else {
+    vals = { name, day: loc ? loc.wdAr : dayName, time: timeAr ? 'الساعة ' + timeAr : '', zone: loc ? ' بتوقيت ' + tbTzLabel(loc.tz) : '' };
+  }
+  const kindSel = document.createElement('select');
+  kindSel.add(new Option('تذكير بموعد الحلقة', 'lesson')); kindSel.add(new Option('رسالة بعد الغياب', 'absent'));
+  const ta = document.createElement('textarea');
+  ta.rows = 6; ta.style.cssText = 'width:100%;line-height:1.7'; ta.dir = lang === 'en' ? 'ltr' : 'rtl';
+  const build = () => tbRemindFill(tbRemindTpl(lang, kindSel.value), vals);
+  ta.value = build();
+  kindSel.addEventListener('change', () => { ta.value = build(); });
+  const edit = document.createElement('button');
+  edit.type = 'button'; edit.className = 'secondary'; edit.textContent = 'تخصيص صيغة الرسالة';
+  edit.addEventListener('click', async () => { await tbTemplateEditor(lang, kindSel.value); ta.value = build(); });
+  const res = await tbDialog({
+    title: 'رسالة إلى «' + name + '»', nodes: [kindSel, ta, edit], cancel: null,
+    buttons: [{ label: 'فتح واتساب', value: () => ({ act: 'wa', text: ta.value }) }, { label: 'نسخ الرسالة', cls: 'secondary', value: () => ({ act: 'copy', text: ta.value }) }, { label: 'إلغاء', cls: 'secondary', value: null }]
+  });
+  if (!res) return;
+  if (res.act === 'copy') {
+    try { await navigator.clipboard.writeText(res.text); showToast('تم نسخ الرسالة'); } catch (e) { showToast('تعذّر النسخ، يُرجى نسخ الرسالة يدويًا'); }
+    return;
+  }
+  const num = tbPhoneDigits(pr.phone);
+  window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(res.text), '_blank', 'noopener');
+}
+function tbTzLabelEn(tz) { return String(tz || '').split('/').pop().replace(/_/g, ' '); }
+
+/* الفئة الغالبة من طلاب المعلم: ناطقون بالعربية / ناطقون بغيرها / الفئتان معًا */
+function tbAudience() { return safeStorageGet('quran_platform_audience_v1') || ''; }
+function tbDefaultLang() { const a = tbAudience(); return a === 'non' ? 'en' : a === 'ar' ? 'ar' : ''; }
+async function askAudienceOnce() {
+  if (tbAudience()) return;
+  const ch = await tbDialog({
+    title: 'لتهيئة التطبيق بما يناسبك', message: 'يُرجى اختيار الفئة الغالبة من طلابك، لنضبط لغة الرسائل الافتراضية وعرض مواعيد الحصص بتوقيت الطالب.\nيمكنك تغيير اختيارك لاحقًا من تبويب «الطلاب»، أو تخطي هذه الخطوة الآن.',
+    cancel: 'skip',
+    buttons: [{ label: 'طلاب ناطقون بالعربية', value: 'ar' }, { label: 'طلاب ناطقون بغيرها', value: 'non' }, { label: 'الفئتان معًا', value: 'both' }, { label: 'تخطي', cls: 'secondary', value: 'skip' }]
+  });
+  safeStorageSet('quran_platform_audience_v1', ch || 'skip');
+  try { refreshAllViews(); } catch (e) {}
+}
+(function audienceBoot() {
+  let tries = 0;
+  const t = setInterval(() => {
+    tries++;
+    if (tbAudience() || tries > 12) { clearInterval(t); return; }
+    if (document.getElementById('tbTour') || document.querySelector('.tb-upd-open')) return;
+    clearInterval(t); askAudienceOnce();
+  }, 3000);
+})();
+
 let showDonePlan = false;
 function updateDoneToggle() {
   const b = document.getElementById('btnToggleDonePlan');
   if (!b) return;
   const n = [...getTable('plan').tBodies[0].rows].filter(tr => { const c = getRowControls(tr); return c[4]?.value === 'سمّع' && c[1]?.value === getTodayISO(); }).length;
-  b.textContent = showDonePlan ? '🙈 إخفاء اللي سمّعوا' : '👁 اللي سمّعوا (' + n + ')';
+  b.textContent = showDonePlan ? '🙈 إخفاء من سمّعوا' : '👁 من سمّعوا (' + n + ')';
 }
 
-/* ===== v116: إضافة طلاب التسميع تلقائيًا ===== */
+/* ===== v118: إضافة طلاب التسميع تلقائيًا ===== */
 function autoPlanKey() { return 'quran_platform_autoplan_removed_v1'; }
 function readAutoPlanRemoved() {
   try { const o = JSON.parse(safeStorageGet(autoPlanKey()) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
@@ -5453,9 +5751,9 @@ function autoPullPlanToday() {
   return added;
 }
 
-/* ===== v116: نظام المجموعات ===== */
+/* ===== v118: نظام المجموعات ===== */
 function groupsKey() { return 'quran_platform_circles_v1'; }
-/* مجموعات الحلقة (v109-v116 كانت بتتخزن بالغلط في مفتاح مجموعات النقاط) — ننقلها لمفتاحها وندي النقاط مجموعاتها */
+/* مجموعات الحلقة (v109-v118 كانت بتتخزن بالغلط في مفتاح مجموعات النقاط) — ننقلها لمفتاحها وندي النقاط مجموعاتها */
 function migrateGroupsKey() {
   try {
     const old = JSON.parse(safeStorageGet('quran_platform_groups_v1') || '[]');
@@ -5551,7 +5849,7 @@ async function pickStudents(o) {
   const picked = new Set();
   const search = document.createElement('input');
   search.type = 'search';
-  search.placeholder = '🔍 ابحث باسم الطالب...';
+  search.placeholder = 'ابحث باسم الطالب...';
   const hint = document.createElement('div');
   hint.style.cssText = 'color:var(--muted);font-size:13px;min-height:18px';
   const box = document.createElement('div');
@@ -5605,7 +5903,7 @@ async function pickStudents(o) {
       r.addEventListener('click', () => { typed.forEach(n => { if (!pool.includes(n)) pool.unshift(n); picked.add(n); }); search.value = ''; render(); });
       box.appendChild(r);
     } else if (!list.length) {
-      const e = document.createElement('div'); e.textContent = 'مفيش نتيجة'; e.style.color = 'var(--muted)'; box.appendChild(e);
+      const e = document.createElement('div'); e.textContent = 'لا توجد نتيجة'; e.style.color = 'var(--muted)'; box.appendChild(e);
     }
     refreshBtn();
   }
@@ -5618,7 +5916,7 @@ async function pickStudents(o) {
     if (list.length === 1) { picked.add(list[0]); search.value = ''; render(); }
   });
   const buttons = [{ label: o.okLabel || 'إضافة', value: () => picked.size ? { names: [...picked] } : undefined }];
-  if (o.allowBlank) buttons.push({ label: 'صف فاضي', cls: 'secondary', value: () => ({ names: [], blank: true }) });
+  if (o.allowBlank) buttons.push({ label: 'صف فارغ', cls: 'secondary', value: () => ({ names: [], blank: true }) });
   buttons.push({ label: 'إلغاء', cls: 'secondary', value: null });
   return tbDialog({
     title: o.title, nodes, cancel: null, buttons,
@@ -5641,7 +5939,7 @@ async function openAddPlanPicker() {
 }
 
 async function createGroupFlow() {
-  const res = await pickStudents({ title: 'مجموعة جديدة — اختار الأعضاء', pool: pickerStudentNames(), okLabel: 'التالي' });
+  const res = await pickStudents({ title: 'مجموعة جديدة — اختر الأعضاء', pool: pickerStudentNames(), okLabel: 'التالي' });
   if (!res || !res.names.length) return;
   const def = res.names.slice(0, 2).join(' + ') + (res.names.length > 2 ? ' …' : '');
   const nm = await tbDialog({ title: 'اسم المجموعة', input: 'text', cancel: null,
@@ -5653,7 +5951,7 @@ async function createGroupFlow() {
   list.push({ id: 'g' + Date.now().toString(36), name: normalizeStudentName(nm) || def, members: res.names, days: [], dayTimes: {} });
   writeGroups(list);
   refreshAllViews();
-  showToast('تم إنشاء المجموعة — حدّد موعدها من زر 📅');
+  showToast('تم إنشاء المجموعة — حدّد موعدها من زر «موعد المجموعة»');
   return list[list.length - 1].id;
 }
 async function chooseGroupForSchedule() {
@@ -5661,7 +5959,7 @@ async function chooseGroupForSchedule() {
   const buttons = groups.map(g => ({ label: '👥 ' + g.name + ' (' + g.members.length + ')', cls: 'secondary', value: g.id }));
   buttons.push({ label: '＋ مجموعة جديدة', value: 'new' });
   buttons.push({ label: 'إلغاء', cls: 'secondary', value: null });
-  const ch = await tbDialog({ title: 'موعد مجموعة', message: groups.length ? 'اختار المجموعة اللي هتحدد موعدها:' : 'لسه مفيش مجموعات — اعمل واحدة:', buttons, cancel: null });
+  const ch = await tbDialog({ title: 'موعد مجموعة', message: groups.length ? 'اختر المجموعة التي تريد تحديد موعدها:' : 'لا توجد مجموعات بعد — أنشئ واحدة:', buttons, cancel: null });
   if (!ch) return;
   const gid = ch === 'new' ? await createGroupFlow() : ch;
   if (gid) groupScheduleFlow(gid);
@@ -5685,7 +5983,7 @@ async function removeGroupMemberFlow(gid, name) {
   const hasSched = g.days && g.days.length;
   const choice = await tbDialog({
     title: 'إزالة «' + name + '» من «' + g.name + '»؟',
-    message: hasSched ? 'سجلّه وحضوره وتسميعه القديم يفضلوا محفوظين.' : 'سجلّه وحضوره وتسميعه القديم هيفضلوا محفوظين.',
+    message: hasSched ? 'يبقى سجلّه وحضوره وتسميعه القديم محفوظًا.' : 'يبقى سجلّه وحضوره وتسميعه القديم محفوظًا.',
     cancel: null,
     buttons: [
       { label: hasSched ? 'إزالة (يفضل بمواعيده)' : 'إزالة', value: 'keep' },
@@ -5715,7 +6013,7 @@ async function deleteGroupFlow(gid) {
   const list = readGroups();
   const g = list.find(x => x.id === gid);
   if (!g) return;
-  if (!(await tbConfirm('حذف المجموعة «' + g.name + '»؟ الطلاب بيفضلوا موجودين بمواعيدهم وسجلاتهم.', 'حذف المجموعة'))) return;
+  if (!(await tbConfirm('حذف المجموعة «' + g.name + '»؟ يبقى الطلاب موجودين بمواعيدهم وسجلاتهم.', 'حذف المجموعة'))) return;
   g.members.forEach(m => unlinkMemberFromGroup(g, m, false));
   writeGroups(list.filter(x => x.id !== gid));
   refreshAllViews();
@@ -5745,7 +6043,7 @@ async function groupScheduleFlow(gid) {
   row.append(l1, tf, l2, tt);
   paint();
   const res = await tbDialog({
-    title: '📅 موعد «' + g.name + '»', message: 'نفس الأيام والوقت هيتطبقوا على كل الأعضاء، وكل واحد له حضوره وتسميعه.',
+    title: 'موعد «' + g.name + '»', message: 'ستُطبَّق الأيام والوقت نفسهما على جميع الأعضاء، ولكل طالب حضوره وتسميعه.',
     nodes: [chips, row], cancel: null,
     buttons: [
       { label: 'حفظ', value: () => (sel.size && tf.value && tt.value && tt.value > tf.value) ? { days: DAYS.filter(d => sel.has(d)), from: tf.value, to: tt.value } : undefined },
@@ -5760,8 +6058,8 @@ async function groupScheduleFlow(gid) {
   const outside = [];
   g.members.forEach(m => findWeeklyConflicts(m, dayTimes).forEach(c => { if (!memberKeys.has(c.key) && !outside.some(o => o.key === c.key && o.day === c.day)) outside.push(c); }));
   if (outside.length) {
-    const lines = ['موعد المجموعة بيتعارض مع:'].concat(outside.map(c => '• يوم ' + c.day + ': «' + c.name + '» (' + fmtSlot(c.from, c.to) + ')'));
-    const ch = await tbDialog({ title: '⚠️ فيه تعارض في المواعيد', message: lines.join('\n'), cancel: 'edit',
+    const lines = ['موعد المجموعة يتعارض مع:'].concat(outside.map(c => '• يوم ' + c.day + ': «' + c.name + '» (' + fmtSlot(c.from, c.to) + ')'));
+    const ch = await tbDialog({ title: 'تعارض في المواعيد', message: lines.join('\n'), cancel: 'edit',
       buttons: [{ label: 'احفظ رغم التعارض', value: 'keep' }, { label: 'تعديل الموعد', cls: 'secondary', value: 'edit' }] });
     if (ch !== 'keep') return;
   }
@@ -5777,7 +6075,7 @@ async function groupScheduleFlow(gid) {
 async function convertCombinedStudent(name) {
   const parts = splitCombinedNames(name);
   if (parts.length < 2) return;
-  if (!(await tbConfirm('هيتحول «' + name + '» إلى ' + parts.length + ' طلاب منفصلين (' + parts.join('، ') + ') في مجموعة واحدة. كل طالب هيبقى له تسميعه وحضوره وغيابه. السجلات القديمة بتفضل باسمها القديم. نكمل؟', 'حوّل لمجموعة'))) return;
+  if (!(await tbConfirm('سيتحوّل «' + name + '» إلى ' + parts.length + ' طلاب منفصلين (' + parts.join('، ') + ') في مجموعة واحدة، ويكون لكل طالب تسميعه وحضوره وغيابه. وتبقى السجلات القديمة باسمها القديم. هل نكمل؟', 'حوّل لمجموعة'))) return;
   const key = studentKey(name);
   const roster = readRosterStudents();
   const old = roster.find(i => studentKey(i.name) === key) || {};
@@ -5826,14 +6124,23 @@ function renderGroupsBox() {
   nb.addEventListener('click', createGroupFlow);
   head.appendChild(nb);
   box.appendChild(head);
+  {
+    const aw = mk('div', 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px');
+    aw.appendChild(mk('span', 'font-weight:700', 'الفئة الغالبة من طلابك:'));
+    const as = document.createElement('select');
+    [['', 'غير محددة'], ['ar', 'طلاب ناطقون بالعربية'], ['non', 'طلاب ناطقون بغيرها'], ['both', 'الفئتان معًا']].forEach(([v, l]) => as.add(new Option(l, v)));
+    as.value = ['ar', 'non', 'both'].includes(tbAudience()) ? tbAudience() : '';
+    as.addEventListener('change', () => { safeStorageSet('quran_platform_audience_v1', as.value || 'skip'); showToast('تم حفظ اختيارك'); });
+    aw.appendChild(as); box.appendChild(aw);
+  }
   combined.forEach(n => {
     const w = mk('div', 'border:1px dashed var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px');
-    w.appendChild(mk('div', 'line-height:1.7;font-weight:700', '⚠️ «' + n + '» مسجّل كطالب واحد وهو أكتر من طالب.'));
-    const b = mk('button', '', '🔀 حوّله لمجموعة (كل طالب مستقل)'); b.type = 'button';
+    w.appendChild(mk('div', 'line-height:1.7;font-weight:700', '«' + n + '» مسجّل كطالب واحد وهو أكثر من طالب.'));
+    const b = mk('button', '', 'حوّله إلى مجموعة (لكل طالب سجلّه المستقل)'); b.type = 'button';
     b.addEventListener('click', () => convertCombinedStudent(n));
     w.appendChild(b); box.appendChild(w);
   });
-  if (!groups.length && !combined.length) box.appendChild(mk('div', 'color:var(--muted);font-size:14px', 'لسه مفيش مجموعات. اعمل مجموعة وضيف لها طلاب، وكل طالب فيها له تسميعه وحضوره وغيابه.'));
+  if (!groups.length && !combined.length) box.appendChild(mk('div', 'color:var(--muted);font-size:14px', 'لا توجد مجموعات بعد. أنشئ مجموعة وأضف إليها طلابًا، ولكل طالب فيها تسميعه وحضوره وغيابه.'));
   groups.forEach(g => {
     const card = mk('div', 'border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:8px;display:flex;flex-direction:column;gap:10px;background:var(--surface)');
     const top = mk('div', 'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap');
@@ -5843,7 +6150,7 @@ function renderGroupsBox() {
       const b = mk('button', 'padding:8px 12px', ic); b.type = 'button'; b.className = 'secondary'; b.title = t; b.setAttribute('aria-label', t); b.addEventListener('click', fn); acts.appendChild(b);
     });
     top.appendChild(acts); card.appendChild(top);
-    const sched = (g.days || []).length ? '📅 ' + DAYS.filter(d => g.days.includes(d)).map(d => d + ' ' + fmtSlot((g.dayTimes[d] || {}).from, (g.dayTimes[d] || {}).to)).join(' • ') : 'بدون موعد محدد';
+    const sched = (g.days || []).length ? DAYS.filter(d => g.days.includes(d)).map(d => d + ' ' + fmtSlot((g.dayTimes[d] || {}).from, (g.dayTimes[d] || {}).to)).join(' • ') : 'بدون موعد محدد';
     card.appendChild(mk('div', 'color:var(--muted);font-size:13px;line-height:1.7', sched));
     const chips = mk('div', 'display:flex;flex-wrap:wrap;gap:6px');
     g.members.forEach(m => {
@@ -5994,7 +6301,12 @@ function exportAttendanceCSV() {
 }
 
 const LAST_BACKUP_KEY = 'quran_platform_last_backup_v1';
-const BACKUP_SKIP = ['quran_platform_water_pos_v1', 'quran_platform_last_water_alert_v1', 'quran_platform_water_count_v1', LAST_BACKUP_KEY, 'quran_platform_theme_v1', 'quran_platform_pin_v1', 'quran_platform_ptcache_v1'];
+const DIRTY_KEY = 'quran_platform_dirty_v1';
+const DIRTY_LIMIT = 15;
+const DRIVE_FILE_KEY = 'quran_platform_drive_fileid_v1';
+/* v122: لتفعيل رفع Google Drive ضع هنا Client ID (من Google Cloud Console). يبقى الخيار مخفيًا وهو فارغ. */
+const DRIVE_CLIENT_ID = '';
+const BACKUP_SKIP = [DIRTY_KEY, DRIVE_FILE_KEY, 'quran_platform_ui_lang_v1', 'quran_platform_water_pos_v1', 'quran_platform_last_water_alert_v1', 'quran_platform_water_count_v1', LAST_BACKUP_KEY, 'quran_platform_theme_v1', 'quran_platform_pin_v1', 'quran_platform_ptcache_v1'];
 
 function collectAppStorage() {
   const out = {};
@@ -6010,21 +6322,40 @@ function collectAppStorage() {
   return out;
 }
 
-function updateBackupNudge() {
+function backupHasData() {
+  return readRows('appt').some(r => r[0]) || readRows('plan').some(r => r[0]) || readRosterStudents().length > 0;
+}
+function backupState() {
   const last = Number(safeStorageGet(LAST_BACKUP_KEY) || 0);
-  const hasData = readRows('appt').some(r => r[0]) || readRows('plan').some(r => r[0]) || readRosterStudents().length > 0;
-  const overdue = hasData && (!last || Date.now() - last > 7 * 86400000);
-  document.querySelector('.seg-tab[data-tab="backupTools"]')?.classList.toggle('nudge', overdue);
+  const dirty = Number(safeStorageGet(DIRTY_KEY) || 0);
+  const hasData = backupHasData();
+  const old = !last || Date.now() - last > 7 * 86400000;
+  return { last, dirty, hasData, due: hasData && (old || dirty >= DIRTY_LIMIT) };
+}
+function backupStatusText(st) {
+  if (!st.last) return 'لم تحفظ نسخة احتياطية بعد. البيانات محفوظة على هذا الجهاز فقط.';
+  const d = new Date(st.last).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+  const tail = st.dirty >= DIRTY_LIMIT ? ' — توجد بيانات جديدة لم تُحفظ بعد.' : (Date.now() - st.last > 7 * 86400000 ? ' — مرّ أكثر من أسبوع.' : '');
+  return 'آخر نسخة احتياطية: ' + d + tail;
+}
+function updateBackupNudge() {
+  const st = backupState();
+  document.querySelector('.seg-tab[data-tab="backupTools"]')?.classList.toggle('nudge', st.due);
+  const txt = backupStatusText(st);
   const info = document.getElementById('backupLastInfo');
-  if (info) {
-    info.textContent = last
-      ? 'آخر نسخة احتياطية: ' + new Date(last).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }) + (overdue ? ' — مرّ أكثر من أسبوع، يُفضّل تحميل نسخة جديدة.' : '')
-      : (hasData ? 'لم تحمّل نسخة احتياطية بعد. البيانات محفوظة على هذا المتصفح فقط، فحمّل نسخة للاحتياط.' : '');
-    info.style.color = overdue ? 'var(--warn)' : 'var(--muted)';
+  if (info) { info.textContent = st.hasData ? txt : ''; info.style.color = st.due ? 'var(--warn)' : 'var(--muted)'; }
+  const card = document.getElementById('hmBackup');
+  if (card) {
+    card.hidden = !st.hasData;
+    card.classList.toggle('due', st.due);
+    const t = document.getElementById('hmBackupTxt'); if (t) t.textContent = txt;
   }
 }
+function tbOnDirtyLimit() {
+  try { if (backupHasData()) showActionPill('احفظ نسخة احتياطية الآن', backupQuick, 12000); } catch (e) {}
+}
 
-function exportBackup() {
+function buildBackupFile() {
   const payload = {
     format: 'quran-platform-backup',
     app: 'Tibyan',
@@ -6036,13 +6367,92 @@ function exportBackup() {
     recitationPlan: readRows('plan'),
     storage: collectAppStorage()
   };
-  downloadBlob(
-    new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }),
-    'نسخة_احتياطية_التحفيظ_' + getTodayISO() + '.json'
-  );
+  return {
+    blob: new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }),
+    name: 'نسخة_احتياطية_التحفيظ_' + getTodayISO() + '.json'
+  };
+}
+function markBackupDone(msg) {
   safeStorageSet(LAST_BACKUP_KEY, String(Date.now()));
+  try { window.localStorage.setItem(DIRTY_KEY, '0'); } catch (e) {}
   updateBackupNudge();
-  showToast('تم تحميل نسخة كاملة (مواعيد، تسميع، طلاب، اشتراكات، غياب، أذكار)');
+  showToast(msg);
+}
+
+/* ===== Google Drive (صلاحية drive.file: يرى التطبيق ملفه فقط) ===== */
+let driveToken = null, driveTokenExp = 0;
+function driveLinked() { return !!DRIVE_CLIENT_ID && !!safeStorageGet(DRIVE_FILE_KEY); }
+function loadGsi() {
+  return new Promise((res, rej) => {
+    if (window.google && google.accounts && google.accounts.oauth2) return res();
+    const sc = document.createElement('script');
+    sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+    sc.onload = () => res(); sc.onerror = () => rej(new Error('offline'));
+    document.head.appendChild(sc);
+  });
+}
+function driveGetToken() {
+  if (driveToken && Date.now() < driveTokenExp - 60000) return Promise.resolve(driveToken);
+  return loadGsi().then(() => new Promise((res, rej) => {
+    const tc = google.accounts.oauth2.initTokenClient({
+      client_id: DRIVE_CLIENT_ID,
+      scope: 'https://www.googleapis.com/auth/drive.file',
+      callback: r => {
+        if (r && r.access_token) { driveToken = r.access_token; driveTokenExp = Date.now() + (Number(r.expires_in) || 3600) * 1000; res(driveToken); }
+        else rej(new Error((r && r.error) || 'denied'));
+      },
+      error_callback: e => rej(new Error((e && e.type) || 'popup'))
+    });
+    tc.requestAccessToken({ prompt: driveLinked() ? '' : 'consent' });
+  }));
+}
+async function driveUpload(f) {
+  const token = await driveGetToken();
+  const send = id => {
+    const fd = new FormData();
+    fd.append('metadata', new Blob([JSON.stringify(id ? {} : { name: 'تبيان_نسخة_احتياطية.json', mimeType: 'application/json' })], { type: 'application/json' }));
+    fd.append('file', f.blob);
+    const url = 'https://www.googleapis.com/upload/drive/v3/files' + (id ? '/' + encodeURIComponent(id) : '') + '?uploadType=multipart&fields=id';
+    return fetch(url, { method: id ? 'PATCH' : 'POST', headers: { Authorization: 'Bearer ' + token }, body: fd });
+  };
+  const oldId = safeStorageGet(DRIVE_FILE_KEY);
+  let r = await send(oldId || '');
+  if (!r.ok && oldId && r.status === 404) r = await send('');
+  if (r.status === 401) driveToken = null;
+  if (!r.ok) throw new Error('drive ' + r.status);
+  const j = await r.json();
+  if (j && j.id) safeStorageSet(DRIVE_FILE_KEY, j.id);
+}
+async function backupToDrive() {
+  try {
+    await driveUpload(buildBackupFile());
+    markBackupDone('تم حفظ النسخة على Google Drive');
+  } catch (e) {
+    showToast('تعذّر الرفع على Drive. تأكد من الإنترنت أو اختر المشاركة أو التنزيل');
+  }
+}
+function backupQuick() { return driveLinked() ? backupToDrive() : exportBackup(); }
+
+async function exportBackup() {
+  const f = buildBackupFile();
+  let file = null, canShare = false;
+  try {
+    file = new File([f.blob], f.name, { type: 'application/json' });
+    canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
+  } catch (e) {}
+  const doDownload = () => { downloadBlob(f.blob, f.name); markBackupDone('تم تحميل نسخة كاملة (مواعيد، تسميع، طلاب، اشتراكات، غياب، أذكار)'); };
+  if (!canShare && !DRIVE_CLIENT_ID) { doDownload(); return; }
+  const btns = [];
+  if (canShare) btns.push({ label: 'مشاركة (Drive أو واتساب أو الإيميل)', value: 'share' });
+  if (DRIVE_CLIENT_ID) btns.push({ label: driveLinked() ? 'رفع على Google Drive' : 'ربط Google Drive ورفع النسخة', value: 'drive' });
+  btns.push({ label: 'تنزيل على الجهاز', cls: 'secondary', value: 'download' });
+  btns.push({ label: 'إلغاء', cls: 'secondary', value: null });
+  const pick = await tbDialog({ title: 'حفظ نسخة احتياطية', message: 'اختر مكان حفظ النسخة. يُفضَّل حفظها خارج هذا الجهاز.', buttons: btns, cancel: null });
+  if (pick === 'share') {
+    try { await navigator.share({ files: [file], title: 'نسخة احتياطية - تبيان' }); markBackupDone('تمت مشاركة النسخة الاحتياطية'); }
+    catch (e) { if (!(e && e.name === 'AbortError')) showToast('تعذّرت المشاركة، جرّب التنزيل على الجهاز'); }
+  } else if (pick === 'drive') { await backupToDrive(); }
+  else if (pick === 'download') { doDownload(); }
 }
 
 function importBackup(event) {
@@ -6070,6 +6480,8 @@ function importBackup(event) {
       migrateGroupsKey();
       loadKind('appt');
       loadKind('plan');
+      try { window.localStorage.setItem(DIRTY_KEY, '0'); } catch (e) {}
+      document.getElementById('actionPill')?.remove();
       refreshAllViews();
       showToast('تمت استعادة النسخة الاحتياطية');
     } catch (err) {
@@ -6422,7 +6834,7 @@ function renderDailySchedule() {
   const sessions = getSessionsForDay(dsSelectedDay);
   const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
   sumEl.textContent = sessions.length
-    ? `يوم ${dsSelectedDay}${isToday ? ' (النهارده)' : ''}: ${sessions.length} موعد`
+    ? `يوم ${dsSelectedDay}${isToday ? ' (اليوم)' : ''}: ${sessions.length} موعد`
     : `لا توجد مواعيد مؤكدة ليوم ${dsSelectedDay}`;
 
   listEl.innerHTML = '';
@@ -6437,7 +6849,7 @@ function renderDailySchedule() {
       else if (nowMin >= f) { chip = 'الآن'; chipCls = 'now'; card.classList.add('now'); }
       else {
         const diff = f - nowMin;
-        chip = diff >= 60 ? `بعد ${Math.floor(diff / 60)} س ${diff % 60 ? 'و ' + (diff % 60) + ' د' : ''}` : `بعد ${diff} دقيقة`;
+        chip = diff >= 60 ? `بعد ${Math.floor(diff / 60)} س ${diff % 60 ? 'و ' + (diff % 60) + ' د' : ''}` : 'بعد ' + arMinutes(diff, String);
         chipCls = 'soon';
         if (!nextMarked) { card.classList.add('next'); nextMarked = true; }
       }
@@ -6446,9 +6858,16 @@ function renderDailySchedule() {
     const timeTxt = se.from ? `${formatTime12Ar(se.from)}${se.to ? ' – ' + formatTime12Ar(se.to) : ''}` : 'بدون وقت';
     card.innerHTML =
       `<div class="ds-time">${escapeHTML(timeTxt)}</div>` +
+      (() => { const lt = tbStudentTime(se.name, se.from, tbDateForDayName(dsSelectedDay)); return lt ? `<div class="ds-local">موعد الحلقة عند الطالب: ${escapeHTML(lt.ar)} (${escapeHTML(tbTzLabel(lt.tz))})${lt.shift ? ' (' + (lt.shift > 0 ? 'اليوم التالي' : 'اليوم السابق') + ')' : ''}</div>` : ''; })() +
       `<div class="ds-name">${escapeHTML(se.name)}</div>` +
       (chip ? `<span class="ds-chip ${chipCls}">${escapeHTML(chip)}</span>` : '') +
-      (st === 'تم' ? '<span class="ds-chip done">✅ تم</span>' : st === 'غائب' ? '<span class="ds-chip absent">❌ غائب</span>' : st === 'مؤجّل' ? '<span class="ds-chip postponed">⏸ مؤجّل</span>' : '');
+      (st === 'تم' ? '<span class="ds-chip done">✅ تم</span>' : st === 'غائب' ? '<span class="ds-chip absent">غائب</span>' : st === 'مؤجّل' ? '<span class="ds-chip postponed">⏸ مؤجّل</span>' : '');
+    {
+      const rem = document.createElement('button');
+      rem.type = 'button'; rem.className = 'secondary ds-remind'; rem.textContent = 'تذكير'; rem.style.marginTop = '8px';
+      rem.addEventListener('click', () => studentReminderFlow(se.name, se.from, dsSelectedDay));
+      card.appendChild(rem);
+    }
     if (isToday) {
       const act = document.createElement('div');
       act.className = 'ds-actions';
@@ -6530,7 +6949,7 @@ function checkUpcomingAlerts() {
     const key = se.name + '|' + se.from;
     if (diff > 0 && diff <= 15 && !done.includes(key)) {
       done.push(key); changed = true;
-      const msg = `⏰ موعد «${se.name}» بعد ${diff} دقيقة (${formatTime12Ar(se.from)})`;
+      const msg = `موعد «${se.name}» بعد ${arMinutes(diff, String)} (${formatTime12Ar(se.from)})`;
       showApptAlertBanner(msg);
       showToast(msg);
       playAlertBeep();
@@ -6719,6 +7138,14 @@ function placeWaterIcon(icon, x, y) {
   icon.style.bottom = 'auto';
 }
 
+/* v121: جمع «دقيقة» بالعربية: دقيقة، دقيقتين، ٣–١٠ دقائق، ١١ فأكثر دقيقة */
+function arMinutes(n, fmt) {
+  n = Math.round(n);
+  if (n === 1) return 'دقيقة';
+  if (n === 2) return 'دقيقتين';
+  const f = fmt || String;
+  return n >= 3 && n <= 10 ? f(n) + ' دقائق' : f(n) + ' دقيقة';
+}
 function toArNum(val) {
   return String(val).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 }
@@ -7233,7 +7660,7 @@ function ptSourceUpdate() {
   const el = document.getElementById('ptSource'); if (!el) return;
   const loc = ptLoc(), online = !!ptCache[ptCacheKey(loc, ptYMD(loc, 0))];
   const when = ptState.lastSync ? new Intl.DateTimeFormat('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ptState.lastSync)) : '';
-  el.textContent = online ? 'المواقيت من الإنترنت ومحفوظة للأسبوع الجاي' + (when ? ' — آخر تحديث: ' + when : '') + '. بتتحدث تلقائيًا كل ٦ ساعات وأنت متصل.' : 'مواقيت تقريبية محسوبة بدون إنترنت — هتتحدث تلقائيًا أول ما تتصل.';
+  el.textContent = online ? 'المواقيت من الإنترنت ومحفوظة للأسبوع الجاي' + (when ? ' — آخر تحديث: ' + when : '') + '. تُحدَّث تلقائيًا كل ٦ ساعات ما دمت متصلًا بالإنترنت.' : 'مواقيت تقريبية محسوبة دون إنترنت — وتُحدَّث تلقائيًا عند الاتصال.';
 }
 async function ptFetchOnline(force) {
   if (ptFetching) return false;
@@ -7318,9 +7745,9 @@ function ptTick() {
     if (ptState.notify && prayerAllowed && fresh) {
       if (late <= 90000) {
         playAdhanSound(false);
-        triggerInAppAlert('🕌 موعد الصلاة', 'حان الآن موعد صلاة ' + name(prev[0]), 'prayerTimes', 'الذهاب للصلاة');
+        triggerInAppAlert('موعد الصلاة', 'حان الآن موعد صلاة ' + name(prev[0]), 'prayerTimes', 'الذهاب للصلاة');
       } else {
-        triggerInAppAlert('🕌 موعد الصلاة', 'دخل وقت صلاة ' + name(prev[0]) + ' من ' + ptAr(Math.max(1, Math.round(late / 60000))) + ' دقايق', 'prayerTimes', 'الذهاب للصلاة');
+        triggerInAppAlert('موعد الصلاة', 'دخل وقت صلاة ' + name(prev[0]) + ' من ' + arMinutes(Math.max(1, Math.round(late / 60000)), ptAr), 'prayerTimes', 'الذهاب للصلاة');
       }
     }
   }
@@ -7340,7 +7767,7 @@ function triggerInAppAlert(title, message, targetTab, actionLabel, actionFn) {
   const tEl = document.getElementById('appAlertTitle');
   const bEl = document.getElementById('appAlertBody');
   const aBtn = document.getElementById('appAlertActionBtn');
-  if (tEl) tEl.textContent = title || '🔔 إشعار تِبيان';
+  if (tEl) tEl.textContent = title || 'إشعار تِبيان';
   if (bEl) bEl.textContent = message || '';
   alertTargetTab = targetTab || null;
   if (aBtn) {
@@ -7403,7 +7830,7 @@ function triggerInAppAlert(title, message, targetTab, actionLabel, actionFn) {
   document.getElementById('btnTestMorningAlert')?.addEventListener('click', () => {
     const t = (mInp && mInp.value) || mCfg.time || '07:00';
     playWaterChime();
-    triggerInAppAlert('🌅 أذكار الصباح', 'تنبيه أذكار الصباح — الوقت المحدد: ' + t, 'adhkarZone', 'فتح الأذكار');
+    triggerInAppAlert('أذكار الصباح', 'تنبيه أذكار الصباح — الوقت المحدد: ' + t, 'adhkarZone', 'فتح الأذكار');
   });
 
   function checkMorningAdhkarAlert() {
@@ -7418,7 +7845,7 @@ function triggerInAppAlert(title, message, targetTab, actionLabel, actionFn) {
     if (curHM === targetHM && safeStorageGet(MORN_FIRED_KEY) !== firedTag) {
       safeStorageSet(MORN_FIRED_KEY, firedTag);
       playWaterChime();
-      triggerInAppAlert('🌅 أذكار الصباح', 'حان وقت أذكار الصباح (' + targetHM + ')', 'adhkarZone', 'فتح الأذكار');
+      triggerInAppAlert('أذكار الصباح', 'حان وقت أذكار الصباح (' + targetHM + ')', 'adhkarZone', 'فتح الأذكار');
     }
   }
 
@@ -7492,7 +7919,7 @@ function playAdhanSound(isTest = false) {
       if (err && err.name === 'NotAllowedError') {
         updateAdhanTestBtn(false);
         ptBlockedAt = Date.now();
-        triggerInAppAlert('🕌 الأذان', 'المتصفح منع تشغيل الصوت تلقائيًا. اضغط الزر لتشغيل الأذان.', null, '▶ شغّل الأذان', () => playAdhanSound(true));
+        triggerInAppAlert('الأذان', 'المتصفح منع تشغيل الصوت تلقائيًا. اضغط الزر لتشغيل الأذان.', null, '▶ شغّل الأذان', () => playAdhanSound(true));
         return;
       }
       tryPlay();
@@ -7722,11 +8149,10 @@ function initExtras() {
     safeStorageSet('quran_platform_keymig_v1', '1');
   }
   setTimeout(() => {
-    const last = Number(safeStorageGet(LAST_BACKUP_KEY) || 0), day = getTodayISO();
-    const hasData = readRows('appt').some(r => r[0]) || readRows('plan').some(r => r[0]) || readRosterStudents().length > 0;
-    if (hasData && (!last || Date.now() - last > 7 * 86400000) && safeStorageGet('quran_platform_backup_nag_v1') !== day) {
+    const st = backupState(), day = getTodayISO();
+    if (st.due && safeStorageGet('quran_platform_backup_nag_v1') !== day) {
       safeStorageSet('quran_platform_backup_nag_v1', day);
-      showActionPill('💾 حمّل نسخة احتياطية الآن', exportBackup, 15000);
+      showActionPill(driveLinked() ? 'ارفع نسخة على Drive الآن' : 'احفظ نسخة احتياطية الآن', backupQuick, 15000);
     }
   }, 2500);
 }
@@ -7747,7 +8173,7 @@ function pinCheck(pin) { const r = pinRead(); return !!r && pinHash(r.s + pin) =
 function pinSetState() {
   const el = document.getElementById('pinState'); if (!el) return;
   const on = !!pinRead();
-  el.textContent = on ? 'القفل مفعّل: التطبيق بيطلب الرقم السري عند الفتح وبعد دقيقتين من الابتعاد عنه.' : 'القفل غير مفعّل.';
+  el.textContent = (on ? 'القفل مفعّل: يطلب التطبيق الرقم السري عند الفتح وبعد دقيقتين من الابتعاد عنه.' : 'القفل غير مفعّل.') + ' القفل حاجز بسيط يمنع الاطلاع العابر، وليس تشفيرًا للبيانات.';
   document.getElementById('btnPinRemove').style.display = on ? '' : 'none';
   document.getElementById('btnPinSet').textContent = on ? 'تغيير الرقم' : 'تفعيل القفل';
 }
@@ -7804,14 +8230,15 @@ initPinLock();
 /* ===== v105: إشعار التحديث + جولة المستخدم الجديد ===== */
 /* بطاقات «الجديد»: تعريف بالخدمات اللي بيقدمها التطبيق فقط (الميزة + مكانها + إيه اللي بتديه للمستخدم).
    مفيش فيها إصلاحات أو مشاكل. غيّر TB_NEWS_ID مع كل خدمة جديدة بس، وإصدارات الإصلاح من غير تغيير الرقم ما بتظهرش بطاقات. */
-const TB_NEWS_ID = 'n116';
+const TB_NEWS_ID = 'n118';
 const TB_NEWS = [
-  { t: 'مواقيت الصلاة والأذان 🕌', d: 'تبويب «المواقيت»: مواقيت دقيقة لـ٢٧ محافظة مصرية وعدد من المدن العربية، بتتحدث من الإنترنت تلقائيًا وبتشتغل كمان بدون نت. اختار صوت الأذان من ٩ أصوات (منهم مشاري العفاسي وأحمد النفيس ومنصور الزهراني ومصطفى أوزجان) أو حط رابط أذان من عندك، وفعّل تنبيه قبل الصلاة.' },
-  { t: 'المجموعات 👥', d: 'تبويب «الطلاب» ← «المجموعات»: اجمع الطلاب اللي بيحضروا في نفس الموعد في مجموعة وحدّد موعدها مرة واحدة. كل طالب فيها له تسميعه وحضوره وغيابه، وتقدر تضيف أو تشيل أعضاء في أي وقت.' },
-  { t: 'تنبيه تعارض المواعيد', d: 'وأنت بتضيف موعد، التطبيق بينبهك لو الوقت متداخل مع طالب تاني، وتقدر تجمعهم في مجموعة بضغطة واحدة.' },
-  { t: 'تسميع اليوم بسرعة', d: 'تبويب «التسميع»: طلاب النهاردة بيظهروا تلقائيًا، وتقدر تضيف غيرهم بالبحث أو تختار مجموعة كاملة. بعد تأكيد «سمّع» الطالب بيخرج من القايمة وتلاقيه في زر «اللي سمّعوا».' },
-  { t: 'لعبة ألقاب السور 🎮', d: 'تبويب «النقاط» ← «الألعاب» ← «ألقاب السور»: أسئلة زي «أي سورة تُلقَّب بعروس القرآن؟» ومعلومات عن السور، وتقدر تمنح نقاط للفايز.' },
-  { t: 'نظام حضور كل طالب', d: 'حدّد نظام حضور الطالب (أون لاين / أوف لاين) وقت إضافته من نافذة «إضافة طالب»، وغيّره في أي وقت من كارت الطالب.' }
+  { t: 'الطلاب من خارج مصر', d: 'حدّد بلد الطالب ولغته من «إضافة طالب» أو من زر «بلد الطالب ولغته» في بطاقة الطالب، فيظهر موعد الحلقة بتوقيته بجانب موعدك في «جدول اليوم». ويجهّز لك زر «تذكير» رسالةً بالعربية أو الإنجليزية لترسلها عبر واتساب.' },
+  { t: 'مواقيت الصلاة والأذان', d: 'في تبويب «المواقيت»: مواقيت دقيقة لـ٢٧ محافظة مصرية وعدد من المدن العربية، تُحدَّث تلقائيًا عند توفر الإنترنت وتعمل أيضًا بدونه. يمكنك اختيار صوت الأذان من تسعة أصوات (منهم مشاري العفاسي وأحمد النفيس ومنصور الزهراني ومصطفى أوزجان) أو إضافة رابط من عندك، وتفعيل تنبيه قبل الصلاة.' },
+  { t: 'المجموعات', d: 'من تبويب «الطلاب» ثم «المجموعات»: اجمع الطلاب الذين يحضرون في موعد واحد، وحدّد موعد المجموعة مرة واحدة. لكل طالب تسميعه وحضوره وغيابه، ويمكنك إضافة الأعضاء أو إزالتهم في أي وقت.' },
+  { t: 'تنبيه تعارض المواعيد', d: 'عند إضافة موعد، ينبّهك التطبيق إن تداخل الوقت مع طالب آخر، ويمكنك ضمّهما في مجموعة بضغطة واحدة.' },
+  { t: 'تسميع اليوم بسرعة', d: 'في تبويب «التسميع» يظهر طلاب اليوم تلقائيًا، ويمكنك إضافة غيرهم بالبحث أو اختيار مجموعة كاملة. بعد تأكيد «سمّع» ينتقل الطالب من القائمة إلى زر «من سمّعوا».' },
+  { t: 'ألعاب تعليمية جديدة', d: 'من تبويب «النقاط» ثم «الألعاب»: «ألقاب السور» (أي سورة تُلقَّب بعروس القرآن؟)، و«مَن أنا؟» ألغاز عن الأنبياء والصحابة بتلميحات، و«قصص القرآن» (مَن النبي؟ وفي أي سورة وردت القصة؟). ويمكنك منح النقاط للفائز.' },
+  { t: 'نظام حضور كل طالب', d: 'حدّد نظام حضور الطالب (أون لاين / أوف لاين) عند إضافته من نافذة «إضافة طالب»، ويمكنك تغييره في أي وقت من بطاقة الطالب.' }
 ];
 let tbUpdSnoozed = false;
 function tbShowUpdateBanner() {
@@ -8416,11 +8843,29 @@ function tibyanEmptyCardHtml(title, hint){
     '📿':'<circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/>',
     '📖':'<path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4z"/><path d="M12 7.9v12.6"/>',
     '🔖':'<path d="M7 4.5h10v15l-5-3.5-5 3.5z"/>',
-    '⚡':'<path d="M13 3L5.5 13H11l-1 8 8-10.5H12.5z"/>'
+    '⚡':'<path d="M13 3L5.5 13H11l-1 8 8-10.5H12.5z"/>',
+  '👥':'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M16 6a3 3 0 0 1 0 5.5M17.5 14.3c2 .5 3 2.3 3 4.7"/>',
+  '👤':'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.8 3-6 7-6s7 2.2 7 6"/>',
+  '🗑':'<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13M10 11v6M14 11v6"/>',
+  '✏':'<path d="M5 19l1-4L16.5 4.5a2 2 0 0 1 3 3L9 18l-4 1zM14.5 6.5l3 3"/>',
+  '👁':'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  '🙈':'<path d="M3 3l18 18M6.4 7.6C3.9 9.4 2.5 12 2.5 12S6 18.5 12 18.5c1.5 0 2.8-.4 4-1M10.6 6a9 9 0 0 1 1.4-.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  '🔒':'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  '🔗':'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  '📂':'<path d="M3.5 6.5h6l2 2.5h9v9.5h-17z"/>',
+  '🌅':'<path d="M3 18.5h18M6.5 18.5a5.5 5.5 0 0 1 11 0M12 5v4M5.5 9.5l1.8 1.8M18.5 9.5l-1.8 1.8"/>',
+  '🌇':'<path d="M3 18.5h18M6.5 18.5a5.5 5.5 0 0 1 11 0M12 4v5M9.8 7l2.2 2.2L14.2 7M5.5 12.5l1.5 1M18.5 12.5L17 13.5"/>',
+  '🌙':'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  '☕':'<path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H15.5M8 3.5v2.5M11.5 3.5v2.5"/>',
+  '🔕':'<path d="M6 16.5V11a6 6 0 0 1 9-5.2M18 11v5.5l1.5 1.5H8M10 20.5a2 2 0 0 0 4 0M3 3l18 18"/>',
+  '⏹':'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  '🔇':'<path d="M4 10v4h3l5 4V6L7 10H4zM16 9.5l5 5M21 9.5l-5 5"/>',
+  '⏸':'<path d="M8.5 5v14M15.5 5v14"/>',
+  '🔆':'<circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2L18 18M18 6l-1.8 1.8M7.8 16.2L6 18"/>'
   };
-  const RE=/(✅|⏳|🔄|💧|🔊|📋|📥|📅|📆|🕒|🔔|📜|🚫|💾|🖨|📍|🕌|📿|📖|🔖|⚡)/;
-  const SPLIT=/(✅|⏳|🔄|💧|🔊|📋|📥|📅|📆|🕒|🔔|📜|🚫|💾|🖨|📍|🕌|📿|📖|🔖|⚡)\uFE0F?/;
-  const SEL='button, .badge, .stat-pill, h2, h3, h4, strong, summary, label';
+  const RE=/(✅|⏳|🔄|💧|🔊|📋|📥|📅|📆|🕒|🔔|📜|🚫|💾|🖨|📍|🕌|📿|📖|🔖|⚡|👥|👤|🗑|✏|👁|🙈|🔒|🔗|📂|🌅|🌇|🌙|☕|🔕|⏹|🔇|🔆|⏸)/;
+  const SPLIT=/(✅|⏳|🔄|💧|🔊|📋|📥|📅|📆|🕒|🔔|📜|🚫|💾|🖨|📍|🕌|📿|📖|🔖|⚡|👥|👤|🗑|✏|👁|🙈|🔒|🔗|📂|🌅|🌇|🌙|☕|🔕|⏹|🔇|🔆|⏸)\uFE0F?/;
+  const SEL='button, .badge, .stat-pill, .ds-chip, h2, h3, h4, strong, summary, label';
   let mo=null, queued=false;
   function swap(tn){
     const frag=document.createDocumentFragment();
@@ -8453,8 +8898,8 @@ function hmFmtLeft(ms) {
   const m = Math.max(0, Math.round(ms / 60000));
   if (m < 1) return 'أقل من دقيقة';
   const h = Math.floor(m / 60), r = m % 60;
-  if (!h) return 'بعد ' + toArNum(m) + ' دقيقة';
-  return 'بعد ' + (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : toArNum(h) + ' ساعات') + (r ? ' و' + toArNum(r) + ' دقيقة' : '');
+  if (!h) return 'بعد ' + arMinutes(m, toArNum);
+  return 'بعد ' + (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : toArNum(h) + ' ساعات') + (r ? ' و' + arMinutes(r, toArNum) : '');
 }
 function hmNextPrayer() {
   try {
@@ -8488,7 +8933,9 @@ function renderHomeToday() {
     const cls = st === 'تم' ? 'ok' : st === 'غائب' ? 'bad' : '';
     const label = st || 'مؤكد';
     const time = se.from ? formatTime12Ar(se.from) : '—';
-    return '<div class="hm-row"><span class="hm-time">' + escapeHTML(time) + '</span><span class="hm-name">' + escapeHTML(se.name) + '</span><span class="hm-st ' + cls + '">' + escapeHTML(label) + '</span></div>';
+    const lt = tbStudentTime(se.name, se.from, getTodayISO());
+    const ltx = lt ? '<small class="hm-local">عند الطالب: ' + escapeHTML(lt.ar) + ' · ' + escapeHTML(tbTzLabel(lt.tz)) + (lt.shift ? (lt.shift > 0 ? ' (اليوم التالي)' : ' (اليوم السابق)') : '') + '</small>' : '';
+    return '<div class="hm-row"><span class="hm-time">' + escapeHTML(time) + '</span><span class="hm-name">' + escapeHTML(se.name) + ltx + '</span><span class="hm-st ' + cls + '">' + escapeHTML(label) + '</span></div>';
   }).join('') + (sessions.length > MAX ? '<div class="hm-more">+ ' + toArNum(sessions.length - MAX) + ' مواعيد أخرى</div>' : '');
 }
 function adhkarCatNow() {
@@ -8521,13 +8968,14 @@ function renderHomeStart() {
   const hidden = new Set(readHiddenRosterNames());
   el.hidden = allStudentNames().some(n => !hidden.has(studentKey(n)));
 }
-function renderHome() { renderHomePrayer(); renderHomeToday(); renderHomeWidgets(); try { renderHomeStart(); } catch (e) {} }
+function renderHome() { renderHomePrayer(); renderHomeToday(); renderHomeWidgets(); try { renderHomeStart(); } catch (e) {} try { updateBackupNudge(); } catch (e) {} }
 (function initHome() {
   const goTab = t => document.querySelector('.seg-tab[data-tab="' + t + '"]')?.click();
   const hero = document.getElementById('hmHero');
   hero?.addEventListener('click', () => goTab('prayerTimes'));
   hero?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTab('prayerTimes'); } });
   document.getElementById('hmAll')?.addEventListener('click', () => goTab('dailySchedule'));
+  document.getElementById('hmBackupBtn')?.addEventListener('click', backupQuick);
   document.getElementById('hmAdhkarBtn')?.addEventListener('click', () => { goTab('adhkarZone'); try { setDhikrCategory(adhkarCatNow()); } catch (e) {} });
   document.getElementById('hmWaterBtn')?.addEventListener('click', () => { recordWaterDrink(null); renderHomeWidgets(); });
   document.getElementById('hmAddStudent')?.addEventListener('click', () => openAddStudentDialog());
@@ -8695,7 +9143,7 @@ function pxPostponeDialog(name, from, to) {
   const ov = pxDialog('تأجيل حصة ' + name,
     '<div class="px-lbl">السبب</div><div class="px-chips" id="pxReasons">' + PX_REASONS.map((r, i) => '<button type="button" class="px-chip' + (i ? '' : ' on') + '" data-r="' + r + '">' + r + '</button>').join('') + '</div>' +
     '<div class="px-lbl">الموعد الجديد (اختياري)</div><div class="px-dt"><input type="date" id="pxNewDate" min="' + getTodayISO() + '" aria-label="التاريخ"><input type="time" id="pxNewTime" value="' + pxTimeVal(from) + '" aria-label="الوقت"></div>' +
-    '<p class="px-note">السلسلة بتتحمي ومفيش خصم من النقاط.</p>',
+    '<p class="px-note">السلسلة محمية ولا يُخصم شيء من النقاط.</p>',
     () => {
       const nd = ov.querySelector('#pxNewDate').value || '', nt = nd ? (ov.querySelector('#pxNewTime').value || '') : '';
       markTodayStatus(name, from, to, 'مؤجّل');
@@ -8724,7 +9172,7 @@ function renderPostponed() {
   const pending = items.filter(x => x.st.c !== 'ok').length;
   if (!items.length) { el.innerHTML = ''; return; }
   items.sort((a, b) => (a.st.c === 'ok') - (b.st.c === 'ok'));
-  el.innerHTML = '<div class="px-card"><div class="px-head"><b>الحصص المؤجّلة</b><span class="px-badge warn">' + pending + ' لسه</span></div>' +
+  el.innerHTML = '<div class="px-card"><div class="px-head"><b>الحصص المؤجّلة</b><span class="px-badge warn">' + pending + ' قيد الانتظار</span></div>' +
     items.map(({ p, st }) => '<div class="px-row"><div class="px-row-main"><b>' + escapeHTML(p.name) + '</b> — ' + escapeHTML(getArabicDayName(p.date)) + ' ' + pxFmtDate(p.date) + '<div class="px-sub">السبب: ' + escapeHTML(p.reason) + '</div></div><span class="px-badge ' + st.c + '">' + escapeHTML(st.t) + '</span>' +
       '<div class="px-mini">' + (st.c !== 'ok' ? '<button type="button" class="secondary" data-pa="date" data-id="' + p.id + '">حدّد موعد</button><button type="button" class="secondary" data-pa="done" data-id="' + p.id + '">تعوّضت</button>' : '') + '<button type="button" class="secondary" data-pa="del" data-id="' + p.id + '">حذف</button></div></div>').join('') + '</div>';
 }
@@ -8758,16 +9206,16 @@ function pxProgress(s) {
 }
 function pxStudentsView(stu) {
   const list = [...stu.values()].sort((a, b) => b.earned - a.earned || a.name.localeCompare(b.name, 'ar'));
-  if (!list.length) return '<p class="px-empty">أضف طلابًا وسجّل حصصًا وهتظهر نقاطهم هنا.</p>';
+  if (!list.length) return '<p class="px-empty">أضف طلابًا وسجّل حصصًا لتظهر نقاطهم هنا.</p>';
   const cfg = pxCfg();
   return list.map(s => { const pr = pxProgress(s); return '<div class="px-card px-stu" data-stu="' + escapeHTML(s.key) + '"><div class="px-tree">' + pxTree(s.stage, s.badges.filter(b => b.ok).length, s.streak >= cfg.streakMin, 64) + '</div><div class="px-stu-main"><div class="px-head"><b>' + escapeHTML(s.name) + '</b><span class="px-badge info">' + s.balance + ' نقطة</span></div><div class="px-sub">' + PX_STAGES[s.stage].name + (s.streak ? ' · سلسلة ' + s.streak + ' حصص' : '') + '</div><div class="px-bar"><i style="width:' + pr.pct + '%"></i></div><div class="px-sub">' + pr.txt + '</div></div></div>'; }).join('') +
-    '<details class="px-card"><summary><b>إعدادات النقاط</b></summary><div class="px-set"><label>نقاط الحصة<input type="number" id="pxCs" min="0" value="' + cfg.session + '"></label><label>نقاط التسميع<input type="number" id="pxCr" min="0" value="' + cfg.recite + '"></label><label>خصم تسميع فايت<input type="number" id="pxCp" min="0" value="' + cfg.penalty + '"></label><label>تبدأ الحساب من<input type="date" id="pxCd" value="' + cfg.start + '"></label></div><button type="button" id="pxSaveCfg">حفظ الإعدادات</button><p class="px-note">الحصة «تم» تدي نقاطها، والتسميع المؤكد يدي نقاطه. الغياب مفيهوش نقاط، والتأجيل والغياب بعذر مفيهومش خصم. بعد 3 حصص متتالية النقاط ×1.5. الخصم بيمس النقاط والرصيد بس، والشجرة مبتدبلش.</p></details>';
+    '<details class="px-card"><summary><b>إعدادات النقاط</b></summary><div class="px-set"><label>نقاط الحصة<input type="number" id="pxCs" min="0" value="' + cfg.session + '"></label><label>نقاط التسميع<input type="number" id="pxCr" min="0" value="' + cfg.recite + '"></label><label>خصم تسميع فائت<input type="number" id="pxCp" min="0" value="' + cfg.penalty + '"></label><label>تبدأ الحساب من<input type="date" id="pxCd" value="' + cfg.start + '"></label></div><button type="button" id="pxSaveCfg">حفظ الإعدادات</button><p class="px-note">الحصة «تم» تدي نقاطها، والتسميع المؤكد يدي نقاطه. الغياب مفيهوش نقاط، والتأجيل والغياب بعذر مفيهومش خصم. بعد 3 حصص متتالية النقاط ×1.5. الخصم بيمس النقاط والرصيد بس، والشجرة مبتدبلش.</p></details>';
 }
 function pxStudentDetail(key) {
   const s = pxCompute().get(key); if (!s) return;
   const cfg = pxCfg(), pr = pxProgress(s);
-  const last = s.ev.slice().sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 6).map(e => '<div class="px-row"><span>' + pxFmtDate(e.d) + ' — ' + (e.t === 'session' ? 'حصة' : e.t === 'recite' ? 'تسميع' : e.t === 'pen' ? 'تسميع فايت' : e.t === 'game' ? 'لعبة' : 'غياب') + '</span><b dir="ltr">' + (e.p > 0 ? '+' + e.p : e.p < 0 ? e.p : '—') + '</b></div>').join('');
-  pxDialog(s.name, '<div class="px-center">' + pxTree(s.stage, s.badges.filter(b => b.ok).length, s.streak >= cfg.streakMin, 150) + '<div><b>' + PX_STAGES[s.stage].name + '</b> · إجمالي ما كسبه ' + s.earned + '</div></div><div class="px-bar"><i style="width:' + pr.pct + '%"></i></div><div class="px-sub">' + pr.txt + '</div><div class="px-lbl">الأوسمة</div><div class="px-chips">' + s.badges.map(b => '<span class="px-badge ' + (b.ok ? 'ok' : '') + '">' + (b.ok ? '✓ ' : '○ ') + b.t + '</span>').join('') + '</div><div class="px-lbl">آخر النقاط</div>' + (last || '<p class="px-sub">لسه مفيش نقاط.</p>'));
+  const last = s.ev.slice().sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 6).map(e => '<div class="px-row"><span>' + pxFmtDate(e.d) + ' — ' + (e.t === 'session' ? 'حصة' : e.t === 'recite' ? 'تسميع' : e.t === 'pen' ? 'تسميع فائت' : e.t === 'game' ? 'لعبة' : 'غياب') + '</span><b dir="ltr">' + (e.p > 0 ? '+' + e.p : e.p < 0 ? e.p : '—') + '</b></div>').join('');
+  pxDialog(s.name, '<div class="px-center">' + pxTree(s.stage, s.badges.filter(b => b.ok).length, s.streak >= cfg.streakMin, 150) + '<div><b>' + PX_STAGES[s.stage].name + '</b> · إجمالي ما كسبه ' + s.earned + '</div></div><div class="px-bar"><i style="width:' + pr.pct + '%"></i></div><div class="px-sub">' + pr.txt + '</div><div class="px-lbl">الأوسمة</div><div class="px-chips">' + s.badges.map(b => '<span class="px-badge ' + (b.ok ? 'ok' : '') + '">' + (b.ok ? '✓ ' : '○ ') + b.t + '</span>').join('') + '</div><div class="px-lbl">آخر النقاط</div>' + (last || '<p class="px-sub">لا توجد نقاط بعد.</p>'));
 }
 
 function pxLeadersView(stu) {
@@ -8779,13 +9227,13 @@ function pxLeadersView(stu) {
     const ab = ev.filter(e => e.t === 'abs').length, ss = ev.filter(e => e.t === 'session').length;
     const why = [];
     if (five) why.push(five + ' تسميعات بتقييم 5'); else if (rc) why.push(rc + ' تسميع');
-    if (ss && !ab) why.push('بلا غياب'); if (ab) why.push('غاب ' + ab); if (pen) why.push('خصم ' + pen + ' تسميع فايت');
+    if (ss && !ab) why.push('بلا غياب'); if (ab) why.push('غاب ' + ab); if (pen) why.push('خصم ' + pen + ' تسميع فائت');
     return { s, net, pen, why, ev: ev.length };
   }).filter(r => r.ev).sort((a, b) => b.net - a.net);
   let opts = '';
   for (let o = 0; o >= -7; o--) { const x = pxWeek(o); opts += '<option value="' + o + '"' + (o === pxWeekOff ? ' selected' : '') + '>' + (o === 0 ? 'هذا الأسبوع' : 'أسبوع ' + pxFmtDate(x.s)) + '</option>'; }
   let h = '<div class="px-bar-top"><select id="pxWeekSel">' + opts + '</select><span class="px-badge">للمدرس فقط</span></div>';
-  if (!rows.length) return h + '<p class="px-empty">لسه مفيش نشاط في الأسبوع ده.</p>';
+  if (!rows.length) return h + '<p class="px-empty">لا يوجد نشاط في هذا الأسبوع بعد.</p>';
   h += rows.slice(0, 3).map((r, i) => '<div class="px-card"><div class="px-row"><span class="px-rank r' + (i + 1) + '">' + (i + 1) + '</span><div class="px-row-main"><b>' + escapeHTML(r.s.name) + '</b><div class="px-sub">' + escapeHTML(r.why.join(' · ')) + '</div></div><b dir="ltr">' + (r.net > 0 ? '+' : '') + r.net + '</b></div></div>').join('');
   const rest = rows.slice(3);
   if (rest.length) h += '<div class="px-card">' + rest.map((r, i) => '<div class="px-row"><span>' + (i + 4) + '. ' + escapeHTML(r.s.name) + '</span><b dir="ltr">' + (r.net > 0 ? '+' : '') + r.net + '</b></div>').join('') + '</div>';
@@ -8796,7 +9244,7 @@ function pxLeadersView(stu) {
 
 function pxStoreView(stu) {
   const list = [...stu.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
-  if (!list.length) return '<p class="px-empty">لسه مفيش طلاب.</p>';
+  if (!list.length) return '<p class="px-empty">لا يوجد طلاب بعد.</p>';
   if (!stu.has(pxStudent)) pxStudent = list[0].key;
   const s = stu.get(pxStudent), gifts = pxGifts();
   const hist = s.spends.slice().reverse().slice(0, 5).map(x => '<div class="px-row"><span>' + pxFmtDate(x.date) + ' — ' + escapeHTML(x.title) + '</span><span><b dir="ltr">-' + x.cost + '</b> <button type="button" class="secondary" data-undo="' + x.id + '">تراجع</button></span></div>').join('');
@@ -8807,8 +9255,8 @@ function pxStoreView(stu) {
 }
 function pxBuy(gid) {
   const stu = pxCompute(), s = stu.get(pxStudent), g = pxGifts().find(x => x.id === gid); if (!s || !g) return;
-  if (s.balance < g.cost) { showToast('رصيد ' + s.name + ' مش كفاية (باقي ' + (g.cost - s.balance) + ')'); return; }
-  pxDialog('صرف «' + g.title + '»', '<p>هيتخصم ' + g.cost + ' نقطة من رصيد ' + escapeHTML(s.name) + ' (' + s.balance + ').</p>', () => {
+  if (s.balance < g.cost) { showToast('رصيد ' + s.name + ' غير كافٍ (المتبقي ' + (g.cost - s.balance) + ')'); return; }
+  pxDialog('صرف «' + g.title + '»', '<p>سيُخصم ' + g.cost + ' نقطة من رصيد ' + escapeHTML(s.name) + ' (' + s.balance + ').</p>', () => {
     let title = g.title;
     if (g.surprise) { const pool = pxGifts().filter(x => !x.surprise); if (pool.length) title = 'مفاجأة: ' + pool[Math.floor(Math.random() * pool.length)].title; }
     const sp = pxRead(PX.spend, []); sp.push({ id: pxUid(), name: s.name, giftId: g.id, title, cost: g.cost, date: getTodayISO() }); pxWrite(PX.spend, sp);
@@ -8827,7 +9275,7 @@ function pxAddGiftDialog() {
 function pxGroupsView(stu) {
   const gs = pxRead(PX.groups, []);
   let h = '<button type="button" id="pxNewGroup">+ مجموعة جديدة</button>';
-  if (!gs.length) return h + '<p class="px-empty">اعمل مجموعة بهدف مشترك، وشريطها بيتحسب من نقاط أعضائها من غير ما حد يدفع من رصيده.</p>';
+  if (!gs.length) return h + '<p class="px-empty">أنشئ مجموعة بهدف مشترك، ويُحسب شريطها من نقاط أعضائها دون أن يدفع أحد من رصيده.</p>';
   gs.forEach(g0 => {
     /* v101: عرض الأعضاء الموجودين فعلًا فقط (المحذوفون يختفوا، ويرجعوا لو اتعمل تراجع) */
     const g = Object.assign({}, g0, { members: (g0.members || []).filter(m => stu.has(studentKey(m))) });
@@ -8846,7 +9294,7 @@ function pxGroupDialog() {
   const names = allStudentNames().filter(n => !hiddenG.has(studentKey(n)));
   if (!names.length) { showToast('أضف طلابًا أولًا'); return; }
   const ov = pxDialog('مجموعة جديدة',
-    '<input type="text" id="pxGn" placeholder="اسم المجموعة"><input type="text" id="pxGg" placeholder="الهدف (مثلًا: لعبة زيادة 10 دقايق)"><input type="number" id="pxGt2" min="1" placeholder="عدد النقاط المطلوبة">' +
+    '<input type="text" id="pxGn" placeholder="اسم المجموعة"><input type="text" id="pxGg" placeholder="الهدف (مثلًا: لعبة إضافية 10 دقائق)"><input type="number" id="pxGt2" min="1" placeholder="عدد النقاط المطلوبة">' +
     '<div class="px-lbl">يتجدد كل</div><div class="px-seg" id="pxSeg"><button type="button" class="on" data-p="week">أسبوع</button><button type="button" data-p="month">شهر</button></div><input type="hidden" id="pxGp" value="week">' +
     '<div class="px-lbl">الأعضاء</div><div class="px-tools">' + (names.length > 6 ? '<input type="text" id="pxGs" placeholder="بحث عن طالب">' : '<span style="flex:1"></span>') + '<button type="button" class="secondary" id="pxAll">تحديد الكل</button></div>' +
     '<div class="px-checks px-chips">' + names.map(n => '<label><input type="checkbox" value="' + escapeHTML(n) + '">' + escapeHTML(n) + '</label>').join('') + '</div>',
@@ -8892,7 +9340,7 @@ function gmMakeQuiz() {
     do { sr = S[Math.floor(Math.random() * (k === 'count' ? 114 : 113))]; tries++; } while ((used.has(sr[0]) || (k === 'count' && (sr[2] > 60))) && tries < 60);
     if (used.has(sr[0])) continue; used.add(sr[0]);
     if (k === 'next') {
-      const nx = S[sr[0]]; qs.push({ q: 'السورة اللي بعد «' + sr[1] + '» في المصحف هي؟', a: nx[1], o: gmPickDistinct(S.filter(x => x[0] !== nx[0]).map(x => x[1]), nx[1], 4) });
+      const nx = S[sr[0]]; qs.push({ q: 'ما السورة التي تأتي بعد «' + sr[1] + '» في المصحف؟', a: nx[1], o: gmPickDistinct(S.filter(x => x[0] !== nx[0]).map(x => x[1]), nx[1], 4) });
     } else if (k === 'order') {
       const near = S.filter(x => Math.abs(x[0] - sr[0]) <= 12 && x[0] !== sr[0]).map(x => toArNum(x[0]));
       qs.push({ q: 'ترتيب سورة «' + sr[1] + '» في المصحف؟', a: toArNum(sr[0]), o: gmPickDistinct(near, toArNum(sr[0]), 4) });
@@ -8934,6 +9382,73 @@ function gmMakeLaqab() {
     { q: f[0], a: f[1], o: gmPickDistinct(S.filter(n => n !== f[1] && !f[0].includes(n)), f[1], 4) }];
   return gmShuffle(qs);
 }
+/* ===== من أنا؟ — ألغاز أنبياء وصحابة بتلميحات (من الأصعب للأسهل) ===== */
+const WH_PROPHETS = [
+  ['آدم', ['أسكنني الله الجنة.', 'خلقني الله بيده وأسجد لي ملائكته.', 'أنا أبو البشر وأول الأنبياء.']],
+  ['نوح', ['دعوت قومي ألف سنة إلا خمسين عامًا.', 'أمرني الله أن أصنع السفينة.', 'أنجاني الله ومن آمن معي من الطوفان.']],
+  ['إبراهيم', ['كسرتُ أصنام قومي.', 'نجّاني الله من النار فكانت بردًا وسلامًا.', 'لقبي خليل الله.']],
+  ['موسى', ['ربّتني امرأة فرعون في قصره.', 'ضربتُ بعصاي البحر فانفلق.', 'كلّمني الله تكليمًا.']],
+  ['عيسى', ['أُرسلتُ إلى بني إسرائيل.', 'أبرأتُ الأكمه والأبرص بإذن الله.', 'وُلدتُ بلا أب وتكلمتُ في المهد.']],
+  ['يوسف', ['رأيتُ أحد عشر كوكبًا والشمس والقمر ساجدين لي.', 'أُلقيتُ في الجب وبِعتُ بثمن بخس.', 'صرتُ على خزائن أرض مصر.']],
+  ['يونس', ['ذهبتُ مغاضبًا وركبتُ السفينة.', 'التقمني الحوت.', 'ناديتُ في الظلمات: لا إله إلا أنت سبحانك.']],
+  ['أيوب', ['ابتُليتُ في جسدي ومالي وأهلي.', 'صبرتُ حتى ضُرب بي المثل.', 'ناديتُ ربي: أني مسّني الضر وأنت أرحم الراحمين.']],
+  ['سليمان', ['ورثتُ الملك عن أبي.', 'علّمني الله منطق الطير.', 'سخّر الله لي الريح والجن.']],
+  ['داود', ['أنا أبو سليمان.', 'آتاني الله الزبور.', 'ألان الله لي الحديد.']],
+  ['صالح', ['أرسلني الله إلى قوم ثمود.', 'جعل الله لقومي ناقة آية.', 'عقروا الناقة فأخذتهم الصيحة.']],
+  ['محمد ﷺ', ['وُلدتُ في مكة عام الفيل.', 'أُنزل عليّ القرآن.', 'أنا خاتم الأنبياء والمرسلين.']]
+];
+const WH_PROPHET_POOL = ['آدم', 'إدريس', 'نوح', 'هود', 'صالح', 'إبراهيم', 'لوط', 'إسماعيل', 'إسحاق', 'يعقوب', 'يوسف', 'أيوب', 'شعيب', 'موسى', 'هارون', 'داود', 'سليمان', 'يونس', 'زكريا', 'يحيى', 'عيسى', 'محمد ﷺ'];
+const WH_COMPANIONS = [
+  ['أبو بكر الصديق', ['كنتُ أول الرجال الأحرار إسلامًا.', 'رافقتُ النبي ﷺ في الهجرة واختبأنا في الغار.', 'أنا أول الخلفاء الراشدين.']],
+  ['عمر بن الخطاب', ['أسلمتُ فاشتدّ المسلمون بإسلامي.', 'فُتحت القدس في عهدي.', 'ثاني الخلفاء الراشدين، ولقبي الفاروق.']],
+  ['عثمان بن عفان', ['أنا من العشرة المبشرين بالجنة.', 'جهّزتُ جيش العسرة.', 'ثالث الخلفاء الراشدين، ولقبي ذو النورين.']],
+  ['علي بن أبي طالب', ['أنا ابن عم النبي ﷺ ونشأتُ في بيته.', 'نمتُ في فراش النبي ﷺ ليلة الهجرة.', 'رابع الخلفاء الراشدين وزوج فاطمة الزهراء.']],
+  ['بلال بن رباح', ['أصلي من الحبشة.', 'عُذّبتُ في مكة فكنتُ أقول: أحدٌ أحد.', 'أنا أول مؤذن في الإسلام.']],
+  ['خالد بن الوليد', ['أسلمتُ قبل فتح مكة.', 'قُدتُ جيش المسلمين في معركة اليرموك.', 'لقبي سيف الله.']],
+  ['خديجة بنت خويلد', ['كنتُ تاجرة من قريش.', 'أنا أول من آمن بالنبي ﷺ.', 'أم المؤمنين الأولى، وتوفيتُ قبل الهجرة.']],
+  ['عائشة بنت أبي بكر', ['أنا من أمهات المؤمنين.', 'أبي هو الصدّيق.', 'من أكثر الصحابة روايةً للحديث.']],
+  ['أبو هريرة', ['أسلمتُ في السنة السابعة للهجرة.', 'لازمتُ النبي ﷺ ملازمة شديدة.', 'أنا أكثر الصحابة روايةً للحديث.']],
+  ['سلمان الفارسي', ['جئتُ من بلاد فارس أبحث عن الحق.', 'تنقلتُ بين البلاد حتى وصلتُ إلى المدينة.', 'أشرتُ على النبي ﷺ بحفر الخندق.']],
+  ['مصعب بن عمير', ['كنتُ من أنعم شباب مكة قبل الإسلام.', 'أرسلني النبي ﷺ إلى المدينة أعلّم أهلها القرآن.', 'لُقّبتُ بأول سفير في الإسلام.']],
+  ['حمزة بن عبد المطلب', ['أسلمتُ فكان إسلامي عزًّا للمسلمين.', 'أنا عمّ النبي ﷺ.', 'استُشهدتُ في غزوة أحد.']]
+];
+const WH_COMPANION_POOL = WH_COMPANIONS.map(x => x[0]).concat(['سعد بن أبي وقاص', 'أنس بن مالك', 'أبو عبيدة بن الجراح', 'عبد الرحمن بن عوف', 'طلحة بن عبيد الله', 'الزبير بن العوام', 'فاطمة الزهراء', 'أسماء بنت أبي بكر']);
+function gmMakeWho() {
+  const pr = gmShuffle(WH_PROPHETS).slice(0, 3), co = gmShuffle(WH_COMPANIONS).slice(0, 2);
+  const mk = (it, pool, suffix) => {
+    const opt = n => (suffix && n !== 'محمد ﷺ') ? n + suffix : n;
+    return { q: 'مَن أنا؟', hints: it[1], a: opt(it[0]), o: gmPickDistinct(pool.filter(n => n !== it[0]).map(opt), opt(it[0]), 4) };
+  };
+  return gmShuffle(pr.map(it => mk(it, WH_PROPHET_POOL, ' عليه السلام')).concat(co.map(it => mk(it, WH_COMPANION_POOL, ''))));
+}
+
+/* ===== قصص القرآن ===== */
+const QS_PROPHETS = [
+  ['النبي الذي ابتلعه الحوت؟', 'يونس'], ['النبي الذي نجّاه الله من النار فكانت بردًا وسلامًا؟', 'إبراهيم'],
+  ['النبي الذي أُلقي في الجب ثم صار على خزائن مصر؟', 'يوسف'], ['النبي الذي صنع السفينة بأمر الله؟', 'نوح'],
+  ['النبي الذي ضُرب به المثل في الصبر على البلاء والمرض؟', 'أيوب'], ['النبي الذي سخّر الله له الريح والجن وعلّمه منطق الطير؟', 'سليمان'],
+  ['النبي الذي ألان الله له الحديد؟', 'داود'], ['النبي الذي كلّمه الله تكليمًا؟', 'موسى'],
+  ['النبي الذي تكلّم في المهد؟', 'عيسى'], ['النبي الذي أُرسل إلى قوم ثمود؟', 'صالح'],
+  ['النبي الذي أُرسل إلى قوم عاد؟', 'هود'], ['النبي الذي أُرسل إلى أهل مدين؟', 'شعيب'],
+  ['النبي الذي ابيضّت عيناه من الحزن على ابنه يوسف؟', 'يعقوب'], ['النبي الذي قال الله عنه: ﴿وَرَفَعْنَاهُ مَكَانًا عَلِيًّا﴾؟', 'إدريس'],
+  ['النبي الذي بشّره الله بغلام اسمه يحيى؟', 'زكريا']
+];
+const QS_SURAHS = [
+  ['السورة التي فيها قصة موسى مع الخضر؟', 'الكهف'], ['السورة التي فيها قصة مريم وميلاد عيسى وتحمل اسمها؟', 'مريم'],
+  ['السورة التي ذكرت هلاك أصحاب الفيل؟', 'الفيل'], ['السورة التي ذكرت قصة أصحاب الأخدود؟', 'البروج'],
+  ['السورة التي ذكرت قصة ملكة سبأ والهدهد مع سليمان؟', 'النمل'], ['السورة التي فيها وصايا لقمان لابنه؟', 'لقمان'],
+  ['السورة التي ذكرت رحلة الإسراء؟', 'الإسراء'], ['السورة التي ذكرت غزوة أحد؟', 'آل عمران'],
+  ['السورة التي ذكرت غزوة الأحزاب (الخندق)؟', 'الأحزاب'], ['السورة التي فيها قصة بقرة بني إسرائيل؟', 'البقرة'],
+  ['السورة التي ذكرت نزول المائدة من السماء؟', 'المائدة'], ['السورة التي فيها قصة نبي الله يوسف كاملة؟', 'يوسف']
+];
+function gmMakeStories() {
+  const S = ALL_114_SURAHS.map(x => x[1]), has = new Set(S);
+  const pr = gmShuffle(QS_PROPHETS).slice(0, 3);
+  const sr = gmShuffle(QS_SURAHS.filter(x => has.has(x[1]))).slice(0, 2);
+  const qs = pr.map(it => ({ q: it[0], a: it[1] + ' عليه السلام', o: gmPickDistinct(WH_PROPHET_POOL.filter(n => n !== it[1] && n !== 'محمد ﷺ').map(n => n + ' عليه السلام'), it[1] + ' عليه السلام', 4) }))
+    .concat(sr.map(it => ({ q: it[0], a: it[1], o: gmPickDistinct(S.filter(n => n !== it[1]), it[1], 4) })));
+  return gmShuffle(qs);
+}
 function gmStuBar(stu) {
   const list = [...stu.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   if (!stu.has(pxG.stu) && list.length) pxG.stu = list[0].key;
@@ -8947,8 +9462,10 @@ function pxGamesView(stu) {
   if (!stu.size) return '<p class="px-empty">أضف طلابًا الأول وبعدها العب معاهم.</p>';
   const m = pxG.mode;
   if (m === 'hub') {
-    return '<div class="gm-hub"><div class="px-lbl" style="grid-column:1/-1;margin:0">اختبار بالآيات</div><p class="px-note" style="grid-column:1/-1;margin:0 0 4px">اختار اللعبة، وبعدها حدّد «نطاق الاختبار»: قصار السور، أو جزء، أو سورة (ومن آية لآية)، أو ربع. أول مرة لنطاق جديد بتحتاج إنترنت، وبعدها بيشتغل بدونه.</p><button type="button" class="gm-tile" data-gm="vc">' + gmIcons.quiz + '<b>أكمل الآية</b><span>اختر الكلمة الناقصة في آخر الآية</span></button><button type="button" class="gm-tile" data-gm="vs">' + gmIcons.ord + '<b>من أي سورة؟</b><span>تعرّف على السورة من آيتها</span></button><button type="button" class="gm-tile wide" data-gm="vo">' + gmIcons.scr + '<b>رتّب كلمات الآية</b><span>ركّب الآية من كلماتها المبعثرة</span></button><div class="px-lbl" style="grid-column:1/-1;margin:0">تجويد ومتون</div><button type="button" class="gm-tile" data-gm="tj">' + gmIcons.quiz + '<b>أحكام التجويد</b><span>كلمة وتقول حكمها + أسئلة تعريفية</span></button><button type="button" class="gm-tile" data-gm="mt">' + gmIcons.ord + '<b>أكمل المتن</b><span>من تحفة الأطفال والجزرية</span></button><div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب أخرى</div><button type="button" class="gm-tile" data-gm="quiz">' + gmIcons.quiz + '<b>سؤال وجواب</b><span>٥ أسئلة عن ترتيب السور وعدد آياتها</span></button>' +
+    return '<div class="gm-hub"><div class="px-lbl" style="grid-column:1/-1;margin:0">اختبار بالآيات</div><p class="px-note" style="grid-column:1/-1;margin:0 0 4px">اختر اللعبة، ثم حدّد «نطاق الاختبار»: قصار السور، أو جزء، أو سورة (ومن آية لآية)، أو ربع. أول مرة لنطاق جديد تحتاج إلى الإنترنت، وبعدها يعمل بدونه.</p><button type="button" class="gm-tile" data-gm="vc">' + gmIcons.quiz + '<b>أكمل الآية</b><span>اختر الكلمة الناقصة في آخر الآية</span></button><button type="button" class="gm-tile" data-gm="vs">' + gmIcons.ord + '<b>من أي سورة؟</b><span>تعرّف على السورة من آيتها</span></button><button type="button" class="gm-tile wide" data-gm="vo">' + gmIcons.scr + '<b>رتّب كلمات الآية</b><span>ركّب الآية من كلماتها المبعثرة</span></button><div class="px-lbl" style="grid-column:1/-1;margin:0">تجويد ومتون</div><button type="button" class="gm-tile" data-gm="tj">' + gmIcons.quiz + '<b>أحكام التجويد</b><span>كلمة وتقول حكمها + أسئلة تعريفية</span></button><button type="button" class="gm-tile" data-gm="mt">' + gmIcons.ord + '<b>أكمل المتن</b><span>من تحفة الأطفال والجزرية</span></button><div class="px-lbl" style="grid-column:1/-1;margin:0">ألعاب أخرى</div><button type="button" class="gm-tile" data-gm="quiz">' + gmIcons.quiz + '<b>سؤال وجواب</b><span>٥ أسئلة عن ترتيب السور وعدد آياتها</span></button>' +
       '<button type="button" class="gm-tile" data-gm="ln">' + gmIcons.quiz + '<b>ألقاب السور</b><span>مين «عروس القرآن»؟ أسئلة عن أسماء السور وألقابها</span></button>' +
+      '<button type="button" class="gm-tile" data-gm="wh">' + gmIcons.quiz + '<b>مَن أنا؟</b><span>ألغاز عن الأنبياء والصحابة بتلميحات</span></button>' +
+      '<button type="button" class="gm-tile" data-gm="qs">' + gmIcons.quiz + '<b>قصص القرآن</b><span>مين النبي؟ وفي أنهي سورة القصة؟</span></button>' +
       '<button type="button" class="gm-tile" data-gm="mem">' + gmIcons.mem + '<b>لعبة الذاكرة</b><span>طابق اسم السورة برقمها</span></button>' +
       '<button type="button" class="gm-tile" data-gm="ord">' + gmIcons.ord + '<b>رتّب السور</b><span>رتّب ٤ سور حسب ترتيبها في المصحف</span></button>' +
       '<button type="button" class="gm-tile" data-gm="hl">' + gmIcons.hl + '<b>أيهما أكثر آيات؟</b><span>سلسلة صح متتالية، ٥ تكسب</span></button>' +
@@ -8956,40 +9473,40 @@ function pxGamesView(stu) {
       '<button type="button" class="gm-tile" data-gm="scr">' + gmIcons.scr + '<b>حروف مبعثرة</b><span>ركّب اسم السورة من حروفها</span></button>' +
       '<button type="button" class="gm-tile" data-gm="team">' + gmIcons.team + '<b>سباق الفرق</b><span>لوحة نقاط لفريقين في الحلقة</span></button>' +
       '<button type="button" class="gm-tile wide" data-gm="pick">' + gmIcons.pick + '<b>مين الدور عليه؟</b><span>اختيار عشوائي لطالب من الحلقة (قارئ اليوم)</span></button></div>' +
-      '<p class="px-note">الفوز في اللعبة بيديك زرّ لمنح ' + PX_GAME_PTS + ' نقاط للاعب، وإنت اللي بتقرر تمنحها ولا لأ. النقاط بتتضاف لرصيده وشجرته.</p>';
+      '<p class="px-note">عند الفوز يظهر لك زرّ لمنح ' + PX_GAME_PTS + ' نقاط للاعب، وأنت من يقرر منحها أو لا. وتُضاف النقاط إلى رصيده وشجرته.</p>';
   }
   const back = '<div class="gm-top"><button type="button" class="secondary" data-gm="hub">رجوع</button>';
   if (m === 'quiz') {
     const g = pxG.quiz;
     if (g.i >= g.qs.length) {
       const win = g.score >= 4;
-      return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.qs.length) + '</div><div class="px-sub">' + (win ? 'ممتاز، يستحق مكافأة' : 'محاولة حلوة، جرّب تاني') + '</div></div>' + (win ? gmAwardBtn(stu, g.why || 'سؤال وجواب') : '') + '<button type="button" class="secondary" data-gm="' + (g.again || 'quiz') + '">العب تاني</button>';
+      return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.qs.length) + '</div><div class="px-sub">' + (win ? 'ممتاز، يستحق مكافأة' : 'محاولة جيدة، جرّب مرة أخرى') + '</div></div>' + (win ? gmAwardBtn(stu, g.why || 'سؤال وجواب') : '') + '<button type="button" class="secondary" data-gm="' + (g.again || 'quiz') + '">العب مرة أخرى</button>';
     }
     const q = g.qs[g.i];
-    return back + '<span class="px-badge">سؤال ' + toArNum(g.i + 1) + ' من ' + toArNum(g.qs.length) + ' · الصح ' + toArNum(g.score) + '</span></div>' + (g.scopeLabel ? '<p class="px-note" style="margin:4px 0">النطاق: ' + escapeHTML(g.scopeLabel) + '</p>' : '') + '<div class="px-bar"><i style="width:' + Math.round(g.i / g.qs.length * 100) + '%"></i></div>' + (q.verse ? '<div class="gm-verse">' + q.verse + '</div>' : '') + '<p class="gm-q">' + escapeHTML(q.q) + '</p><div class="gm-opts">' +
+    return back + '<span class="px-badge">سؤال ' + toArNum(g.i + 1) + ' من ' + toArNum(g.qs.length) + ' · الصح ' + toArNum(g.score) + '</span></div>' + (g.scopeLabel ? '<p class="px-note" style="margin:4px 0">النطاق: ' + escapeHTML(g.scopeLabel) + '</p>' : '') + '<div class="px-bar"><i style="width:' + Math.round(g.i / g.qs.length * 100) + '%"></i></div>' + (q.verse ? '<div class="gm-verse">' + q.verse + '</div>' : '') + (q.hints ? '<ol class="gm-hints">' + q.hints.map(h => '<li>' + escapeHTML(h) + '</li>').join('') + '</ol>' : '') + '<p class="gm-q">' + escapeHTML(q.q) + '</p><div class="gm-opts">' +
       q.o.map(o => '<button type="button" class="gm-opt' + (q.verse ? ' ar' : '') + (g.pick != null ? (o === q.a ? ' right' : o === g.pick ? ' wrong' : '') : '') + '" data-ans="' + escapeHTML(o) + '"' + (g.pick != null ? ' disabled' : '') + '>' + escapeHTML(o) + '</button>').join('') + '</div>';
   }
   if (m === 'mem') {
     const g = pxG.mem, all = g.cards.every(c => c.done);
-    return back + '<span class="px-badge">المحاولات ' + toArNum(g.moves) + '</span></div>' + (all ? gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">أحسنت</div><div class="px-sub">خلّصتها في ' + toArNum(g.moves) + ' محاولة</div></div>' + (g.moves <= 12 ? gmAwardBtn(stu, 'لعبة الذاكرة') : '') + '<button type="button" class="secondary" data-gm="mem">العب تاني</button>' :
-      '<div class="gm-mem">' + g.cards.map((c, i) => '<button type="button" class="gm-card' + (c.done ? ' done' : c.up ? ' up' : '') + '" data-card="' + i + '">' + (c.up || c.done ? escapeHTML(c.t) : '؟') + '</button>').join('') + '</div><p class="px-note">اقلب ورقتين: اسم سورة ورقمها لازم يتطابقوا. الفوز في ١٢ محاولة أو أقل بيستحق المكافأة.</p>');
+    return back + '<span class="px-badge">المحاولات ' + toArNum(g.moves) + '</span></div>' + (all ? gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">أحسنت</div><div class="px-sub">خلّصتها في ' + toArNum(g.moves) + ' محاولة</div></div>' + (g.moves <= 12 ? gmAwardBtn(stu, 'لعبة الذاكرة') : '') + '<button type="button" class="secondary" data-gm="mem">العب مرة أخرى</button>' :
+      '<div class="gm-mem">' + g.cards.map((c, i) => '<button type="button" class="gm-card' + (c.done ? ' done' : c.up ? ' up' : '') + '" data-card="' + i + '">' + (c.up || c.done ? escapeHTML(c.t) : '؟') + '</button>').join('') + '</div><p class="px-note">اقلب ورقتين: اسم سورة ورقمها لازم يتطابقوا. الفوز في ١٢ محاولة أو أقل يستحق المكافأة.</p>');
   }
   if (m === 'pick') {
     const g = pxG.pick;
-    return back + '<span class="px-badge">اختيار عشوائي</span></div><div class="gm-spin' + (g.run ? ' go' : '') + '" id="gmSpin">' + escapeHTML(g.name || '؟') + '</div><button type="button" id="gmSpinBtn"' + (g.run ? ' disabled' : '') + '>' + (g.name && !g.run ? 'لفّ تاني' : 'لفّ') + '</button>' + (g.name && !g.run ? '<p class="px-note">الدور على ' + escapeHTML(g.name) + '. لو عايز تكافئه، اختاره من اللاعب في لعبة تانية.</p>' : '');
+    return back + '<span class="px-badge">اختيار عشوائي</span></div><div class="gm-spin' + (g.run ? ' go' : '') + '" id="gmSpin">' + escapeHTML(g.name || '؟') + '</div><button type="button" id="gmSpinBtn"' + (g.run ? ' disabled' : '') + '>' + (g.name && !g.run ? 'لفّ مرة أخرى' : 'لفّ') + '</button>' + (g.name && !g.run ? '<p class="px-note">الدور على ' + escapeHTML(g.name) + '. إن أردت مكافأته، فاختره لاعبًا في لعبة أخرى.</p>' : '');
   }
   if (pxG.loading) return back + '<span class="px-badge">تحميل الآيات…</span></div><div class="px-card gm-res"><div class="px-sub">جارٍ تجهيز الآيات من المصحف…</div></div>';
   if (m === 'vo') {
     const g = pxG.vo;
-    if (!g || !g.items.length) return back + '</div><p class="px-empty">مفيش آيات متاحة دلوقتي. افتح المصحف مرة وإنت أونلاين وارجع.</p>';
-    if (g.i >= g.items.length) { const win = g.score >= 3; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.items.length) + '</div></div>' + (win ? gmAwardBtn(stu, 'رتّب كلمات الآية' + (g.scopeLabel ? ' — ' + g.scopeLabel : '')) : '') + '<button type="button" class="secondary" data-gm="vo">العب تاني</button>'; }
+    if (!g || !g.items.length) return back + '</div><p class="px-empty">لا توجد آيات متاحة الآن. افتح المصحف مرة وأنت متصل بالإنترنت ثم عد.</p>';
+    if (g.i >= g.items.length) { const win = g.score >= 3; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.items.length) + '</div></div>' + (win ? gmAwardBtn(stu, 'رتّب كلمات الآية' + (g.scopeLabel ? ' — ' + g.scopeLabel : '')) : '') + '<button type="button" class="secondary" data-gm="vo">العب مرة أخرى</button>'; }
     const it = g.items[g.i], built = g.built.map(k => it.shuf[k]).join(' ');
     return back + '<span class="px-badge">آية ' + toArNum(g.i + 1) + ' من ' + toArNum(g.items.length) + ' · الصح ' + toArNum(g.score) + '</span></div>' + (g.scopeLabel ? '<p class="px-note" style="margin:4px 0">النطاق: ' + escapeHTML(g.scopeLabel) + '</p>' : '') + '<p class="gm-q">رتّب كلمات الآية (من سورة ' + escapeHTML(it.name) + ')</p><div class="gm-verse' + (g.st === 'ok' ? ' ok' : '') + '" style="min-height:60px">' + (built ? escapeHTML(built) : '…') + '</div><div class="gm-words">' +
       it.shuf.map((w, k) => '<button type="button" class="gm-opt ar" data-vw="' + k + '"' + (g.built.includes(k) || g.st ? ' disabled' : '') + '>' + escapeHTML(w) + '</button>').join('') + '</div><button type="button" class="secondary" id="gmVoUndo"' + (g.st ? ' disabled' : '') + '>مسح كلمة</button>' + (g.st === 'no' ? '<div class="gm-verse" style="margin-top:12px">' + escapeHTML(it.text) + '</div>' : '');
   }
   if (m === 'ord') {
     const g = pxG.ord;
-    if (g.i >= g.rounds.length) { const win = g.score >= 4; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.rounds.length) + '</div><div class="px-sub">' + (win ? 'ترتيب ممتاز' : 'جرّب تاني') + '</div></div>' + (win ? gmAwardBtn(stu, 'رتّب السور') : '') + '<button type="button" class="secondary" data-gm="ord">العب تاني</button>'; }
+    if (g.i >= g.rounds.length) { const win = g.score >= 4; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.rounds.length) + '</div><div class="px-sub">' + (win ? 'ترتيب ممتاز' : 'جرّب مرة أخرى') + '</div></div>' + (win ? gmAwardBtn(stu, 'رتّب السور') : '') + '<button type="button" class="secondary" data-gm="ord">العب مرة أخرى</button>'; }
     const r = g.rounds[g.i];
     return back + '<span class="px-badge">جولة ' + toArNum(g.i + 1) + ' من ' + toArNum(g.rounds.length) + ' · الصح ' + toArNum(g.score) + '</span></div><div class="px-bar"><i style="width:' + Math.round(g.i / g.rounds.length * 100) + '%"></i></div><p class="gm-q">اضغط السور من الأولى في المصحف للأخيرة</p><div class="gm-opts">' +
       r.items.map(x => '<button type="button" class="gm-opt' + (g.done.includes(x[0]) ? ' right' : g.bad === x[0] ? ' wrong' : '') + '" data-ord="' + x[0] + '"' + (g.done.includes(x[0]) || g.lock ? ' disabled' : '') + '>' + escapeHTML(x[1]) + (g.lock ? ' <small>(' + toArNum(x[0]) + ')</small>' : '') + '</button>').join('') + '</div>';
@@ -9005,20 +9522,20 @@ function pxGamesView(stu) {
   }
   if (m === 'hl') {
     const g = pxG.hl;
-    if (g.over && !g.show) { const win = g.streak >= 5; return back + '<span class="px-badge info">انتهت</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.streak) + '</div><div class="px-sub">إجابات صح متتالية' + (g.last ? ' · ' + escapeHTML(g.last) : '') + '</div></div>' + (win ? gmAwardBtn(stu, 'أيهما أكثر آيات') : '') + '<button type="button" class="secondary" data-gm="hl">العب تاني</button>'; }
+    if (g.over && !g.show) { const win = g.streak >= 5; return back + '<span class="px-badge info">انتهت</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.streak) + '</div><div class="px-sub">إجابات صح متتالية' + (g.last ? ' · ' + escapeHTML(g.last) : '') + '</div></div>' + (win ? gmAwardBtn(stu, 'أيهما أكثر آيات') : '') + '<button type="button" class="secondary" data-gm="hl">العب مرة أخرى</button>'; }
     return back + '<span class="px-badge">السلسلة ' + toArNum(g.streak) + ' · ٥ تكسب مكافأة</span></div><p class="gm-q">أيهما أكثر آيات؟</p><div class="gm-opts">' +
       g.pair.map((x, i) => '<button type="button" class="gm-opt' + (g.show ? (x[2] === Math.max(g.pair[0][2], g.pair[1][2]) ? ' right' : ' wrong') : '') + '" data-hl="' + i + '"' + (g.show ? ' disabled' : '') + '>' + escapeHTML(x[1]) + (g.show ? '<br><small>' + toArNum(x[2]) + ' آية</small>' : '') + '</button>').join('') + '</div>';
   }
   if (m === 'scr') {
     const g = pxG.scr;
-    if (g.i >= g.words.length) { const win = g.score >= 4; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.words.length) + '</div></div>' + (win ? gmAwardBtn(stu, 'حروف مبعثرة') : '') + '<button type="button" class="secondary" data-gm="scr">العب تاني</button>'; }
+    if (g.i >= g.words.length) { const win = g.score >= 4; return back + '<span class="px-badge info">النتيجة</span></div>' + gmStuBar(stu) + '<div class="px-card gm-res"><div class="big">' + toArNum(g.score) + ' / ' + toArNum(g.words.length) + '</div></div>' + (win ? gmAwardBtn(stu, 'حروف مبعثرة') : '') + '<button type="button" class="secondary" data-gm="scr">العب مرة أخرى</button>'; }
     const w = g.words[g.i], built = g.built.map(k => w.letters[k]).join('');
     return back + '<span class="px-badge">كلمة ' + toArNum(g.i + 1) + ' من ' + toArNum(g.words.length) + ' · الصح ' + toArNum(g.score) + '</span></div><p class="gm-q">ركّب اسم السورة</p><div class="gm-spin' + (g.st === 'ok' ? ' ok' : g.st === 'no' ? ' no' : '') + '">' + (built ? escapeHTML(built) : '…') + '</div><div class="gm-letters">' +
       w.letters.map((l, k) => '<button type="button" class="gm-opt gm-let" data-let="' + k + '"' + (g.built.includes(k) || g.st ? ' disabled' : '') + '>' + escapeHTML(l) + '</button>').join('') + '</div><button type="button" class="secondary" id="gmScrUndo"' + (g.st ? ' disabled' : '') + '>مسح حرف</button>' + (g.st === 'no' ? '<p class="px-note">الإجابة: ' + escapeHTML(w.name) + '</p>' : '');
   }
   if (m === 'team') {
     const t = pxG.team;
-    return back + '<button type="button" class="secondary" id="gmTmReset">تصفير</button></div><div class="px-grid">' + t.map((x, i) => '<div class="px-card px-center"><b>' + escapeHTML(x.n) + '</b><div class="gm-res"><div class="big">' + toArNum(x.p) + '</div></div><div class="px-mini"><button type="button" data-tm="' + i + ':1">+١</button><button type="button" data-tm="' + i + ':5">+٥</button><button type="button" class="secondary" data-tm="' + i + ':-1">−١</button></div></div>').join('') + '</div><p class="px-note">لوحة سريعة للمنافسة بين فريقين في الحلقة. مش بتمنح نقاط الطلاب تلقائيًا.</p>';
+    return back + '<button type="button" class="secondary" id="gmTmReset">تصفير</button></div><div class="px-grid">' + t.map((x, i) => '<div class="px-card px-center"><b>' + escapeHTML(x.n) + '</b><div class="gm-res"><div class="big">' + toArNum(x.p) + '</div></div><div class="px-mini"><button type="button" data-tm="' + i + ':1">+١</button><button type="button" data-tm="' + i + ':5">+٥</button><button type="button" class="secondary" data-tm="' + i + ':-1">−١</button></div></div>').join('') + '</div><p class="px-note">لوحة سريعة للمنافسة بين فريقين في الحلقة. لا تمنح نقاط الطلاب تلقائيًا.</p>';
   }
   return '';
 }
@@ -9026,6 +9543,14 @@ function gmStart(mode) {
   pxG.mode = mode;
   if (mode === 'ln') {
     pxG.quiz = { qs: gmMakeLaqab(), i: 0, score: 0, pick: null, again: 'ln', why: 'ألقاب السور' };
+    pxG.mode = 'quiz'; renderPoints(); return;
+  }
+  if (mode === 'wh') {
+    pxG.quiz = { qs: gmMakeWho(), i: 0, score: 0, pick: null, again: 'wh', why: 'مَن أنا؟' };
+    pxG.mode = 'quiz'; renderPoints(); return;
+  }
+  if (mode === 'qs') {
+    pxG.quiz = { qs: gmMakeStories(), i: 0, score: 0, pick: null, again: 'qs', why: 'قصص القرآن' };
     pxG.mode = 'quiz'; renderPoints(); return;
   }
   if (mode === 'quiz') pxG.quiz = { qs: gmMakeQuiz(), i: 0, score: 0, pick: null };
@@ -9036,7 +9561,7 @@ function gmStart(mode) {
   }
   if (mode === 'tj' || mode === 'mt') {
     const qs = mode === 'tj' ? gmMakeTaj() : gmMakeMatn((pxG.cfg || {}).mt || 'tuhfa');
-    if (!qs.length) { showToast('مفيش أسئلة متاحة دلوقتي'); pxG.mode = 'hub'; renderPoints(); return; }
+    if (!qs.length) { showToast('لا توجد أسئلة متاحة الآن'); pxG.mode = 'hub'; renderPoints(); return; }
     pxG.quiz = { qs, i: 0, score: 0, pick: null, again: mode, why: mode === 'tj' ? 'أحكام التجويد' : 'أكمل المتن' };
     pxG.mode = 'quiz'; renderPoints(); return;
   }
@@ -9148,7 +9673,7 @@ function gmScopeHtml() {
   }
   if (sc.t === 'surah') h += '<select id="gmScN" aria-label="السورة">' + ALL_114_SURAHS.map(x => '<option value="' + x[0] + '"' + (sc.surah === x[0] ? ' selected' : '') + '>' + toArNum(x[0]) + '. ' + E(x[1]) + ' (' + toArNum(x[2]) + ' آية)</option>').join('') + '</select>' +
     '<div style="display:flex;gap:8px;margin-top:8px"><input id="gmScFrom" type="number" min="1" inputmode="numeric" placeholder="من آية (اختياري)" value="' + (sc.from || '') + '"><input id="gmScTo" type="number" min="1" inputmode="numeric" placeholder="إلى آية (اختياري)" value="' + (sc.to || '') + '"></div>';
-  const note = sc.t === 'def' ? 'آيات من قصار السور (جزء عمّ) والفاتحة.' : sc.t === 'surah' && pxG.pending === 'vs' ? 'لعبة «من أي سورة؟» محتاجة أكتر من سورة، اختار جزء أو ربع.' : 'أول مرة بتحتاج إنترنت، وبعدها بتشتغل بدون نت.';
+  const note = sc.t === 'def' ? 'آيات من قصار السور (جزء عمّ) والفاتحة.' : sc.t === 'surah' && pxG.pending === 'vs' ? 'تحتاج لعبة «من أي سورة؟» إلى أكثر من سورة، فاختر جزءًا أو ربعًا.' : 'أول مرة تحتاج إلى الإنترنت، وبعدها تعمل بدونه.';
   return h + '<p class="px-note">' + note + '</p>';
 }
 function gmScopeValid() {
@@ -9213,7 +9738,7 @@ async function gmStartVerses(mode) {
   try { pool = scoped ? await gmScopePool(sc) : await gmVersePool(); } catch (e) { if (scoped) err = 'تعذّر تحميل ' + sl + '، محتاج إنترنت أول مرة'; }
   pxG.loading = false;
   if (pxG.mode !== mode) return;
-  if (!err && scoped && !pool.length) err = 'مفيش آيات متاحة في ' + sl;
+  if (!err && scoped && !pool.length) err = 'لا توجد آيات متاحة في ' + sl;
   if (err) { showToast(err); pxG.pending = mode; pxG.mode = 'setup'; renderPoints(); return; }
   if (mode === 'vo') {
     let c0 = pool.filter(v => v.words.length >= 3 && v.words.length <= 7);
@@ -9229,11 +9754,11 @@ async function gmStartVerses(mode) {
       if (others.length < 3) return;
       qs.push({ verse: v.words.slice(0, -1).map(escapeHTML).join(' ') + ' <span class="blank">أأأأ</span>', q: 'اختر الكلمة الناقصة', a: ans, o: gmPickDistinct(others, ans, 4) });
     });
-    if (scoped && !qs.length) { showToast('النطاق ده صغير على «أكمل الآية»، جرّب نطاق أكبر'); pxG.pending = mode; pxG.mode = 'setup'; renderPoints(); return; }
+    if (scoped && !qs.length) { showToast('هذا النطاق صغير على «أكمل الآية»، جرّب نطاقًا أكبر'); pxG.pending = mode; pxG.mode = 'setup'; renderPoints(); return; }
     pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'vc', why: 'أكمل الآية' + (sl ? ' — ' + sl : ''), scopeLabel: sl };
   } else {
     const c = gmShuffle(pool.filter(v => v.words.length >= 3)).slice(0, 5), names = ALL_114_SURAHS.map(x => x[1]), qs = [];
-    c.forEach(v => qs.push({ verse: escapeHTML(v.text), q: 'الآية دي من أي سورة؟', a: v.name, o: gmPickDistinct(names.filter(n => n !== v.name), v.name, 4) }));
+    c.forEach(v => qs.push({ verse: escapeHTML(v.text), q: 'من أي سورة هذه الآية؟', a: v.name, o: gmPickDistinct(names.filter(n => n !== v.name), v.name, 4) }));
     pxG.quiz = { qs, i: 0, score: 0, pick: null, again: 'vs', why: 'من أي سورة' + (sl ? ' — ' + sl : ''), scopeLabel: sl };
   }
   if (mode !== 'vo') pxG.mode = 'quiz';
@@ -9353,7 +9878,7 @@ function renderPoints() {
       body.innerHTML=h;return;
     }
     if(!L.length){h+='<p>ألصق نص '+c.t+' تحت، كل بيت أو درس في سطر.</p>';}
-    else if(p>=L.length){h+='<p>أتمّ '+c.t+' بحمد الله 🎉</p>';}
+    else if(p>=L.length){h+='<p>أتمّ '+c.t+' بحمد الله</p>';}
     else{
       const nw=L.slice(p,p+c.step);
       h+='<div style="background:var(--surface-2);border-radius:14px;padding:12px;margin:8px 0"><b>الجديد</b><br>'+nw.map(fmt).join('<br>')+'</div>';
@@ -9386,7 +9911,7 @@ function renderPoints() {
 })();
 
 /* ===== إعداد الألعاب: اللاعب الأول والتايمر ===== */
-const GM_SETUP = ['quiz', 'vc', 'vs', 'vo', 'hl', 'tj', 'mt', 'ln'];
+const GM_SETUP = ['quiz', 'vc', 'vs', 'vo', 'hl', 'tj', 'mt', 'ln', 'wh', 'qs'];
 let gmTm = { key: '', id: 0 };
 function gmGo(m) {
   if (GM_SETUP.includes(m) && !pxG.cfgOk) { pxG.pending = m; pxG.mode = 'setup'; renderPoints(); return; }
@@ -9583,7 +10108,7 @@ function gmMakeMatn(src) {
 function gmDuelHtml(back, stu) {
   const d = pxG.duel, nm = k => (stu.get(k) || {}).name || '', E = escapeHTML;
   const L = [...stu.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
-  if (d.phase === 'pick') return back + '<span class="px-badge">اختر اللاعبين</span></div><p class="gm-q">اختر طالبين</p><div class="gm-opts">' + L.map(x => '<button type="button" class="gm-opt' + (d.a === x.key || d.b === x.key ? ' right' : '') + '" data-dsel="' + E(x.key) + '">' + E(x.name) + '</button>').join('') + '</div><button type="button" id="duelStart"' + (d.a && d.b ? '' : ' disabled') + '>ابدأ التحدي</button>' + (d.a && d.b ? '' : '<p class="px-note">' + (L.length < 2 ? 'محتاج طالبين على الأقل في كشف الطلاب عشان التحدي' : 'اختر طالبين عشان تبدأ التحدي') + '</p>');
+  if (d.phase === 'pick') return back + '<span class="px-badge">اختر اللاعبين</span></div><p class="gm-q">اختر طالبين</p><div class="gm-opts">' + L.map(x => '<button type="button" class="gm-opt' + (d.a === x.key || d.b === x.key ? ' right' : '') + '" data-dsel="' + E(x.key) + '">' + E(x.name) + '</button>').join('') + '</div><button type="button" id="duelStart"' + (d.a && d.b ? '' : ' disabled') + '>ابدأ التحدي</button>' + (d.a && d.b ? '' : '<p class="px-note">' + (L.length < 2 ? 'يلزم طالبان على الأقل في كشف الطلاب لبدء التحدي' : 'اختر طالبين لبدء التحدي') + '</p>');
   if (d.phase === 'end') { const w = d.sa > d.sb ? d.a : d.b; pxG.stu = w; return back + '<span class="px-badge info">النتيجة</span></div><div class="px-card gm-res"><div class="big">' + toArNum(d.sa) + ' : ' + toArNum(d.sb) + '</div><div class="px-sub">الفائز: ' + E(nm(w)) + '</div></div>' + gmAwardBtn(stu, 'تحدي العجلة') + '<button type="button" class="secondary" data-gm="duel">تحدي جديد</button>'; }
   const pk = d.turn ? d.b : d.a;
   return back + '<span class="px-badge">' + E(nm(d.a)) + ' ' + toArNum(d.sa) + ' : ' + toArNum(d.sb) + ' ' + E(nm(d.b)) + '</span></div><p class="gm-q">الدور على ' + E(nm(pk)) + ' · لفّة ' + toArNum(Math.floor(d.n / 2) + 1) + (d.n >= 10 ? ' (إضافية)' : ' من ٥') + '</p><div class="gm-spin' + (d.spin ? ' go' : '') + '" id="gmSpin">' + E(d.cur ? d.cur[1] : '؟') + '</div>' +
@@ -9610,7 +10135,7 @@ function gmDuelRes(ok) {
 (function () {
   const K = 'quran_platform_teacher'; let T;
   const SUGG = [
-    { n: 'شاي أو قهوة مميزة', c: 20 }, { n: 'قطعة حلوى أو شوكولاتة', c: 15 }, { n: 'آيس كريم أو حلو تحبه', c: 30 },
+    { n: 'شاي أو قهوة مميزة', c: 20 }, { n: 'قطعة حلوى أو شوكولاتة', c: 15 }, { n: 'آيس كريم أو حلوى تحبها', c: 30 },
     { n: 'وجبة تحبها (غدا أو عشا)', c: 120 }, { n: 'قيلولة أو ساعة راحة بدون إزعاج', c: 25 },
     { n: 'مشوار مشي أو دراجة في مكان جميل', c: 40 }, { n: 'فيلم أو مسلسل تحبه', c: 40 },
     { n: 'حصة رياضة أو سباحة', c: 60 }, { n: 'هدية صغيرة لنفسك', c: 80 }, { n: 'كتاب جديد', c: 100 }
@@ -9620,9 +10145,9 @@ function gmDuelRes(ok) {
   const bal = () => T.log.reduce((a, x) => a + x.p, 0), save = () => safeStorageSet(K, JSON.stringify(T)), E = escapeHTML;
   const CATS = ['الحلقة والطلاب', 'الورد والعبادة', 'تطوير نفسك', 'صحتك'];
   const ACT = [
-    ['حضرت الحصة', 5, 0], ['جهّزت الدرس', 2, 0], ['راجعت الحفظ', 3, 0], ['تابعت طالب غايب أو متعثر', 3, 0], ['ابتكرت نشاط أو لعبة للطلاب', 4, 0], ['شجّعت طالب بكلمة طيبة', 1, 0],
+    ['حضرت الحصة', 5, 0], ['جهّزت الدرس', 2, 0], ['راجعت الحفظ', 3, 0], ['تابعت طالبًا غائبًا أو متعثرًا', 3, 0], ['ابتكرت نشاط أو لعبة للطلاب', 4, 0], ['شجّعت طالب بكلمة طيبة', 1, 0],
     ['ورد القرآن', 5, 1], ['أذكار الصباح والمساء', 3, 1], ['صلاة الضحى أو قيام ركعتين', 3, 1], ['صدقة ولو بسيطة', 2, 1], ['دعوت لطلابي', 1, 1],
-    ['قرأت صفحات في كتاب نافع', 3, 2], ['شاهدت أو سمعت درس علم', 3, 2], ['تعلمت حاجة جديدة في التجويد أو التدريس', 4, 2], ['حضرت دورة أو لقاء علمي', 5, 2],
+    ['قرأت صفحات في كتاب نافع', 3, 2], ['شاهدت أو سمعت درس علم', 3, 2], ['تعلمت شيئًا جديدًا في التجويد أو التدريس', 4, 2], ['حضرت دورة أو لقاء علمي', 5, 2],
     ['مشي ٢٠ دقيقة', 3, 3], ['تمارين خفيفة', 3, 3], ['شربت ٨ أكواب ماء', 2, 3], ['أكلة صحية', 2, 3], ['نمت كفاية', 2, 3]
   ];
   const addDays = (iso, n) => { const p = iso.split('-').map(Number); return getTodayISO(new Date(p[0], p[1] - 1, p[2] + n, 12)); };
@@ -9644,13 +10169,13 @@ function gmDuelRes(ok) {
     const have = new Set(T.rw.map(r => r.n));
     const row = 'class="px-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0"';
     z.innerHTML = '<div class="px-card px-center"><div class="gm-res"><div class="big">' + toArNum(bal()) + '</div><div class="px-sub">رصيد نقاط المعلم</div></div>' +
-      '<p class="px-sub" style="margin:8px 0 0">النهاردة: ' + toArNum(todayLog.length) + ' إنجاز · +' + toArNum(todayPts) + ' نقطة' + (st > 0 ? ' · 🔥 ' + toArNum(st) + ' يوم متتالي' : '') + '</p>' +
+      '<p class="px-sub" style="margin:8px 0 0">اليوم: ' + toArNum(todayLog.length) + ' إنجاز · +' + toArNum(todayPts) + ' نقطة' + (st > 0 ? ' · ' + (st === 1 ? 'يوم متتالٍ' : st === 2 ? 'يومان متتاليان' : st <= 10 ? toArNum(st) + ' أيام متتالية' : toArNum(st) + ' يومًا متتاليًا') : '') + '</p>' +
       '<p class="px-sub" style="margin:4px 0 0">' + cheer(todayLog.length) + '</p></div><h3>سجّل إنجاز اليوم</h3>' +
       CATS.map((c, ci) => '<h4 style="margin:12px 4px 6px">' + c + '</h4><div class="gm-opts">' + ACT.map((a, i) => [a, i]).filter(([a]) => a[2] === ci).map(([a, i]) => { const dn = T.log.some(x => x.d === today && x.w === a[0]); return '<button type="button" class="gm-opt' + (dn ? ' right' : '') + '" data-ta="' + i + '"' + (dn ? ' disabled' : '') + '>' + a[0] + ' +' + toArNum(a[1]) + '</button>'; }).join('') + '</div>').join('') +
       '<h3>مكافآتي</h3>' + T.rw.map((r, i) => '<div ' + row + '><span>' + E(r.n) + ' · ' + toArNum(r.c) + ' نقطة</span><span style="display:flex;gap:6px"><button type="button" data-tr="' + i + '"' + (bal() >= r.c ? '' : ' disabled') + '>استبدل</button><button type="button" class="secondary" data-td="' + i + '" aria-label="حذف المكافأة">✕</button></span></div>').join('') +
       '<details style="margin-top:8px"><summary>مكافآت مقترحة (أكل، راحة، رياضة)</summary>' + (SUGG.filter(x => !have.has(x.n)).map((x, i) => '<div ' + row + '><span>' + E(x.n) + ' · ' + toArNum(x.c) + ' نقطة</span><button type="button" class="secondary" data-ts="' + SUGG.indexOf(x) + '">إضافة</button></div>').join('') || '<p class="px-sub">ضفت كل المقترحات.</p>') + '</details>' +
       '<details style="margin-top:8px"><summary>إضافة مكافأة من عندك</summary><input id="trName" placeholder="اسم المكافأة" style="width:100%;margin:6px 0"><input id="trCost" type="number" placeholder="التكلفة بالنقاط" style="width:100%;margin-bottom:6px"><button type="button" id="trAdd">إضافة</button></details>' +
-      '<h3>آخر ما سجّلته</h3>' + (T.log.length ? T.log.map((x, i) => [x, i]).slice(-6).reverse().map(([x, i]) => '<div ' + row + '><span>' + E(x.d || '') + ' · ' + E(x.w) + ' · ' + (x.p > 0 ? '+' : '') + toArNum(x.p) + '</span><button type="button" class="secondary" data-tu="' + i + '">تراجع</button></div>').join('') : '<p class="px-sub">لسه مفيش تسجيلات.</p>');
+      '<h3>آخر ما سجّلته</h3>' + (T.log.length ? T.log.map((x, i) => [x, i]).slice(-6).reverse().map(([x, i]) => '<div ' + row + '><span>' + E(x.d || '') + ' · ' + E(x.w) + ' · ' + (x.p > 0 ? '+' : '') + toArNum(x.p) + '</span><button type="button" class="secondary" data-tu="' + i + '">تراجع</button></div>').join('') : '<p class="px-sub">لا توجد تسجيلات بعد.</p>');
   }
   document.addEventListener('click', async e => {
     const z = document.getElementById('teacherZone'); if (!z || !z.contains(e.target)) return;
