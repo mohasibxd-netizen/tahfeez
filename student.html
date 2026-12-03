@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان — ركن الطالب (v129)
+  تِبيان — ركن الطالب (v130)
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   يُمنع النسخ أو التعديل أو إعادة النشر دون إذن كتابي من المالك.
 -->
@@ -1887,7 +1887,7 @@ function safeStorageSet(k,v){try{localStorage.setItem('tbs:'+k,v);return true;}c
 let toastTimer;
 function showToast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200);}
 function sndMode(){return 'auto';}
-const STU={name:'يا صديقي',key:'me',hw:'',at:'',p:null,w:'',u:'',s:''};
+const STU={name:'يا صديقي',key:'me',hw:'',at:'',p:null,w:'',u:'',s:'',i:''};
 function readHiddenRosterNames(){return [];}
 function allStudentNames(){return [STU.name];}
 function pxCompute(){return new Map([[STU.key,{key:STU.key,name:STU.name}]]);}
@@ -2793,7 +2793,11 @@ document.addEventListener('click',e=>{
   if(!e.target.closest||!e.target.closest('#stuSendWins'))return;
   const w=readWins(); if(!w.length)return;
   const c={}; w.forEach(x=>c[x.g]=(c[x.g]||0)+1);
-  const msg='السلام عليكم ورحمة الله وبركاته يا معلمي الكريم،\nأنا '+STU.name+'، وهذا ملخص إنجازاتي في تِبيان ('+w.length+' فوز):\n'+Object.keys(c).map(k=>'• '+k+(c[k]>1?' ×'+c[k]:'')).join('\n')+'\nجزاكم الله خيرًا.';
+  const grp={}; w.forEach(x=>{const k=x.g+'|'+x.d; grp[k]=(grp[k]||0)+1;});
+  const pay={v:1,n:STU.name,i:STU.i,u:Date.now().toString(36)+Math.random().toString(36).slice(2,6),w:Object.keys(grp).map(k=>{const p=k.split('|');return [p[0],grp[k],p[1]];})};
+  const bytes=new TextEncoder().encode(JSON.stringify(pay)); let bin=''; bytes.forEach(b=>bin+=String.fromCharCode(b));
+  const link=location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/,'')+'#claim='+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const msg='السلام عليكم ورحمة الله وبركاته يا معلمي الكريم،\nأنا '+STU.name+'، وهذا ملخص إنجازاتي في تِبيان ('+w.length+' فوز):\n'+Object.keys(c).map(k=>'• '+k+(c[k]>1?' ×'+c[k]:'')).join('\n')+'\nجزاكم الله خيرًا.\n\n(للمعلم: اضغط الرابط لإضافة النقاط)\n'+link;
   const num=String(STU.w||'').replace(/\D/g,'');
   window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
   writeWins([]); renderWins(); showToast('تم الإرسال، وبدأ عدّ جديد');
@@ -2832,7 +2836,7 @@ function loadStudent(){
   if(!d){try{d=JSON.parse(localStorage.getItem('tbs:last')||'null');}catch(e){}}
   if(d&&typeof d==='object'){
     STU.name=String(d.n||'').slice(0,40)||STU.name; STU.hw=String(d.h||'').slice(0,400);
-    STU.at=String(d.a||''); STU.p=(d.p==null?null:Number(d.p)); STU.w=String(d.w||'').replace(/\D/g,'').slice(0,20); STU.u=String(d.u||''); STU.s=String(d.s||'').slice(0,10);
+    STU.at=String(d.a||''); STU.p=(d.p==null?null:Number(d.p)); STU.w=String(d.w||'').replace(/\D/g,'').slice(0,20); STU.u=String(d.u||''); STU.s=String(d.s||'').slice(0,10); STU.i=String(d.i||'').slice(0,12);
     STU.key=STU.name;
   }
   return !!d;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v129
+  تِبيان (Tibyan) — الإصدار v130
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -111,6 +111,47 @@ html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — 
 #tbTour button{font:inherit;font-size:13.5px;font-weight:800;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--primary);color:var(--surface)}
 #tbTour button.skip{background:transparent;color:var(--muted);padding:8px 10px}
 #tbTour button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ===== حصن المسلم (v130) ===== */
+.hisn-quick{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.hisn-quick button{flex:1 1 150px;min-height:46px;font-weight:800}
+.hisn-search{width:100%;box-sizing:border-box;margin:10px 0 12px}
+.hisn-chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.hisn-chapter{display:flex;align-items:center;gap:12px;text-align:start;width:100%;padding:13px 14px;border-radius:16px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow-sm);cursor:pointer;font:inherit;transition:transform .15s ease,border-color .15s ease}
+.hisn-chapter:hover{transform:translateY(-1px);border-color:var(--border-strong)}
+.hisn-chapter.is-main{background:var(--accent-soft)}
+.hisn-chapter.is-done{opacity:.75}
+.hisn-ch-ico{font-size:22px;line-height:1;flex:0 0 auto}
+.hisn-ch-txt{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0}
+.hisn-ch-txt b{font-size:15px;font-weight:800}
+.hisn-ch-txt small{font-size:12px;opacity:.7}
+.hisn-ch-prog{flex:0 0 auto;font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--gold-soft);color:var(--gold)}
+.hisn-chapter.is-done .hisn-ch-prog{background:var(--accent-soft);color:var(--accent)}
+.hisn-empty{padding:18px;text-align:center;opacity:.7}
+.hisn-ch-title{margin:0;flex:1 1 auto;text-align:center;font-size:17px}
+.hisn-progress{margin:8px 0 12px}
+.hisn-items{display:flex;flex-direction:column;gap:12px}
+.hisn-card{position:relative;background:var(--surface-2);border:1px solid var(--border);border-radius:18px;padding:15px 15px 12px;box-shadow:var(--shadow-sm);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:opacity .35s ease,transform .35s ease,max-height .38s ease,margin .38s ease,padding .38s ease;max-height:1200px;overflow:hidden}
+.hisn-card:active{transform:scale(.99)}
+.hisn-card.hisn-leaving{opacity:0;transform:scale(.96) translateY(-6px);max-height:0;padding-block:0;margin-block:-6px;border-width:0}
+.hisn-card.is-done{opacity:.55;cursor:default}
+.hisn-text{margin:0 0 12px;font-family:'Amiri','Tajawal',serif;font-size:20px;line-height:2.05;color:var(--text);text-align:center;font-weight:700}
+.hisn-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--border)}
+.hisn-counter{display:inline-flex;align-items:baseline;gap:7px}
+.hisn-counter b{font-size:22px;font-weight:800;color:var(--accent);min-width:28px;text-align:center}
+.hisn-counter small{font-size:12px;opacity:.75}
+.hisn-mini{min-height:34px;padding:4px 12px;font-size:13px}
+.hisn-toggle-wrap{display:flex;justify-content:center;margin-top:14px}
+.hisn-complete{text-align:center;padding:26px 14px;background:var(--accent-soft);border:1px solid var(--border);border-radius:20px}
+.hisn-complete-ico{font-size:38px}
+.hisn-complete h3{margin:8px 0 4px}
+.hisn-complete p{margin:0 0 14px;opacity:.8}
+.hisn-complete-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hisn-bar{display:flex;align-items:center;gap:8px;margin:4px 0 6px;flex-wrap:nowrap}
+.hisn-bar button{flex:0 0 auto;width:auto;min-height:38px;padding:6px 12px;font-size:13.5px;white-space:nowrap}
+.hisn-bar .hisn-ch-title{flex:1 1 auto;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.hisn-card,.hisn-chapter{transition:none}}
+@media (max-width:640px){.hisn-text{font-size:19px}.hisn-chapters{grid-template-columns:1fr}}
 </style>
 <style>
 
@@ -1974,7 +2015,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M5 20.5h14M6.5 20.5v-6.2a5.5 5.5 0 0 1 11 0v6.2M10.6 20.5v-3a1.4 1.4 0 0 1 2.8 0v3"/></svg>الصلاة</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="curriculaZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M9 8h6M9 12h6"/></svg>المناهج</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="teacherZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg>المعلم</button>
-    <button class="seg-tab" role="tab" aria-selected="false" data-tab="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg>الأذكار</button>
+    <button class="seg-tab" role="tab" aria-selected="false" data-tab="hisnZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg>حصن المسلم</button>
     <button class="seg-tab" role="tab" aria-selected="false" data-tab="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg>المصحف</button>
   </nav>
 
@@ -2013,7 +2054,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
       <div class="hm-card hm-mini">
         <div class="hm-card-head"><span class="hm-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span id="hmAdhkarTitle">أذكار المساء</span></span></div>
         <div class="hm-mini-val" id="hmAdhkarVal">—</div>
-        <button type="button" class="secondary hm-mini-btn" id="hmAdhkarBtn">ابدأ الأذكار</button>
+        <button type="button" class="secondary hm-mini-btn" id="hmAdhkarBtn">افتح حصن المسلم</button>
       </div>
       <div class="hm-card hm-mini">
         <div class="hm-card-head"><span class="hm-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.8 5.5 6.6 5.5 9.7a5.5 5.5 0 0 1-11 0c0-3.1 2.5-5.9 5.5-9.7z"/></svg>الماء</span></div>
@@ -2459,56 +2500,52 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
     <div id="teacherBody"></div>
   </section>
 
-  <section id="adhkarZone" class="panel" role="tabpanel">
+  <section id="hisnZone" class="panel" role="tabpanel">
     <div class="panel-top">
-      <h2>📿 الأذكار (قسم مستقل)</h2>
-      <div class="stats" id="statsAdhkar"></div>
+      <h2>🛡️ حصن المسلم</h2>
+      <div class="stats" id="hisnStats"></div>
     </div>
 
-    <div class="toolbar">
-      
-      <button type="button" class="secondary active-filter" data-dhikr-cat="الصباح">🌅 أذكار الصباح</button>
-      <button type="button" class="secondary" data-dhikr-cat="المساء">🌇 أذكار المساء</button>
-      <button type="button" class="secondary" data-dhikr-cat="بعد الصلاة">🕌 بعد الصلاة</button>
-      <button type="button" class="secondary" data-dhikr-cat="النوم">🌙 النوم</button>
-      <button type="button" class="secondary" data-dhikr-cat="يومي">☕ أذكار اليوم</button>
-      <button type="button" class="secondary" data-dhikr-cat="عام">📿 أذكار عامة</button>
-      <button type="button" class="secondary" id="btnResetAllAdhkar">↺ تصفير العدادات</button>
-    </div>
+    <div id="hisnBody">
+      <div id="hisnListView">
+        <div class="hisn-quick">
+          <button type="button" id="hisnQuickMorning">🌅 ابدأ أذكار الصباح</button>
+          <button type="button" id="hisnQuickEvening" class="secondary">🌇 ابدأ أذكار المساء</button>
+        </div>
 
-    <div class="toolbar">
-      <input id="newDhikrText" type="text" placeholder="اكتب ذكرًا جديدًا..." style="min-width:200px;flex:1 1 200px;">
-      <select id="newDhikrCat" aria-label="تصنيف الذكر">
-        <option value="الصباح">أذكار الصباح</option>
-        <option value="المساء">أذكار المساء</option>
-        <option value="بعد الصلاة">بعد الصلاة</option>
-        <option value="النوم">النوم</option>
-        <option value="يومي">أذكار اليوم</option>
-        <option value="عام">أذكار عامة</option>
-      </select>
-      <input id="newDhikrTarget" type="number" min="0" step="1" placeholder="الهدف (اختياري)" style="width:135px;">
-      <button type="button" id="btnAddDhikr">＋ إضافة ذكر</button>
-    </div>
-
-    <div class="adhkar-progress" id="adhkarProgress"></div>
         <div class="morning-rem-card" id="morningAdhkarBox">
-      <div class="morning-rem-header">
-        <label class="morning-rem-toggle">
-          <input type="checkbox" id="morningRemEnabled">
-          <span>🌅 تنبيه أذكار الصباح من التطبيق</span>
-        </label>
+          <div class="morning-rem-header">
+            <label class="morning-rem-toggle">
+              <input type="checkbox" id="morningRemEnabled">
+              <span>🌅 تنبيه أذكار الصباح من التطبيق</span>
+            </label>
+          </div>
+          <div class="morning-rem-controls">
+            <label class="morning-rem-time-wrap">
+              <span>الوقت</span>
+              <input type="time" id="morningRemTime" value="07:00" aria-label="وقت أذكار الصباح">
+            </label>
+            <button type="button" class="secondary morning-rem-test-btn" id="btnTestMorningAlert">🔔 تجربة الإشعار</button>
+          </div>
+        </div>
+
+        <input id="hisnSearch" class="hisn-search" type="search" placeholder="ابحث في الأبواب أو الأدعية..." aria-label="بحث في حصن المسلم">
+        <div class="hisn-chapters" id="hisnChapters"></div>
       </div>
-      <div class="morning-rem-controls">
-        <label class="morning-rem-time-wrap">
-          <span>الوقت</span>
-          <input type="time" id="morningRemTime" value="07:00" aria-label="وقت أذكار الصباح">
-        </label>
-        <button type="button" class="secondary morning-rem-test-btn" id="btnTestMorningAlert">🔔 تجربة الإشعار</button>
+
+      <div id="hisnChapterView" hidden>
+        <div class="hisn-bar">
+          <button type="button" class="secondary" id="hisnBackBtn">→ الأبواب</button>
+          <h3 class="hisn-ch-title" id="hisnChTitle"></h3>
+          <button type="button" class="secondary" id="hisnResetBtn">↺ إعادة الباب</button>
+        </div>
+        <div class="adhkar-progress hisn-progress" id="hisnChProgress"></div>
+        <div class="hisn-items" id="hisnItems"></div>
+        <div class="hisn-toggle-wrap"><button type="button" class="secondary" id="hisnToggleDone" hidden></button></div>
       </div>
     </div>
-    <div class="adhkar-grid" id="adhkarCardsGrid"></div>
 
-    <p class="hint-text">أذكار محفوظة تلقائيًا على جهازك.</p>
+    <p class="hint-text">اضغط على الذكر لتعدّه، وعند اكتمال العدد المطلوب يختفي تلقائيًا. تُصفَّر العدّادات كل يوم.</p>
   </section>
 
   <section id="trashZone" class="panel" role="tabpanel">
@@ -2557,7 +2594,7 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
 <div class="bn-backdrop" id="bnBackdrop" hidden></div>
 <div class="bn-sheet" id="bnSheet" role="dialog" aria-label="المزيد" hidden>
   <div class="bn-sheet-title">المزيد</div>
-  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="waterModal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/></svg>الماء</button><button type="button" class="bn-more-item" data-go="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg><span>النقاط والألعاب</span></button><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M5 20.5h14M6.5 20.5v-6.2a5.5 5.5 0 0 1 11 0v6.2M10.6 20.5v-3a1.4 1.4 0 0 1 2.8 0v3"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="curriculaZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M9 8h6M9 12h6"/></svg><span>المناهج</span></button><button type="button" class="bn-more-item" data-go="teacherZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg><span>المعلم</span></button><button type="button" class="bn-more-item" data-go="adhkarZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>الأذكار</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button><button type="button" class="bn-more-item" data-go="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg><span>المحذوفات</span></button><button type="button" class="bn-more-item" id="bnTourItem" data-go="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>جولة في التطبيق</span></button></div>
+  <div class="bn-more-grid"><button type="button" class="bn-more-item" data-go="waterModal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/></svg>الماء</button><button type="button" class="bn-more-item" data-go="pointsZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-3.5 0-6-2.4-6-5.5S8.5 2 12 2s6 2.4 6 5.5-2.5 5.5-6 5.5zM8 21h8"/></svg><span>النقاط والألعاب</span></button><button type="button" class="bn-more-item" data-go="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg><span>الحضور والمتابعة</span></button><button type="button" class="bn-more-item" data-go="dailySchedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button><button type="button" class="bn-more-item" data-go="prayerTimes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M5 20.5h14M6.5 20.5v-6.2a5.5 5.5 0 0 1 11 0v6.2M10.6 20.5v-3a1.4 1.4 0 0 1 2.8 0v3"/></svg><span>الصلاة</span></button><button type="button" class="bn-more-item" data-go="curriculaZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4z"/><path d="M9 8h6M9 12h6"/></svg><span>المناهج</span></button><button type="button" class="bn-more-item" data-go="teacherZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg><span>المعلم</span></button><button type="button" class="bn-more-item" data-go="hisnZone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/><circle cx="8.3" cy="16.5" r="1.8"/><circle cx="15.7" cy="16.5" r="1.8"/><path d="M12 19.5v1.5"/></svg><span>حصن المسلم</span></button><button type="button" class="bn-more-item" data-go="mushafZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8 0 5.2.8 8 2.4 2.8-1.6 5.2-2.4 8-2.4v13c-2.8 0-5.2.8-8 2.4-2.8-1.6-5.2-2.4-8-2.4v-13z"/><path d="M12 7.9v12.6"/></svg><span>المصحف</span></button><button type="button" class="bn-more-item" data-go="backupTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>النسخ والطباعة</span></button><button type="button" class="bn-more-item" data-go="trashZone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg><span>المحذوفات</span></button><button type="button" class="bn-more-item" id="bnTourItem" data-go="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>جولة في التطبيق</span></button></div>
 </div>
 <div class="qa-back" id="qaBack" hidden></div>
 <div class="qa-menu" id="qaMenu" role="menu" aria-label="إجراءات سريعة" hidden>
@@ -3103,7 +3140,7 @@ function refreshAllViews() {
   renderAbsenceLog();
   renderStudentsTotalTable();
   renderTrash();
-  renderAdhkarSection();
+  renderHisnSection();
   updateBackupNudge();
   fillStudentSelects();
   try { renderHome(); } catch (e) {}
@@ -5159,258 +5196,333 @@ function renderStudentsTotalTable() {
 }
 
 
-const DEFAULT_ADHKAR = [
-  // أذكار الصباح
-  { id: 'm_sayyid', category: 'الصباح', text: 'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت', count: 0, target: 1 },
-  { id: 'm_asbahna', category: 'الصباح', text: 'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير', count: 0, target: 1 },
-  { id: 'm_raditu', category: 'الصباح', text: 'رضيت بالله ربًا، وبالإسلام دينًا، وبمحمدٍ صلى الله عليه وسلم نبيًا', count: 0, target: 3 },
-  { id: 'm_hasbi', category: 'الصباح', text: 'حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم', count: 0, target: 7 },
-  { id: 'm_bismillah', category: 'الصباح', text: 'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم', count: 0, target: 3 },
+/* ===== حصن المسلم: المحتوى =====
+   كل ذكر: [النص، العدد المطلوب]. بعد الوصول للعدد يختفي الذكر من القائمة. */
+const HISN_KURSI = 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ';
+const HISN_IKHLAS = 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ';
+const HISN_FALAQ = 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ';
+const HISN_NAS = 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ';
+const HISN_BAQARA_END = 'آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ';
+const HISN_TAHLIL = 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ';
+const HISN_RADITU = 'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيًّا';
+const HISN_HASBI = 'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ';
+const HISN_BISMILLAH = 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ';
+const HISN_AFINI = 'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ';
+const HISN_KUFR = 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ';
+const HISN_SAYYID = 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ';
+const HISN_ASHHADTUKA_M = 'اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ';
+const HISN_AFW = 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي';
+const HISN_ALIM = 'اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ';
+const HISN_YAHAYY = 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ';
+const HISN_SUBHAN100 = 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ';
+const HISN_ISTIGHFAR = 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ';
+const HISN_SALAT = 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ';
+const HISN_KALIMAT = 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ';
 
-  // أذكار المساء
-  { id: 'e_amsayna', category: 'المساء', text: 'أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير', count: 0, target: 1 },
-  { id: 'e_kalimat', category: 'المساء', text: 'أعوذ بكلمات الله التامات من شر ما خلق', count: 0, target: 3 },
-  { id: 'e_raditu', category: 'المساء', text: 'رضيت بالله ربًا، وبالإسلام دينًا، وبمحمدٍ صلى الله عليه وسلم نبيًا', count: 0, target: 3 },
-  { id: 'e_hasbi', category: 'المساء', text: 'حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم', count: 0, target: 7 },
-  { id: 'e_bismillah', category: 'المساء', text: 'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم', count: 0, target: 3 },
-
-  // أذكار عامة
-  { id: 'g_subhan', category: 'عام', text: 'سبحان الله وبحمده', count: 0, target: 100 },
-  { id: 'g_istighfar', category: 'عام', text: 'أستغفر الله العظيم وأتوب إليه', count: 0, target: 100 },
-  { id: 'g_salat', category: 'عام', text: 'اللهم صلِّ وسلم على نبينا محمد', count: 0, target: 100 },
-  { id: 'g_hawqala', category: 'عام', text: 'لا حول ولا قوة إلا بالله', count: 0, target: 100 },
-  { id: 'm_kursi', category: 'الصباح', text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ', count: 0, target: 1 },
-  { id: 'm_ikhlas', category: 'الصباح', text: 'قُلْ هُوَ اللَّهُ أَحَدٌ، وَقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، وَقُلْ أَعُوذُ بِرَبِّ النَّاسِ (تُقرأ ثلاث مرات)', count: 0, target: 3 },
-  { id: 'm_bika', category: 'الصباح', text: 'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ', count: 0, target: 1 },
-  { id: 'm_fitra', category: 'الصباح', text: 'أَصْبَحْنَا عَلَى فِطْرَةِ الإِسْلَامِ، وَعَلَى كَلِمَةِ الإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ', count: 0, target: 1 },
-  { id: 'm_afini', category: 'الصباح', text: 'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ', count: 0, target: 3 },
-  { id: 'm_ashhadtuka', category: 'الصباح', text: 'اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ', count: 0, target: 4 },
-  { id: 'm_afw', category: 'الصباح', text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي', count: 0, target: 1 },
-  { id: 'm_ilman', category: 'الصباح', text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا', count: 0, target: 1 },
-  { id: 'm_tahlil', category: 'الصباح', text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', count: 0, target: 10 },
-  { id: 'e_kursi', category: 'المساء', text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ', count: 0, target: 1 },
-  { id: 'e_ikhlas', category: 'المساء', text: 'قُلْ هُوَ اللَّهُ أَحَدٌ، وَقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، وَقُلْ أَعُوذُ بِرَبِّ النَّاسِ (تُقرأ ثلاث مرات)', count: 0, target: 3 },
-  { id: 'e_bika', category: 'المساء', text: 'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ', count: 0, target: 1 },
-  { id: 'e_ashhadtuka', category: 'المساء', text: 'اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ', count: 0, target: 4 },
-  { id: 'e_afini', category: 'المساء', text: 'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ', count: 0, target: 3 },
-  { id: 'e_tahlil', category: 'المساء', text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', count: 0, target: 10 },
-  { id: 'p_istighfar', category: 'بعد الصلاة', text: 'أَسْتَغْفِرُ اللَّهَ (ثلاثًا)، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالإِكْرَامِ', count: 0, target: 1 },
-  { id: 'p_tahlil', category: 'بعد الصلاة', text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ', count: 0, target: 1 },
-  { id: 'p_subhan', category: 'بعد الصلاة', text: 'سُبْحَانَ اللَّهِ', count: 0, target: 33 },
-  { id: 'p_hamd', category: 'بعد الصلاة', text: 'الْحَمْدُ لِلَّهِ', count: 0, target: 33 },
-  { id: 'p_akbar', category: 'بعد الصلاة', text: 'اللَّهُ أَكْبَرُ', count: 0, target: 34 },
-  { id: 'p_kursi', category: 'بعد الصلاة', text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ', count: 0, target: 1 },
-  { id: 's_bismika', category: 'النوم', text: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', count: 0, target: 1 },
-  { id: 's_ikhlas', category: 'النوم', text: 'يجمع كفّيه وينفث فيهما ويقرأ: قُلْ هُوَ اللَّهُ أَحَدٌ، وَقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، وَقُلْ أَعُوذُ بِرَبِّ النَّاسِ، ثم يمسح بهما ما استطاع من جسده', count: 0, target: 3 },
-  { id: 's_qini', category: 'النوم', text: 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ', count: 0, target: 3 },
-  { id: 's_tasbih', category: 'النوم', text: 'سُبْحَانَ اللَّهِ (٣٣)، الْحَمْدُ لِلَّهِ (٣٣)، اللَّهُ أَكْبَرُ (٣٤)', count: 0, target: 1 },
-  { id: 'd_istiqaz', category: 'يومي', text: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', count: 0, target: 1 },
-  { id: 'd_wudu', category: 'يومي', text: 'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ (بعد الوضوء)', count: 0, target: 1 },
-  { id: 'd_bayt_out', category: 'يومي', text: 'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ (عند الخروج من المنزل)', count: 0, target: 1 },
-  { id: 'd_masjid_in', category: 'يومي', text: 'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ (عند دخول المسجد)', count: 0, target: 1 },
-  { id: 'd_masjid_out', category: 'يومي', text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ (عند الخروج من المسجد)', count: 0, target: 1 },
-  { id: 'd_food_before', category: 'يومي', text: 'بِسْمِ اللَّهِ (قبل الطعام)', count: 0, target: 1 },
-  { id: 'd_food_after', category: 'يومي', text: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ (بعد الطعام)', count: 0, target: 1 },
-  { id: 'g_subhan2', category: 'عام', text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', count: 0, target: 100 },
-  { id: 'g_baqiyat', category: 'عام', text: 'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ', count: 0, target: 100 },
+const HISN_DATA = [
+  { id: 'morning', title: 'أذكار الصباح', icon: '🌅', hint: 'من الفجر إلى الضحى', items: [
+    [HISN_KURSI, 1],
+    [HISN_IKHLAS, 3], [HISN_FALAQ, 3], [HISN_NAS, 3],
+    ['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ', 1],
+    ['اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ', 1],
+    [HISN_SAYYID, 1],
+    [HISN_ASHHADTUKA_M, 4],
+    ['اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ', 1],
+    [HISN_AFINI, 3],
+    [HISN_KUFR, 3],
+    [HISN_HASBI, 7],
+    [HISN_AFW, 1],
+    [HISN_ALIM, 1],
+    [HISN_BISMILLAH, 3],
+    [HISN_RADITU, 3],
+    [HISN_YAHAYY, 1],
+    ['أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ', 1],
+    [HISN_SUBHAN100, 100],
+    ['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ', 3],
+    [HISN_TAHLIL, 10],
+    [HISN_ISTIGHFAR, 100],
+    [HISN_SALAT, 10],
+    ['اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا', 1]
+  ]},
+  { id: 'evening', title: 'أذكار المساء', icon: '🌇', hint: 'من العصر إلى العشاء', items: [
+    [HISN_KURSI, 1],
+    [HISN_IKHLAS, 3], [HISN_FALAQ, 3], [HISN_NAS, 3],
+    ['أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ', 1],
+    ['اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ', 1],
+    [HISN_SAYYID, 1],
+    ['اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ', 4],
+    ['اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ', 1],
+    [HISN_AFINI, 3],
+    [HISN_KUFR, 3],
+    [HISN_HASBI, 7],
+    [HISN_AFW, 1],
+    [HISN_ALIM, 1],
+    [HISN_BISMILLAH, 3],
+    [HISN_RADITU, 3],
+    [HISN_YAHAYY, 1],
+    [HISN_KALIMAT, 3],
+    ['أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ', 1],
+    [HISN_SUBHAN100, 100],
+    [HISN_TAHLIL, 10],
+    [HISN_ISTIGHFAR, 100],
+    [HISN_SALAT, 10]
+  ]},
+  { id: 'sleep', title: 'أذكار النوم', icon: '🌙', hint: 'قبل أن تنام', items: [
+    ['يَجْمَعُ كَفَّيْهِ ثُمَّ يَنْفُثُ فِيهِمَا وَيَقْرَأُ: قُلْ هُوَ اللَّهُ أَحَدٌ، وَقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، وَقُلْ أَعُوذُ بِرَبِّ النَّاسِ، ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ، يَبْدَأُ بِرَأْسِهِ وَوَجْهِهِ وَمَا أَقْبَلَ مِنْ جَسَدِهِ', 3],
+    [HISN_KURSI, 1],
+    [HISN_BAQARA_END, 1],
+    ['بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ', 1],
+    ['اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْيَاهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ', 1],
+    ['اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ', 3],
+    ['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', 1],
+    ['سُبْحَانَ اللَّهِ', 33], ['الْحَمْدُ لِلَّهِ', 33], ['اللَّهُ أَكْبَرُ', 34]
+  ]},
+  { id: 'wake', title: 'الاستيقاظ من النوم', icon: '☀️', hint: '', items: [
+    ['الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', 1]
+  ]},
+  { id: 'wudu', title: 'الخلاء والوضوء', icon: '💧', hint: '', items: [
+    ['عند دخول الخلاء: بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ', 1],
+    ['عند الخروج من الخلاء: غُفْرَانَكَ', 1],
+    ['قبل الوضوء: بِسْمِ اللَّهِ', 1],
+    ['بعد الوضوء: أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ', 1]
+  ]},
+  { id: 'home', title: 'الخروج من المنزل ودخوله', icon: '🏠', hint: '', items: [
+    ['عند الخروج: بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 1],
+    ['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ', 1],
+    ['عند الدخول: بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا، ثُمَّ يُسَلِّمُ عَلَى أَهْلِهِ', 1]
+  ]},
+  { id: 'salah', title: 'المسجد والصلاة', icon: '🕌', hint: '', items: [
+    ['عند الذهاب إلى المسجد: اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي لِسَانِي نُورًا، وَاجْعَلْ فِي سَمْعِي نُورًا، وَاجْعَلْ فِي بَصَرِي نُورًا، وَاجْعَلْ مِنْ خَلْفِي نُورًا، وَمِنْ أَمَامِي نُورًا، وَاجْعَلْ مِنْ فَوْقِي نُورًا، وَمِنْ تَحْتِي نُورًا، اللَّهُمَّ أَعْطِنِي نُورًا', 1],
+    ['عند دخول المسجد: بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ', 1],
+    ['عند الخروج من المسجد: بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ', 1],
+    ['بعد الأذان: اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ', 1],
+    ['دعاء الاستفتاح: سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ', 1],
+    ['في الركوع: سُبْحَانَ رَبِّيَ الْعَظِيمِ', 3],
+    ['في السجود: سُبْحَانَ رَبِّيَ الْأَعْلَى', 3],
+    ['بين السجدتين: رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي', 1]
+  ]},
+  { id: 'afterprayer', title: 'بعد السلام من الصلاة', icon: '📿', hint: '', items: [
+    ['أَسْتَغْفِرُ اللَّهَ', 3],
+    ['اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ', 1],
+    ['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ', 1],
+    ['سُبْحَانَ اللَّهِ', 33], ['الْحَمْدُ لِلَّهِ', 33], ['اللَّهُ أَكْبَرُ', 34],
+    [HISN_KURSI, 1],
+    [HISN_IKHLAS, 1], [HISN_FALAQ, 1], [HISN_NAS, 1],
+    ['اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ', 1]
+  ]},
+  { id: 'food', title: 'الطعام والشراب', icon: '🍽️', hint: '', items: [
+    ['قبل الطعام: بِسْمِ اللَّهِ', 1],
+    ['إذا نسي في أوله: بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ', 1],
+    ['بعد الطعام: الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ', 1],
+    ['عند الإفطار: ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ', 1],
+    ['دعاء الضيف لأهل الطعام: اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ', 1]
+  ]},
+  { id: 'dress', title: 'اللباس والمرآة', icon: '👕', hint: '', items: [
+    ['عند لبس الثوب: الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ', 1],
+    ['عند النظر في المرآة: اللَّهُمَّ أَنْتَ حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي', 1]
+  ]},
+  { id: 'travel', title: 'الركوب والسفر', icon: '🚗', hint: '', items: [
+    ['عند الركوب: بِسْمِ اللَّهِ، الْحَمْدُ لِلَّهِ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ', 1],
+    ['الْحَمْدُ لِلَّهِ', 3], ['اللَّهُ أَكْبَرُ', 3],
+    ['سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', 1],
+    ['دعاء السفر: اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ', 1]
+  ]},
+  { id: 'distress', title: 'الهم والكرب والدين', icon: '🤲', hint: '', items: [
+    ['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ', 1],
+    ['لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ', 1],
+    ['اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ', 1],
+    ['لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ', 1],
+    ['اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ', 1]
+  ]},
+  { id: 'istikhara', title: 'دعاء الاستخارة', icon: '🧭', hint: 'بعد ركعتين من غير الفريضة', items: [
+    ['اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ (ويسمّي حاجته) خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِي الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ', 1]
+  ]},
+  { id: 'illness', title: 'المرض والمصيبة', icon: '🩺', hint: '', items: [
+    ['عند زيارة المريض: لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللَّهُ', 1],
+    ['يضع يده على موضع الألم ويقول: بِسْمِ اللَّهِ (ثلاثًا)، ثم يقول: أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ', 7],
+    ['عند المصيبة: إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا', 1],
+    ['للميت: اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ', 1],
+    ['في التعزية: إِنَّ لِلَّهِ مَا أَخَذَ وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمًّى', 1]
+  ]},
+  { id: 'misc', title: 'أدعية متفرقة', icon: '✨', hint: '', items: [
+    ['عند الغضب أو الوسوسة: أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ', 1],
+    ['كفّارة المجلس: سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ', 1],
+    ['عند نزول المطر: اللَّهُمَّ صَيِّبًا نَافِعًا', 1],
+    ['عند رؤية الهلال: اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ', 1],
+    ['دعاء ليلة القدر: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي', 1],
+    ['في تهنئة المولود: بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ', 1]
+  ]}
 ];
 
-let activeDhikrCategory = 'all';
+/* ===== حصن المسلم: الحالة والعدّاد ===== */
+const HISN_STATE_KEY = 'quran_platform_hisn_v1';
+let activeHisn = null;      // الباب المفتوح (null = قائمة الأبواب)
+let hisnShowDone = false;   // إظهار الأذكار المنجزة
+let hisnQuery = '';
 
-function adhkarStorageKey() {
-  return 'quran_platform_adhkar_v2';
-}
+function hisnChapter(id) { return HISN_DATA.find(c => c.id === id) || null; }
+function hisnItemId(ch, i) { return ch.id + '_' + i; }
 
-const ADHKAR_DAY_KEY = 'quran_platform_adhkar_day_v1';
-function ensureAdhkarDay() {
+function hisnReadState() {
   const today = getTodayISO();
-  if (safeStorageGet(ADHKAR_DAY_KEY) === today) return;
-  safeStorageSet(ADHKAR_DAY_KEY, today);
-  try {
-    const l = JSON.parse(safeStorageGet(adhkarStorageKey()) || 'null');
-    if (Array.isArray(l)) { l.forEach(x => { x.count = 0; }); safeStorageSet(adhkarStorageKey(), JSON.stringify(l)); }
-  } catch (e) {}
+  let st = null;
+  try { st = JSON.parse(safeStorageGet(HISN_STATE_KEY) || 'null'); } catch (e) {}
+  if (!st || st.day !== today || typeof st.counts !== 'object' || !st.counts) st = { day: today, counts: {} };
+  return st;
 }
-function readAdhkarList() {
-  ensureAdhkarDay();
-  try {
-    const raw = safeStorageGet(adhkarStorageKey());
-    if (!raw) return DEFAULT_ADHKAR.map(x => ({ ...x }));
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      const have = new Set(parsed.map(x => x.id));
-      return parsed.concat(DEFAULT_ADHKAR.filter(x => !have.has(x.id)).map(x => ({ ...x })));
+function hisnWriteState(st) { safeStorageSet(HISN_STATE_KEY, JSON.stringify(st)); }
+
+function hisnChapterProgress(ch, st) {
+  st = st || hisnReadState();
+  let done = 0;
+  ch.items.forEach((it, i) => { if ((st.counts[hisnItemId(ch, i)] || 0) >= it[1]) done++; });
+  return { done, total: ch.items.length };
+}
+
+function hisnChapterNow() {
+  let nx = null; try { nx = hmNextPrayer(); } catch (e) {}
+  const k = nx && nx.key, h = new Date().getHours();
+  const morningLeft = () => { const p = hisnChapterProgress(hisnChapter('morning')); return p.done < p.total; };
+  if (k === 'dhuhr') return 'morning';
+  if (k === 'asr') return morningLeft() ? 'morning' : 'evening';
+  if (k) return 'evening';
+  return h >= 4 && h < 15 ? 'morning' : 'evening';
+}
+
+function hisnOpen(id) {
+  activeHisn = hisnChapter(id) ? id : null;
+  hisnShowDone = false;
+  renderHisnSection();
+  try { document.getElementById('hisnZone')?.scrollIntoView({ block: 'start' }); } catch (e) {}
+}
+
+function hisnTap(chId, idx, el) {
+  const ch = hisnChapter(chId); if (!ch || !ch.items[idx]) return;
+  const st = hisnReadState();
+  const key = hisnItemId(ch, idx), target = ch.items[idx][1];
+  const cur = st.counts[key] || 0;
+  if (cur >= target) return;
+  st.counts[key] = cur + 1;
+  hisnWriteState(st);
+  try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+  if (st.counts[key] >= target && !hisnShowDone && el) {
+    el.classList.add('hisn-leaving');
+    setTimeout(renderHisnSection, 380);
+  } else {
+    renderHisnSection();
+  }
+}
+
+function hisnUndo(chId, idx) {
+  const ch = hisnChapter(chId); if (!ch) return;
+  const st = hisnReadState(), key = hisnItemId(ch, idx);
+  st.counts[key] = Math.max(0, (st.counts[key] || 0) - 1);
+  hisnWriteState(st);
+  renderHisnSection();
+}
+
+function hisnResetChapter(chId) {
+  const ch = hisnChapter(chId); if (!ch) return;
+  const st = hisnReadState();
+  ch.items.forEach((_, i) => { delete st.counts[hisnItemId(ch, i)]; });
+  hisnWriteState(st);
+  hisnShowDone = false;
+  renderHisnSection();
+  showToast('تمت إعادة ' + ch.title);
+}
+
+function renderHisnSection() {
+  const wrap = document.getElementById('hisnBody');
+  if (!wrap) return;
+  const st = hisnReadState();
+  const statsEl = document.getElementById('hisnStats');
+  const listView = document.getElementById('hisnListView');
+  if (listView) listView.hidden = !!activeHisn;
+
+  // قائمة الأبواب
+  const grid = document.getElementById('hisnChapters');
+  if (grid && !activeHisn) {
+    const q = hisnQuery.trim();
+    const chs = HISN_DATA.filter(c => !q || c.title.includes(q) || c.items.some(it => it[0].includes(q)));
+    grid.innerHTML = '';
+    if (!chs.length) {
+      grid.innerHTML = '<div class="hisn-empty">لا توجد نتائج مطابقة</div>';
     }
-    return DEFAULT_ADHKAR.map(x => ({ ...x }));
-  } catch (e) {
-    return DEFAULT_ADHKAR.map(x => ({ ...x }));
-  }
-}
-
-function writeAdhkarList(list) {
-  safeStorageSet(adhkarStorageKey(), JSON.stringify(list));
-}
-
-function renderAdhkarSection() {
-  renderAdhkarSectionBase();
-  const el = document.getElementById('adhkarProgress');
-  if (!el) return;
-  const list = readAdhkarList().filter(x => activeDhikrCategory === 'all' || x.category === activeDhikrCategory).filter(x => x.target > 0);
-  const done = list.filter(x => x.count >= x.target).length;
-  el.innerHTML = list.length ? `<span>أنجزت <b>${done}</b> من <b>${list.length}</b> أذكار اليوم</span><i style="width:${(100 * done / list.length).toFixed(0)}%"></i>` : '';
-}
-
-function setDhikrCategory(cat) {
-  activeDhikrCategory = cat || 'all';
-  document.querySelectorAll('[data-dhikr-cat]').forEach(btn => {
-    btn.classList.toggle('active-filter', btn.dataset.dhikrCat === activeDhikrCategory);
-  });
-  renderAdhkarSection();
-}
-
-function addCustomDhikr() {
-  const txtInp = document.getElementById('newDhikrText');
-  const catSel = document.getElementById('newDhikrCat');
-  const tgtInp = document.getElementById('newDhikrTarget');
-  const text = String(txtInp?.value || '').trim();
-  if (!text) {
-    showToast('اكتب الذكر أولًا');
-    txtInp?.focus();
-    return;
-  }
-  const category = catSel?.value || 'عام';
-  const parsedTarget = parseInt(tgtInp?.value, 10);
-  const target = Number.isFinite(parsedTarget) && parsedTarget > 0 ? parsedTarget : 0;
-  const list = readAdhkarList();
-  list.unshift({
-    id: 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-    category,
-    text,
-    count: 0,
-    target
-  });
-  writeAdhkarList(list);
-  if (txtInp) txtInp.value = '';
-  if (tgtInp) tgtInp.value = '';
-  setDhikrCategory(category);
-  showToast('تمت إضافة الذكر');
-}
-
-function incrementDhikr(id) {
-  const list = readAdhkarList();
-  const item = list.find(d => d.id === id);
-  if (!item) return;
-  item.count = Math.max(0, (parseInt(item.count, 10) || 0) + 1);
-  writeAdhkarList(list);
-  renderAdhkarSection();
-}
-
-function resetSingleDhikr(id) {
-  const list = readAdhkarList();
-  const item = list.find(d => d.id === id);
-  if (!item) return;
-  item.count = 0;
-  writeAdhkarList(list);
-  renderAdhkarSection();
-  showToast('تم تصفير عداد الذكر');
-}
-
-function deleteCustomDhikr(id) {
-  const list = readAdhkarList().filter(d => d.id !== id);
-  writeAdhkarList(list);
-  renderAdhkarSection();
-  showToast('تم حذف الذكر');
-}
-
-function resetAllAdhkarCounts() {
-  const list = readAdhkarList().map(d => ({ ...d, count: 0 }));
-  writeAdhkarList(list);
-  renderAdhkarSection();
-  showToast('تم تصفير جميع عدادات الأذكار');
-}
-
-function renderAdhkarSectionBase() {
-  const grid = document.getElementById('adhkarCardsGrid');
-  const statsEl = document.getElementById('statsAdhkar');
-  if (!grid || !statsEl) return;
-
-  const fullList = readAdhkarList();
-  const totalCount = fullList.reduce((acc, d) => acc + (parseInt(d.count, 10) || 0), 0);
-  const morningCnt = fullList.filter(d => d.category === 'الصباح').length;
-  const eveningCnt = fullList.filter(d => d.category === 'المساء').length;
-
-  statsEl.innerHTML =
-    `<span class="stat-pill">الصباح: ${morningCnt} | المساء: ${eveningCnt}</span>` +
-    `<span class="stat-pill ok">مجموع التسبيح: ${totalCount}</span>`;
-
-  const visibleList = activeDhikrCategory === 'all'
-    ? fullList
-    : fullList.filter(d => (d.category || 'عام') === activeDhikrCategory);
-
-  grid.innerHTML = '';
-  if (visibleList.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1">${tibyanEmptyCardHtml("لا توجد أذكار في هذا القسم حاليًا", "جرّب التبديل بين تبويبات الأذكار أو عدّاد التسبيح.")}</div>`;
-    return;
+    chs.forEach(ch => {
+      const p = hisnChapterProgress(ch, st);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hisn-chapter' + (p.done >= p.total ? ' is-done' : '') + ((ch.id === 'morning' || ch.id === 'evening') ? ' is-main' : '');
+      b.innerHTML = '<span class="hisn-ch-ico">' + ch.icon + '</span>' +
+        '<span class="hisn-ch-txt"><b>' + escapeHTML(ch.title) + '</b>' +
+        (ch.hint ? '<small>' + escapeHTML(ch.hint) + '</small>' : '') + '</span>' +
+        '<span class="hisn-ch-prog">' + (p.done >= p.total ? '✓' : toArNum(p.done) + '/' + toArNum(p.total)) + '</span>';
+      b.addEventListener('click', () => hisnOpen(ch.id));
+      grid.appendChild(b);
+    });
+    if (statsEl) statsEl.innerHTML = '<span class="stat-pill">' + toArNum(HISN_DATA.length) + ' بابًا</span>';
   }
 
-  visibleList.forEach(d => {
+  // عرض الباب
+  const chView = document.getElementById('hisnChapterView');
+  if (chView) chView.hidden = !activeHisn;
+  if (!activeHisn) return;
+  const ch = hisnChapter(activeHisn);
+  if (!ch) { activeHisn = null; renderHisnSection(); return; }
+  const p = hisnChapterProgress(ch, st);
+  const titleEl = document.getElementById('hisnChTitle');
+  if (titleEl) titleEl.textContent = ch.icon + ' ' + ch.title;
+  const bar = document.getElementById('hisnChProgress');
+  if (bar) bar.innerHTML = '<span>أنجزت <b>' + toArNum(p.done) + '</b> من <b>' + toArNum(p.total) + '</b></span><i style="width:' + (100 * p.done / p.total).toFixed(0) + '%"></i>';
+  if (statsEl) statsEl.innerHTML = '<span class="stat-pill' + (p.done >= p.total ? ' ok' : '') + '">' + toArNum(p.done) + ' / ' + toArNum(p.total) + '</span>';
+
+  const list = document.getElementById('hisnItems');
+  list.innerHTML = '';
+  let hidden = 0;
+  ch.items.forEach((it, i) => {
+    const key = hisnItemId(ch, i), cnt = st.counts[key] || 0, target = it[1], done = cnt >= target;
+    if (done) hidden++;
+    if (done && !hisnShowDone) return;
     const card = document.createElement('div');
-    card.className = 'dhikr-card';
-
-    const topDiv = document.createElement('div');
-
-    const catSpan = document.createElement('span');
-    catSpan.className = 'dhikr-cat-badge';
-    const catName = d.category || 'عام';
-    catSpan.textContent = catName === 'الصباح' ? 'أذكار الصباح' : (catName === 'المساء' ? 'أذكار المساء' : 'أذكار عامة');
-
-    const titleEl = document.createElement('p');
-    titleEl.className = 'dhikr-title';
-    titleEl.textContent = d.text;
-
-    const metaDiv = document.createElement('div');
-    metaDiv.className = 'dhikr-meta';
-
-    const cntSpan = document.createElement('span');
-    cntSpan.className = 'dhikr-count-badge';
-    const curVal = parseInt(d.count, 10) || 0;
-    const tgtVal = parseInt(d.target, 10) || 0;
-    cntSpan.textContent = tgtVal > 0 ? `${curVal} / ${tgtVal}` : `${curVal}`;
-
-    metaDiv.appendChild(cntSpan);
-    topDiv.appendChild(catSpan);
-    topDiv.appendChild(titleEl);
-    topDiv.appendChild(metaDiv);
-
-    const actionsDiv = document.createElement('div');
-    actionsDiv.className = 'dhikr-actions';
-
-    const incBtn = document.createElement('button');
-    incBtn.type = 'button';
-    incBtn.className = 'dhikr-inc-btn';
-    incBtn.textContent = '＋ سبّح';
-    incBtn.addEventListener('click', () => incrementDhikr(d.id));
-
-    const rstBtn = document.createElement('button');
-    rstBtn.type = 'button';
-    rstBtn.className = 'secondary dhikr-reset-btn';
-    rstBtn.textContent = 'تصفير';
-    rstBtn.addEventListener('click', () => resetSingleDhikr(d.id));
-
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'danger dhikr-reset-btn';
-    delBtn.textContent = 'حذف';
-    delBtn.addEventListener('click', () => deleteCustomDhikr(d.id));
-
-    actionsDiv.appendChild(incBtn);
-    actionsDiv.appendChild(rstBtn);
-    actionsDiv.appendChild(delBtn);
-
-    card.appendChild(topDiv);
-    card.appendChild(actionsDiv);
-    grid.appendChild(card);
+    card.className = 'hisn-card' + (done ? ' is-done' : '');
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', 'اضغط للعدّ');
+    const left = Math.max(0, target - cnt);
+    card.innerHTML = '<p class="hisn-text">' + escapeHTML(it[0]) + '</p>' +
+      '<div class="hisn-foot"><span class="hisn-counter">' +
+      (done ? '✓' : (target > 1 ? '<b>' + toArNum(left) + '</b><small>متبقٍّ من ' + toArNum(target) + '</small>' : '<b>١</b><small>اضغط عند الانتهاء</small>')) +
+      '</span><span class="hisn-card-actions"></span></div>';
+    const acts = card.querySelector('.hisn-card-actions');
+    if (cnt > 0) {
+      const u = document.createElement('button');
+      u.type = 'button'; u.className = 'secondary hisn-mini'; u.textContent = done ? 'إعادة' : '↩ تراجع';
+      u.addEventListener('click', e => { e.stopPropagation(); if (done) { const s = hisnReadState(); delete s.counts[key]; hisnWriteState(s); renderHisnSection(); } else hisnUndo(ch.id, i); });
+      acts.appendChild(u);
+    }
+    if (!done) {
+      card.addEventListener('click', () => hisnTap(ch.id, i, card));
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hisnTap(ch.id, i, card); } });
+    }
+    list.appendChild(card);
   });
+
+  if (p.done >= p.total && !hisnShowDone) {
+    list.innerHTML = '<div class="hisn-complete"><div class="hisn-complete-ico">🤍</div><h3>ما شاء الله، أتممت ' + escapeHTML(ch.title) + '</h3><p>تقبّل الله منك.</p><div class="hisn-complete-btns"><button type="button" id="hisnBackBtn2">العودة للأبواب</button><button type="button" class="secondary" id="hisnAgainBtn">إعادة الباب</button></div></div>';
+    document.getElementById('hisnBackBtn2')?.addEventListener('click', () => hisnOpen(null));
+    document.getElementById('hisnAgainBtn')?.addEventListener('click', () => hisnResetChapter(ch.id));
+  }
+  const tg = document.getElementById('hisnToggleDone');
+  if (tg) { tg.hidden = !hidden && !hisnShowDone; tg.textContent = hisnShowDone ? 'إخفاء المنجز' : 'إظهار المنجز (' + toArNum(hidden) + ')'; }
+}
+
+function initHisn() {
+  document.getElementById('hisnBackBtn')?.addEventListener('click', () => hisnOpen(null));
+  document.getElementById('hisnResetBtn')?.addEventListener('click', () => { if (activeHisn) hisnResetChapter(activeHisn); });
+  document.getElementById('hisnToggleDone')?.addEventListener('click', () => { hisnShowDone = !hisnShowDone; renderHisnSection(); });
+  document.getElementById('hisnSearch')?.addEventListener('input', e => { hisnQuery = e.target.value || ''; renderHisnSection(); });
+  document.getElementById('hisnQuickMorning')?.addEventListener('click', () => hisnOpen('morning'));
+  document.getElementById('hisnQuickEvening')?.addEventListener('click', () => hisnOpen('evening'));
 }
 
 function updateBackupStats() {
@@ -5584,7 +5696,7 @@ const TB_TEACHER_WA_KEY = 'quran_platform_teacher_wa_v1';
 function buildStudentLink(name) {
   const pr = getStudentProfile(name);
   let bal = null; try { const s = pxCompute().get(studentKey(name)); if (s) bal = s.balance; } catch (e) {}
-  const d = { n: normalizeStudentName(name).split(' ')[0], h: pr.hw || '', u: new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) };
+  const d = { n: normalizeStudentName(name).split(' ')[0], i: tbStuId(name), h: pr.hw || '', u: new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) };
   if (pr.next) { const t = new Date(pr.next); if (!isNaN(t)) d.a = t.toISOString(); }
   if (bal != null) d.p = bal;
   d.s = getTodayISO();
@@ -6461,7 +6573,7 @@ async function exportBackup() {
     file = new File([f.blob], f.name, { type: 'application/json' });
     canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
   } catch (e) {}
-  const doDownload = () => { downloadBlob(f.blob, f.name); markBackupDone('تم تحميل نسخة كاملة (مواعيد، تسميع، طلاب، اشتراكات، غياب، أذكار)'); };
+  const doDownload = () => { downloadBlob(f.blob, f.name); markBackupDone('تم تحميل نسخة كاملة (مواعيد، تسميع، طلاب، اشتراكات، غياب، حصن المسلم)'); };
   if (!canShare && !DRIVE_CLIENT_ID) { doDownload(); return; }
   const btns = [];
   if (canShare) btns.push({ label: 'مشاركة (Drive أو واتساب أو الإيميل)', value: 'share' });
@@ -6772,11 +6884,7 @@ function bindEvents() {
   document.getElementById('btnExportPlanCsv')?.addEventListener('click', () => exportCSV('plan'));
   document.getElementById('btnExportAttCsv')?.addEventListener('click', exportAttendanceCSV);
   document.getElementById('btnPrintPage')?.addEventListener('click', () => window.print());
-  document.querySelectorAll('[data-dhikr-cat]').forEach(btn => {
-    btn.addEventListener('click', () => setDhikrCategory(btn.dataset.dhikrCat));
-  });
-  document.getElementById('btnAddDhikr')?.addEventListener('click', addCustomDhikr);
-  document.getElementById('btnResetAllAdhkar')?.addEventListener('click', resetAllAdhkarCounts);
+  initHisn();
   document.getElementById('btnToggleTheme')?.addEventListener('click', () => {
     const nextMode = document.body.classList.contains('night-mode') ? 'day' : 'night';
     applyTheme(nextMode, true);
@@ -7170,6 +7278,7 @@ function toArNum(val) {
   return String(val).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 }
 
+/* v130: استلام ملخص الطالب بضغطة واحدة، مع منع التكرار وسقف يومي. */
 /* v129: ركن الطالب يعمل بدون إنترنت ويُثبَّت كتطبيق، رقم واتساب المعلم داخل الرابط، والواجب داخل رسالة التذكير. */
 /* v128: ركن الطالب (student.html): واجب وموعد تسميع ورابط واتساب، وألعاب للطالب. */
 /* v127: تحويل الرقم المحلي للصيغة الدولية، والتحقق من رقم واتساب، وتنبيه عند فشل الحفظ، والتنبيهات فوق النوافذ. */
@@ -7958,7 +8067,7 @@ function triggerInAppAlert(title, message, targetTab, actionLabel, actionFn) {
   document.getElementById('btnTestMorningAlert')?.addEventListener('click', () => {
     const t = (mInp && mInp.value) || mCfg.time || '07:00';
     playWaterChime();
-    triggerInAppAlert('أذكار الصباح', 'تنبيه أذكار الصباح — الوقت المحدد: ' + t, 'adhkarZone', 'فتح الأذكار');
+    triggerInAppAlert('أذكار الصباح', 'تنبيه أذكار الصباح — الوقت المحدد: ' + t, 'hisnZone', 'فتح حصن المسلم', () => { document.querySelector('.seg-tab[data-tab="hisnZone"]')?.click(); hisnOpen('morning'); });
   });
 
   function checkMorningAdhkarAlert() {
@@ -7973,7 +8082,7 @@ function triggerInAppAlert(title, message, targetTab, actionLabel, actionFn) {
     if (curHM === targetHM && safeStorageGet(MORN_FIRED_KEY) !== firedTag) {
       safeStorageSet(MORN_FIRED_KEY, firedTag);
       playWaterChime();
-      triggerInAppAlert('أذكار الصباح', 'حان وقت أذكار الصباح (' + targetHM + ')', 'adhkarZone', 'فتح الأذكار');
+      triggerInAppAlert('أذكار الصباح', 'حان وقت أذكار الصباح (' + targetHM + ')', 'hisnZone', 'فتح حصن المسلم', () => { document.querySelector('.seg-tab[data-tab="hisnZone"]')?.click(); hisnOpen('morning'); });
     }
   }
 
@@ -8933,7 +9042,7 @@ function tibyanEmptyCardHtml(title, hint){
 
 // === v80: فتح اختصارات الأيقونة (ضغطة مطولة) ===
 (function () {
-  const TABS = { students: 'studentsOverview', prayer: 'prayerTimes', adhkar: 'adhkarZone', mushaf: 'mushafZone' };
+  const TABS = { students: 'studentsOverview', prayer: 'prayerTimes', adhkar: 'hisnZone', hisn: 'hisnZone', mushaf: 'mushafZone' };
   function go() {
     const h = (location.hash || '').replace('#', '');
     if (!h) return;
@@ -9066,23 +9175,13 @@ function renderHomeToday() {
     return '<div class="hm-row"><span class="hm-time">' + escapeHTML(time) + '</span><span class="hm-name">' + escapeHTML(se.name) + ltx + '</span><span class="hm-st ' + cls + '">' + escapeHTML(label) + '</span></div>';
   }).join('') + (sessions.length > MAX ? '<div class="hm-more">+ ' + toArNum(sessions.length - MAX) + ' مواعيد أخرى</div>' : '');
 }
-function adhkarCatNow() {
-  let nx = null; try { nx = hmNextPrayer(); } catch (e) {}
-  const k = nx && nx.key, h = new Date().getHours();
-  const morning = () => { const l = readAdhkarList().filter(x => x.category === 'الصباح' && x.target > 0); return l.length && l.some(x => x.count < x.target); };
-  if (k === 'dhuhr') return 'الصباح';
-  if (k === 'asr') return morning() ? 'الصباح' : 'المساء';
-  if (k) return 'المساء';
-  return h >= 4 && h < 15 ? 'الصباح' : 'المساء';
-}
 function renderHomeWidgets() {
   const ad = document.getElementById('hmAdhkarVal');
   if (ad) {
-    const cat = adhkarCatNow();
-    const tt = document.getElementById('hmAdhkarTitle'); if (tt) tt.textContent = 'أذكار ' + cat;
-    const l = readAdhkarList().filter(x => x.category === cat && x.target > 0);
-    const done = l.filter(x => x.count >= x.target).length;
-    ad.textContent = !l.length ? '—' : done === 0 ? 'لم تبدأ بعد' : done >= l.length ? 'تم بحمد الله' : toArNum(done) + ' من ' + toArNum(l.length);
+    const ch = hisnChapter(hisnChapterNow());
+    const tt = document.getElementById('hmAdhkarTitle'); if (tt) tt.textContent = ch.title;
+    const p = hisnChapterProgress(ch);
+    ad.textContent = p.done === 0 ? 'لم تبدأ بعد' : p.done >= p.total ? 'تم بحمد الله' : toArNum(p.done) + ' من ' + toArNum(p.total);
   }
   const wv = document.getElementById('hmWaterVal'), wb = document.getElementById('hmWaterBar');
   if (wv && wb) {
@@ -9104,7 +9203,7 @@ function renderHome() { renderHomePrayer(); renderHomeToday(); renderHomeWidgets
   hero?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTab('prayerTimes'); } });
   document.getElementById('hmAll')?.addEventListener('click', () => goTab('dailySchedule'));
   document.getElementById('hmBackupBtn')?.addEventListener('click', backupQuick);
-  document.getElementById('hmAdhkarBtn')?.addEventListener('click', () => { goTab('adhkarZone'); try { setDhikrCategory(adhkarCatNow()); } catch (e) {} });
+  document.getElementById('hmAdhkarBtn')?.addEventListener('click', () => { goTab('hisnZone'); try { hisnOpen(hisnChapterNow()); } catch (e) {} });
   document.getElementById('hmWaterBtn')?.addEventListener('click', () => { recordWaterDrink(null); renderHomeWidgets(); });
   document.getElementById('hmAddStudent')?.addEventListener('click', () => openAddStudentDialog());
   document.getElementById('hmStartAdd')?.addEventListener('click', () => openAddStudentDialog());
@@ -9263,6 +9362,94 @@ function pxDialog(title, bodyHTML, onOk, okLabel) {
   if (onOk) ov.querySelector('#pxOk').addEventListener('click', () => { if (onOk(ov) !== false) close(); });
   return ov;
 }
+
+/* v130: استلام ملخص الطالب بضغطة واحدة: النقاط تُضاف من رابط الملخص بعد موافقة المعلم، مع منع التكرار وسقف يومي. */
+const TB_CLAIMS_KEY = 'quran_platform_claims_v1';
+const TB_CLAIM_PER_GAME_DAY = 3;   // أقصى عدد فوز يُحتسب للعبة الواحدة في اليوم
+const TB_CLAIM_DAY_PTS = 15;       // أقصى نقاط ألعاب للطالب في اليوم
+function tbStuId(name) {
+  let x = 2166136261; const s = studentKey(name);
+  for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; }
+  return x.toString(36).slice(0, 7);
+}
+function tbClaimDecode(text) {
+  try {
+    let b = String(text || '').trim(); const m = b.match(/claim=([A-Za-z0-9_-]+)/); if (m) b = m[1];
+    b = b.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+    const bin = atob(b), bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    const p = JSON.parse(new TextDecoder().decode(bytes));
+    if (!p || p.v !== 1 || !p.u || !Array.isArray(p.w)) return null;
+    return p;
+  } catch (e) { return null; }
+}
+function tbClaimCompute(name, wins) {
+  const today = getTodayISO(), min = pxAddDays(today, -14), max = pxAddDays(today, 1);
+  const bonus = pxRead(PX.bonus, []).filter(x => studentKey(x.name) === studentKey(name));
+  const dayPts = {}, gameCnt = {}, acc = [];
+  bonus.forEach(x => { dayPts[x.date] = (dayPts[x.date] || 0) + (Number(x.p) || 0); const k = x.date + '|' + x.why; gameCnt[k] = (gameCnt[k] || 0) + 1; });
+  let total = 0, asked = 0;
+  wins.slice(0, 60).forEach(r => {
+    const g = String(r[0] || 'لعبة').slice(0, 40), c = Math.min(20, Math.max(0, Math.floor(Number(r[1]) || 0))), d = String(r[2] || '');
+    asked += c;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < min || d > max) return;
+    let n = 0;
+    for (let i = 0; i < c; i++) {
+      const k = d + '|' + g;
+      if ((gameCnt[k] || 0) >= TB_CLAIM_PER_GAME_DAY) break;
+      if ((dayPts[d] || 0) + PX_GAME_PTS > TB_CLAIM_DAY_PTS) break;
+      gameCnt[k] = (gameCnt[k] || 0) + 1; dayPts[d] = (dayPts[d] || 0) + PX_GAME_PTS; n++;
+    }
+    if (n) { acc.push({ g, d, n }); total += n; }
+  });
+  return { acc, total, pts: total * PX_GAME_PTS, asked };
+}
+function tbClaimOpen(text) {
+  const p = tbClaimDecode(text);
+  if (!p) { showToast('الرابط أو الكود غير صالح'); return; }
+  const done = pxRead(TB_CLAIMS_KEY, []);
+  if (done.includes(p.u)) { pxDialog('ملخص مُضاف من قبل', '<p>تمت إضافة نقاط هذا الملخص سابقًا، ولن تُضاف مرة ثانية.</p>'); return; }
+  const names = allStudentNames().filter(n => n && !hasCombinedName(n));
+  let cands = p.i ? names.filter(n => tbStuId(n) === p.i) : [];
+  if (!cands.length) cands = names.filter(n => normalizeStudentName(n).split(' ')[0] === normalizeStudentName(p.n || '').split(' ')[0]);
+  cands = cands.filter((n, i, a) => a.findIndex(m => studentKey(m) === studentKey(n)) === i);
+  if (!cands.length) { pxDialog('لم أجد الطالب', '<p>لا يوجد طالب باسم «' + escapeHTML(p.n || '') + '» في قائمتك.</p>'); return; }
+  const sel = cands.length > 1 ? '<label>اختر الطالب: <select id="tbClaimStu">' + cands.map((n, i) => '<option value="' + i + '">' + escapeHTML(n) + '</option>').join('') + '</select></label>' : '';
+  const view = () => {
+    const name = cands[Number((document.getElementById('tbClaimStu') || {}).value || 0)];
+    return { name, r: tbClaimCompute(name, p.w) };
+  };
+  const first = view();
+  const lines = p.w.slice(0, 60).map(r => '<li>' + escapeHTML(String(r[0] || '')) + ' ×' + toArNum(Math.min(20, Number(r[1]) || 0)) + ' (' + pxFmtDate(String(r[2] || '')) + ')</li>').join('');
+  const body = '<p><b>' + escapeHTML(cands.length === 1 ? cands[0] : (p.n || '')) + '</b> يطلب إضافة نقاط عن:</p><ul>' + lines + '</ul>' + sel +
+    '<p id="tbClaimSum"></p><p class="px-note">يُحتسب أول ' + toArNum(TB_CLAIM_PER_GAME_DAY) + ' فوز للعبة في اليوم، وبحد أقصى ' + toArNum(TB_CLAIM_DAY_PTS) + ' نقطة ألعاب يوميًا.</p>';
+  const upd = () => { const v = view(), el = document.getElementById('tbClaimSum'); if (el) el.innerHTML = v.r.total ? 'ستُضاف <b>' + toArNum(v.r.pts) + '</b> نقاط عن ' + toArNum(v.r.total) + ' فوز' + (v.r.total < v.r.asked ? ' (الباقي فوق السقف أو خارج المدة)' : '') : '<b>لا نقاط تُضاف</b>: السقف اليومي مكتمل أو التواريخ خارج المدة.'; };
+  const ov = pxDialog('إضافة نقاط من ملخص الطالب', body, () => {
+    const v = view(); if (!v.r.total) { showToast('لا نقاط للإضافة'); return false; }
+    const b = pxRead(PX.bonus, []);
+    v.r.acc.forEach(a => { for (let i = 0; i < a.n; i++) b.push({ id: pxUid(), name: v.name, p: PX_GAME_PTS, why: a.g, date: a.d, cid: p.u }); });
+    pxWrite(PX.bonus, b);
+    const dn = pxRead(TB_CLAIMS_KEY, []); dn.push(p.u); pxWrite(TB_CLAIMS_KEY, dn.slice(-300));
+    showToast('تمت إضافة ' + toArNum(v.r.pts) + ' نقاط لـ ' + v.name); renderPoints();
+  }, 'إضافة');
+  const s = ov.querySelector('#tbClaimStu'); if (s) s.addEventListener('change', upd);
+  upd();
+}
+(function () {
+  function go() {
+    const m = (location.hash || '').match(/^#claim=/); if (!m) return;
+    const t = location.hash;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    tbClaimOpen(t);
+  }
+  window.addEventListener('hashchange', go);
+  if (document.readyState === 'complete') setTimeout(go, 600); else window.addEventListener('load', () => setTimeout(go, 600));
+  document.addEventListener('click', e => {
+    if (!e.target.closest || !e.target.closest('#tbClaimPaste')) return;
+    pxDialog('استلام ملخص طالب', '<p>الصق رابط الملخص أو الكود اللي وصلك من الطالب:</p><textarea id="tbClaimTxt" rows="4" style="width:100%" dir="ltr"></textarea>', ov => {
+      const v = ov.querySelector('#tbClaimTxt').value; if (!v.trim()) return false; setTimeout(() => tbClaimOpen(v), 50);
+    }, 'متابعة');
+  });
+})();
 
 /* ---------- تأجيل الحصة ---------- */
 function pxTimeVal(t) { const m = String(t || '').match(/^(\d{1,2}):(\d{2})/); return m ? m[1].padStart(2, '0') + ':' + m[2] : ''; }
@@ -9914,7 +10101,8 @@ function renderPoints() {
   if (!document.getElementById('pointsZone')?.classList.contains('active')) return;
   document.querySelectorAll('#pxTabs [data-pv]').forEach(b => b.classList.toggle('active-filter', b.dataset.pv === pxView));
   const stu = pxCompute();
-  root.innerHTML = pxView === 'leaders' ? pxLeadersView(stu) : pxView === 'store' ? pxStoreView(stu) : pxView === 'groups' ? pxGroupsView(stu) : pxView === 'games' ? pxGamesView(stu) : pxStudentsView(stu);
+  const claimBar = '<div style="margin:0 0 10px"><button type="button" id="tbClaimPaste" class="secondary" style="width:100%">استلام ملخص طالب (لصق رابط أو كود)</button></div>';
+  root.innerHTML = (pxView === 'games' ? '' : claimBar) + (pxView === 'leaders' ? pxLeadersView(stu) : pxView === 'store' ? pxStoreView(stu) : pxView === 'groups' ? pxGroupsView(stu) : pxView === 'games' ? pxGamesView(stu) : pxStudentsView(stu));
 }
 (function () {
   document.addEventListener('click', e => {
@@ -10324,7 +10512,7 @@ function gmDuelRes(ok) {
 (function () {
   const g = document.querySelector('#bnSheet .bn-more-grid'); if (!g) return;
   const it = {}; g.querySelectorAll('.bn-more-item').forEach(b => it[b.dataset.go] = b);
-  const G = [['الحلقة', ['pointsZone', 'curriculaZone', 'attendance', 'dailySchedule'], true], ['العبادة', ['prayerTimes', 'adhkarZone', 'mushafZone'], false], ['أدوات', ['teacherZone', 'backupTools', 'trashZone', 'waterModal', 'tour'], false]];
+  const G = [['الحلقة', ['pointsZone', 'curriculaZone', 'attendance', 'dailySchedule'], true], ['العبادة', ['prayerTimes', 'hisnZone', 'mushafZone'], false], ['أدوات', ['teacherZone', 'backupTools', 'trashZone', 'waterModal', 'tour'], false]];
   const FK = 'quran_platform_morefav'; let fav; try { fav = JSON.parse(safeStorageGet(FK) || '{}') || {}; } catch (e) { fav = {}; }
   const wrap = document.createElement('div'); wrap.id = 'bnFav'; wrap.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px';
   g.innerHTML = ''; g.style.display = 'block'; g.appendChild(wrap);
