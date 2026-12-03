@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v124
+  تِبيان (Tibyan) — الإصدار v129
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -4810,7 +4810,9 @@ function setStudentSubscriptionDetails(studentName, patch = {}, silentToast = fa
     mode: patch.mode !== undefined ? patch.mode : (cur.mode || ''),
     tz: patch.tz !== undefined ? patch.tz : (cur.tz || ''),
     lang: patch.lang !== undefined ? patch.lang : (cur.lang || ''),
-    phone: patch.phone !== undefined ? patch.phone : (cur.phone || '')
+    phone: patch.phone !== undefined ? patch.phone : (cur.phone || ''),
+    hw: patch.hw !== undefined ? patch.hw : (cur.hw || ''),
+    next: patch.next !== undefined ? patch.next : (cur.next || '')
   };
 
   if (idx >= 0) {
@@ -5053,8 +5055,8 @@ function renderStudentsTotalTable() {
     if (info.textContent) nameTd.appendChild(info);
     const profBtn = document.createElement('button');
     profBtn.type = 'button'; profBtn.className = 'secondary';
-    profBtn.textContent = 'بلد الطالب ولغته';
-    profBtn.setAttribute('aria-label', `بلد ${s.name} ولغته`);
+    profBtn.textContent = 'بيانات الطالب وركنه';
+    profBtn.setAttribute('aria-label', `بيانات ${s.name} وركنه`);
     profBtn.addEventListener('click', () => openStudentProfileDialog(s.name));
     nameTd.appendChild(profBtn);
 
@@ -5488,7 +5490,7 @@ function tbWallToInstant(dateISO, hhmm, tz) {
 }
 function getStudentProfile(name) {
   const it = readRosterStudents().find(i => studentKey(i.name) === studentKey(name)) || {};
-  return { tz: it.tz || '', lang: it.lang || '', phone: it.phone || '' };
+  return { tz: it.tz || '', lang: it.lang || '', phone: it.phone || '', hw: it.hw || '', next: it.next || '' };
 }
 /* موعد الحصة عند الطالب: null لو مفيش بلد أو التوقيت نفسه */
 function tbStudentTime(name, hhmm, dateISO) {
@@ -5541,20 +5543,62 @@ async function openStudentProfileDialog(name) {
   const lgSel = mk('select'); lgSel.add(new Option('غير محددة', '')); lgSel.add(new Option('العربية', 'ar')); lgSel.add(new Option('English', 'en')); lgSel.value = pr.lang;
   const ph = mk('input'); ph.type = 'tel'; ph.dir = 'ltr'; ph.placeholder = 'بالصيغة الدولية، مثل 447700900123'; ph.value = pr.phone;
   /* توضيح الخصوصية (v120): لا يخرج أي بيان عن الطالب من الجهاز */
+  /* v128: ركن الطالب — الواجب وموعد التسميع القادم */
+  const hwTa = mk('textarea', 'width:100%;min-height:70px'); hwTa.maxLength = 400; hwTa.placeholder = 'مثال: سورة النبأ من آية ١ إلى ١٦، ومراجعة الأعلى'; hwTa.value = pr.hw;
+  const nxIn = mk('input'); nxIn.type = 'datetime-local'; nxIn.value = pr.next;
+  const twIn = mk('input'); twIn.type = 'tel'; twIn.dir = 'ltr'; twIn.placeholder = 'بالصيغة الدولية، مثل 201000000000'; twIn.value = safeStorageGet(TB_TEACHER_WA_KEY) || '';
+  const twRead = () => { const raw = twIn.value.trim(); if (!raw) return ''; const d = tbPhoneDigits(raw); if (!tbPhoneValid(d)) { showToast('رقم واتساب المعلم غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 201000000000'); return undefined; } return d; };
+  const stuNote = mk('div', 'font-size:12.5px;line-height:1.8;color:var(--muted)');
+  stuNote.textContent = 'يجهّز زر «رابط الطالب» رسالة واتساب فيها رابط صفحة الطالب (واجبه وموعد تسميعه وألعاب). يكون الاسم الأول والواجب والموعد والنقاط ورقم واتساب المعلم (إن أدخلته) داخل الرابط نفسه، فيراها أي شخص يملك الرابط. والرابط لقطة ثابتة، فيُرجى إرسال رابط جديد بعد أي تغيير.';
   const privNote = mk('div', 'font-size:12.5px;line-height:1.8;color:var(--muted);margin-top:6px');
-  privNote.textContent = 'يُحفظ بلد الطالب ولغته ورقم واتساب على جهازك فقط، ولا يُرسَل أيٌّ منها إلى أي جهة. وتُرسَل رسالة التذكير من حسابك على واتساب بعد مراجعتك لها.';
+  privNote.textContent = 'يُحفظ بلد الطالب ولغته ورقم واتساب على جهازك فقط، ولا يُرسَل أيٌّ منها إلى أي جهة (ما عدا ما تضعه بنفسك في رابط الطالب). وتُرسَل رسالة التذكير من حسابك على واتساب بعد مراجعتك لها.';
   const res = await tbDialog({
     title: 'بيانات الطالب «' + name + '»', message: 'يُستخدم بلد الطالب لعرض موعد الحلقة بتوقيته، وتحدّد اللغةُ لغةَ رسالة التذكير.',
-    nodes: [lab('بلد الطالب'), tzSel, lab('لغة الرسائل'), lgSel, lab('رقم واتساب (اختياري)'), ph, privNote], cancel: null,
+    nodes: [lab('بلد الطالب'), tzSel, lab('لغة الرسائل'), lgSel, lab('رقم واتساب (اختياري)'), ph, privNote, lab('واجب الطالب'), hwTa, lab('موعد التسميع القادم'), nxIn, lab('رقم واتساب المعلم (اختياري، يصله ملخص الطالب)'), twIn, stuNote], cancel: null,
     buttons: [{ label: 'حفظ', value: () => {
       const phone = tbPhoneDigits(ph.value, tzSel.value);
       if (ph.value.trim() && !tbPhoneValid(phone)) { showToast('رقم واتساب غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 447700900123'); return undefined; }
-      return { tz: tzSel.value, lang: lgSel.value, phone };
+      const tw = twRead(); if (tw === undefined) return undefined;
+      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), next: nxIn.value, tw };
+    } }, { label: 'رابط الطالب', cls: 'secondary', value: () => {
+      const phone = tbPhoneDigits(ph.value, tzSel.value);
+      if (ph.value.trim() && !tbPhoneValid(phone)) { showToast('رقم واتساب غير صالح. يُرجى كتابته بالصيغة الدولية، مثل 447700900123'); return undefined; }
+      const tw = twRead(); if (tw === undefined) return undefined;
+      return { tz: tzSel.value, lang: lgSel.value, phone, hw: hwTa.value.trim(), next: nxIn.value, act: 'link', tw };
     } }, { label: 'إلغاء', cls: 'secondary', value: null }]
   });
   if (!res) return;
+  const act = res.act; delete res.act;
+  safeStorageSet(TB_TEACHER_WA_KEY, res.tw || ''); delete res.tw;
   setStudentSubscriptionDetails(name, res, true);
   showToast('تم حفظ بيانات «' + name + '»');
+  if (act === 'link') shareStudentLink(name);
+}
+/* v128: رابط ركن الطالب — لقطة صغيرة داخل الرابط نفسه، بدون أي سيرفر */
+function tbB64url(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj)); let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+const TB_TEACHER_WA_KEY = 'quran_platform_teacher_wa_v1';
+function buildStudentLink(name) {
+  const pr = getStudentProfile(name);
+  let bal = null; try { const s = pxCompute().get(studentKey(name)); if (s) bal = s.balance; } catch (e) {}
+  const d = { n: normalizeStudentName(name).split(' ')[0], h: pr.hw || '', u: new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) };
+  if (pr.next) { const t = new Date(pr.next); if (!isNaN(t)) d.a = t.toISOString(); }
+  if (bal != null) d.p = bal;
+  d.s = getTodayISO();
+  const tw = safeStorageGet(TB_TEACHER_WA_KEY) || ''; if (tw) d.w = tw;
+  return location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, '') + 'student.html#d=' + tbB64url(d);
+}
+async function shareStudentLink(name) {
+  const pr = getStudentProfile(name), link = buildStudentLink(name);
+  const first = normalizeStudentName(name).split(' ')[0];
+  const text = 'السلام عليكم ورحمة الله وبركاته يا ' + first + '، هذا رابط ركنك في تِبيان، وفيه واجبك وموعد تسميعك القادم وألعاب مفيدة:\n' + link;
+  try { await navigator.clipboard.writeText(link); } catch (e) {}
+  const num = tbPhoneDigits(pr.phone, pr.tz);
+  if (!tbPhoneValid(num)) showToast('لا يوجد رقم واتساب صالح لهذا الطالب. اختر جهة الاتصال من واتساب.');
+  window.open('https://wa.me/' + (tbPhoneValid(num) ? num : '') + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
 
 /* ===== v119 — المرحلة ١: دليل أسلوب النصوص (فصحى مبسّطة مهذّبة) =====
@@ -5629,7 +5673,7 @@ async function studentReminderFlow(name, from, dayName) {
   kindSel.add(new Option('تذكير بموعد الحلقة', 'lesson')); kindSel.add(new Option('رسالة بعد الغياب', 'absent'));
   const ta = document.createElement('textarea');
   ta.rows = 6; ta.style.cssText = 'width:100%;line-height:1.7'; ta.dir = lang === 'en' ? 'ltr' : 'rtl';
-  const build = () => tbRemindFill(tbRemindTpl(lang, kindSel.value), vals);
+  const build = () => { let t = tbRemindFill(tbRemindTpl(lang, kindSel.value), vals); if (kindSel.value === 'lesson' && pr.hw) t += '\n' + (lang === 'en' ? 'Homework: ' : 'الواجب المطلوب: ') + pr.hw; return t; };
   ta.value = build();
   kindSel.addEventListener('change', () => { ta.value = build(); });
   const edit = document.createElement('button');
@@ -7126,6 +7170,8 @@ function toArNum(val) {
   return String(val).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 }
 
+/* v129: ركن الطالب يعمل بدون إنترنت ويُثبَّت كتطبيق، رقم واتساب المعلم داخل الرابط، والواجب داخل رسالة التذكير. */
+/* v128: ركن الطالب (student.html): واجب وموعد تسميع ورابط واتساب، وألعاب للطالب. */
 /* v127: تحويل الرقم المحلي للصيغة الدولية، والتحقق من رقم واتساب، وتنبيه عند فشل الحفظ، والتنبيهات فوق النوافذ. */
 /* v126: أُزيلت واجهة الإنجليزية (قالبا رسالة التذكير بالعربي والإنجليزي باقيان). */
 /* ياسمينة الماء (v125): كل كوب يفتح بتلة، وست بتلات عند اكتمال هدف اليوم */
