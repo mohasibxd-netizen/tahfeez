@@ -2765,7 +2765,29 @@ function gmDuelRes(ok) {
   };
 })();
 gmStuBar=function(){return '';};
-gmAwardBtn=function(stu,why){return '<div id="gmAward" class="px-note" data-why="'+escapeHTML(why)+'" style="text-align:center;font-weight:700">تم تسجيل فوزك. يمكنك إرسال ملخص إنجازاتك إلى معلمك من زر «إرسال الملخص» في الأعلى</div>';};
+/* ===== الحد اليومي للفوز: يُحفظ بمعرّف الطالب + تاريخ اليوم، فلا يتصفّر بفتح الرابط من جديد ولا بإرسال الملخص ===== */
+const GM_DAILY_MAX = 5; /* غيّر الرقم هنا لتحديد الحد اليومي */
+const gmCounted = new WeakSet();
+function gmToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function gmDayKey(){return 'daily:'+(STU.i||STU.name||'me')+':'+gmToday();}
+function gmDayCount(){const n=parseInt(safeStorageGet(gmDayKey())||'0',10);return isNaN(n)?0:n;}
+function gmDayInc(){safeStorageSet(gmDayKey(),String(gmDayCount()+1));}
+function gmLimitHit(){return gmDayCount()>=GM_DAILY_MAX;}
+function gmLimitMsg(){return 'وصلت للحد اليومي ('+toArNum(GM_DAILY_MAX)+' ألعاب فائزة). تعال بكرة بإذن الله';}
+function gmPruneDaily(){try{const t=gmToday();for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf('tbs:daily:')===0&&k.slice(-10)!==t)localStorage.removeItem(k);}}catch(e){}}
+(function(){
+  const _v=pxGamesView;
+  pxGamesView=function(){
+    const h=_v.apply(this,arguments);
+    return (pxG.mode==='hub'&&gmLimitHit())?'<div class="px-card px-center"><b>'+gmLimitMsg()+'</b></div>'+h:h;
+  };
+  const _go=gmGo;
+  gmGo=function(m){
+    if(gmLimitHit()&&m!=='team'&&m!=='pick'&&m!=='hub'){showToast(gmLimitMsg());return;}
+    return _go.apply(this,arguments);
+  };
+})();
+gmAwardBtn=function(stu,why){const cur=pxG[pxG.mode];if(gmLimitHit()&&!(cur&&typeof cur==='object'&&gmCounted.has(cur)))return '<div class="px-note" style="text-align:center;font-weight:700">'+gmLimitMsg()+'</div>';return '<div id="gmAward" class="px-note" data-why="'+escapeHTML(why)+'" style="text-align:center;font-weight:700">تم تسجيل فوزك. يمكنك إرسال ملخص إنجازاتك إلى معلمك من زر «إرسال الملخص» في الأعلى</div>';};
 function gmAward(){}
 /* ===== سجل الفوز: ملخص واحد للمعلم بدل رسالة لكل لعبة ===== */
 const WINS_KEY='wins';
@@ -2779,12 +2801,12 @@ function renderWins(){
   el.innerHTML='<div class="px-card"><b>إنجازاتي: '+toArNum(w.length)+' فوز</b><p class="px-sub" style="margin:6px 0">'+Object.keys(c).map(k=>escapeHTML(k)+(c[k]>1?' ×'+toArNum(c[k]):'')).join(' · ')+'</p><button type="button" id="stuSendWins" style="width:100%">إرسال الملخص إلى المعلم عبر واتساب</button></div>';
 }
 (function(){
-  const _rp=renderPoints, seen=new WeakSet();
+  const _rp=renderPoints, seen=gmCounted;
   renderPoints=function(){
     _rp.apply(this,arguments);
     try{
       const a=document.getElementById('gmAward');
-      if(a){const o=pxG[pxG.mode]; if(o&&typeof o==='object'&&!seen.has(o)){seen.add(o);const w=readWins();w.push({g:a.dataset.why||'لعبة',d:new Date().toISOString().slice(0,10)});writeWins(w);}}
+      if(a){const o=pxG[pxG.mode]; if(o&&typeof o==='object'&&!seen.has(o)){seen.add(o);gmDayInc();const w=readWins();w.push({g:a.dataset.why||'لعبة',d:new Date().toISOString().slice(0,10)});writeWins(w);}}
       renderWins();
     }catch(e){}
   };
@@ -2869,7 +2891,7 @@ function renderTop(has){
   const has=loadStudent(); document.title='ركن الطالب — تِبيان';
   const night=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches; if(night)document.body.classList.add('night-mode');
   const v=paletteVars(338,62,night); Object.keys(v).forEach(k=>document.body.style.setProperty(k,v[k]));
-  renderTop(has); renderPoints(); renderWins();
+  gmPruneDaily(); renderTop(has); renderPoints(); renderWins();
   try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js');}catch(e){}
 })();
 
