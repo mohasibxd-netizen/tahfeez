@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v135
+  تِبيان (Tibyan) — الإصدار v136
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -112,7 +112,7 @@ html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — 
 #tbTour button.skip{background:transparent;color:var(--muted);padding:8px 10px}
 #tbTour button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* ===== حصن المسلم (v135) ===== */
+/* ===== حصن المسلم (v136) ===== */
 .hisn-quick{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
 .hisn-quick button{flex:1 1 150px;min-height:46px;font-weight:800}
 .hisn-search{width:100%;box-sizing:border-box;margin:10px 0 12px}
@@ -7308,7 +7308,7 @@ function toArNum(val) {
   return String(val).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 }
 
-/* v135: استلام ملخص الطالب بضغطة واحدة، مع منع التكرار وسقف يومي. */
+/* v136: استلام ملخص الطالب بضغطة واحدة، مع منع التكرار وسقف يومي. */
 /* v129: ركن الطالب يعمل بدون إنترنت ويُثبَّت كتطبيق، رقم واتساب المعلم داخل الرابط، والواجب داخل رسالة التذكير. */
 /* v128: ركن الطالب (student.html): واجب وموعد تسميع ورابط واتساب، وألعاب للطالب. */
 /* v127: تحويل الرقم المحلي للصيغة الدولية، والتحقق من رقم واتساب، وتنبيه عند فشل الحفظ، والتنبيهات فوق النوافذ. */
@@ -9515,7 +9515,7 @@ function pxDialog(title, bodyHTML, onOk, okLabel) {
   return ov;
 }
 
-/* v135: استلام ملخص الطالب بضغطة واحدة: النقاط تُضاف من رابط الملخص بعد موافقة المعلم، مع منع التكرار وسقف يومي. */
+/* v136: استلام ملخص الطالب بضغطة واحدة: النقاط تُضاف من رابط الملخص بعد موافقة المعلم، مع منع التكرار وسقف يومي. */
 const TB_CLAIMS_KEY = 'quran_platform_claims_v1';
 const TB_CLAIM_PER_GAME_DAY = 3;   // أقصى عدد فوز يُحتسب للعبة الواحدة في اليوم
 const TB_CLAIM_DAY_PTS = 15;       // أقصى نقاط ألعاب للطالب في اليوم

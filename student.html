@@ -1862,6 +1862,19 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 body[data-th="games"] .bottom-nav{border-width:2px}
 body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{border-color:rgba(228,194,106,.35)}
 @media print{.qa-menu,.qa-back{display:none !important}}
+#stuMq{position:fixed;inset:0;z-index:300;overflow:auto;background:var(--bg);color:var(--text);padding:0 12px calc(40px + env(safe-area-inset-bottom,0px))}#stuMq[hidden]{display:none}.stu-mq-bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px;background:var(--bg);max-width:640px;margin:0 auto}.stu-mq-bar button{padding:8px 14px;font-size:13px}
+.mq-a.sel{outline:2px dashed var(--primary);outline-offset:2px}
+.mq-a.play{background:var(--accent-soft)}
+.mq-a.bm::after{content:"🔖";font-size:.6em;margin-inline-start:2px}
+.mq-basm{text-align:center;margin:4px 0 10px}
+.mushaf-ayahbar{position:sticky;top:58px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding:8px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--primary)}
+.mushaf-ayahbar[hidden]{display:none}
+.mushaf-ayahbar b{flex:1 0 100%}
+.mushaf-ayahbar button{flex:1;padding:8px 12px;font-size:13px}
+.mushaf-toolbar.mq-row button{flex:1;padding:8px 6px}
+.mq-set{margin-bottom:12px}
+.mq-set summary{cursor:pointer;padding:9px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;font-weight:700}
+.mq-set .mushaf-toolbar{margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -1871,6 +1884,45 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
 <section id="pointsZone" class="panel active"><div id="pxBody"></div></section>
 
 </main>
+<div id="stuMq" hidden><div class="stu-mq-bar"><b>📖 المصحف والورد اليومي</b><button type="button" class="secondary" id="stuMqClose">✕ إغلاق</button></div><main style="max-width:640px;margin:0 auto"><section id="mushafZone" class="panel active">
+    <div class="panel-top">
+      <h2>📖 المصحف الميسّر بالتجويد والحركات</h2>
+      <div class="stats" id="statsMushaf"></div>
+    </div>
+    <div class="mushaf-toolbar">
+      <select id="mushafSurah" aria-label="السورة"></select>
+      <input id="mushafPageIn" type="number" min="1" max="604" inputmode="numeric" placeholder="الصفحة" aria-label="رقم الصفحة" style="flex:0 0 80px;min-width:70px">
+    </div>
+    <div class="mushaf-toolbar mq-row">
+      <button type="button" class="secondary" id="mushafPrevPage">▶ السابقة</button>
+      <button type="button" class="secondary" id="mushafNextPage">التالية ◀</button>
+      <button type="button" id="mushafPlay">▶ استماع</button>
+    </div>
+    <details class="mq-set"><summary id="mushafRecSum">⚙ القارئ والتكرار والسرعة</summary>
+      <div class="mushaf-toolbar">
+        <select id="mushafReciter" aria-label="القارئ"></select>
+        <select id="mushafRepeat" aria-label="تكرار الآية" style="flex:1 1 120px"><option value="1">بدون تكرار</option><option value="3">تكرار ٣ مرات</option><option value="5">تكرار ٥ مرات</option><option value="10">تكرار ١٠ مرات</option></select>
+        <select id="mushafSpeed" aria-label="السرعة" style="flex:1 1 100px"><option value="0.75">بطيء</option><option value="1" selected>عادي</option><option value="1.25">أسرع</option></select>
+      </div>
+    </details>
+    <details class="mq-set" id="wirdBox"><summary id="wirdSum">📅 الورد اليومي</summary>
+      <div class="mushaf-toolbar"><select id="wirdN" aria-label="مقدار الورد"><option value="1">صفحة يوميًا</option><option value="2">صفحتان</option><option value="4">٤ صفحات</option><option value="5">٥ صفحات</option><option value="10">١٠ صفحات</option><option value="20">جزء (٢٠ صفحة)</option></select><button type="button" class="secondary" id="wirdSet">اجعل هذه الصفحة البداية</button></div>
+      <p id="wirdTxt" class="hint-text"></p>
+      <div class="mushaf-toolbar mq-row"><button type="button" id="wirdGo">▶ ابدأ الورد</button><button type="button" class="secondary" id="wirdDone">✓ أتممت الورد</button></div>
+    </details>
+    <div class="mushaf-toolbar mq-row">
+      <button type="button" class="secondary" id="mushafGoBookmark">🔖 كمّل من حيث وقفت</button>
+      <button type="button" class="secondary" id="mushafDownload">⬇ تحميل أوفلاين</button>
+    </div>
+    <div id="mushafAyahBar" class="mushaf-ayahbar" hidden><b id="mushafAyahLbl"></b><button type="button" id="mushafAyahPlay">▶ شغّل من هنا</button><button type="button" class="secondary" id="mushafAyahMark">🔖 وقفت هنا</button></div>
+    <div class="mushaf-legend" aria-label="دليل ألوان التجويد">
+      <span class="mushaf-chip"><i class="mushaf-dot" style="background:#16a34a"></i>غنّة</span>
+      <span class="mushaf-chip"><i class="mushaf-dot" style="background:#d97706"></i>مدّ</span>
+      <span class="mushaf-chip"><i class="mushaf-dot" style="background:#2563eb"></i>قلقلة</span>
+      <span class="mushaf-chip"><i class="mushaf-dot" style="background:#9333ea"></i>إخفاء</span>
+    </div>
+        <div id="mushafContent" class="mushaf-page" dir="rtl"></div>
+  </section></main></div>
 <div id="toast" class="toast"></div>
 <script>
 
@@ -2885,8 +2937,215 @@ function renderTop(has){
     h+='<div class="px-card"><b>تسميعي القادم</b><p style="margin:6px 0 0;line-height:1.9">'+r+'</p></div>';
     if(STU.p!=null&&!isNaN(STU.p))h+='<div class="px-card px-center"><b>نقاطي</b><div class="big" style="font-size:2em">'+toArNum(STU.p)+'</div>'+(STU.u?'<div class="px-sub">آخر تحديث: '+escapeHTML(STU.u)+'</div>':'')+'</div>';
   }
-  el.innerHTML=h+'<h3 style="margin:16px 4px 6px">الألعاب</h3>';
+  el.innerHTML=h+'<div class="px-card px-center"><button type="button" id="stuMqOpen" style="width:100%">📖 المصحف والورد اليومي</button><div class="px-sub" style="margin-top:6px">اقرأ بالصفحات، واسمع القرّاء، وسجّل وردك</div></div>'+'<h3 style="margin:16px 4px 6px">الألعاب</h3>';
 }
+function applyTajweedHighlights(text) {
+  const t = String(text || ''), MK = /[\u064B-\u065F\u0670\u06D6-\u06ED]/, cl = [];
+  for (const ch of t) { if (MK.test(ch) && cl.length) cl[cl.length - 1].m += ch; else cl.push({ b: ch, m: '' }); }
+  const IK = 'تثجدذزسشصضطظفقك', has = (c, x) => c.m.includes(x);
+  const nextBase = i => { for (let j = i + 1; j < cl.length; j++) { const b = cl[j].b; if (b !== ' ' && b !== '\u0640') return b; } return ''; };
+  return cl.map((c, i) => {
+    const p = cl[i - 1] || { b: '', m: '' }; let k = '';
+    if ('قطبجد'.includes(c.b) && has(c, '\u0652')) k = 'qalqalah';
+    else if ('نم'.includes(c.b) && has(c, '\u0651')) k = 'ghunnah';
+    else if (has(c, '\u0653') || has(c, '\u0670') || (!c.m && ((c.b === 'ا' && has(p, '\u064E')) || (c.b === 'و' && has(p, '\u064F')) || (c.b === 'ي' && has(p, '\u0650'))))) k = 'madd';
+    else if (((c.b === 'ن' && (has(c, '\u0652') || !/[\u064E\u064F\u0650\u0651]/.test(c.m))) || /[\u064B-\u064D]/.test(c.m)) && IK.includes(nextBase(i))) k = 'ikhfa';
+    return k ? '<span class="tj-' + k + '">' + c.b + c.m + '</span>' : c.b + c.m;
+  }).join('');
+}
+
+(function initMushafPages() {
+  const zone = document.getElementById('mushafZone'), box = document.getElementById('mushafContent');
+  if (!zone || !box) return;
+  const $ = id => document.getElementById(id);
+  const PK = 'tbs_mushaf_pos_v1', LK = 'tbs_last_v1', PC = 'tbq_page_v1_', MAXP = 604;
+  const START = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,603,603,603,604,604,604,604];
+  const REC = [['ar.alafasy','مشاري العفاسي','ar.alafasy','Alafasy_128kbps'],['ar.husary','الحصري','ar.husary','Husary_128kbps'],['ar.husarymujawwad','الحصري (مجوّد)','ar.husarymujawwad','Husary_Mujawwad_128kbps'],['husary.muallim','الحصري (المعلّم)',null,'Husary_Muallim_128kbps'],['ar.minshawi','المنشاوي (مرتّل)','ar.minshawi','Minshawy_Murattal_128kbps'],['minshawy.mujawwad','المنشاوي (مجوّد)',null,'Minshawy_Mujawwad_192kbps'],['ar.abdulbasitmurattal','عبد الباسط (مرتّل)','ar.abdulbasitmurattal','Abdul_Basit_Murattal_192kbps'],['basit.mujawwad','عبد الباسط (مجوّد)',null,'Abdul_Basit_Mujawwad_128kbps'],['ar.hudhaify','الحذيفي','ar.hudhaify','Hudhaify_128kbps'],['ar.mahermuaiqly','ماهر المعيقلي','ar.mahermuaiqly','Maher_AlMuaiqly_128kbps'],['sudais','السديس',null,'Abdurrahmaan_As-Sudais_192kbps'],['shuraym','الشريم',null,'Saood_ash-Shuraym_128kbps'],['shaatree','أبو بكر الشاطري',null,'Abu_Bakr_Ash-Shaatree_128kbps'],['rifai','هاني الرفاعي',null,'Hani_Rifai_192kbps']];
+  const sel = $('mushafSurah'), pin = $('mushafPageIn'), rec = $('mushafReciter'), rep = $('mushafRepeat'), spd = $('mushafSpeed'), playBtn = $('mushafPlay'), bar = $('mushafAyahBar');
+  const get = k => { try { return JSON.parse(safeStorageGet(k) || 'null'); } catch (e) { return null; } };
+  const sname = n => (ALL_114_SURAHS.find(x => x[0] === n) || [0, ''])[1];
+  sel.innerHTML = ALL_114_SURAHS.map(([n, nm]) => '<option value="' + n + '">' + toArNum(n) + '. سورة ' + nm + '</option>').join('');
+  rec.innerHTML = REC.map(r => '<option value="' + r[0] + '">' + r[1] + '</option>').join('');
+  try { const r = localStorage.getItem('tbq_reciter'); if (r && REC.some(x => x[0] === r)) rec.value = r; } catch (e) {}
+  const setSum = () => { const r = REC.find(x => x[0] === rec.value); $('mushafRecSum').textContent = '⚙ ' + (r ? r[1] : '') + ' · التكرار والسرعة'; };
+  setSum();
+  let page = 1, ayahs = [], cur = -1, pl = -1, left = 1, tok = 0, br = 0, started = false, playing = false;
+  const aud = new Audio(); aud.preload = 'auto';
+  const DIA = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  function norm(a) {
+    if (a[2] === 1 && a[1] !== 1 && a[1] !== 9) {
+      const w = a[3].split(' ');
+      if (w.length > 4 && w[0].replace(DIA, '').replace(/ٱ/g, 'ا') === 'بسم') a[3] = w.slice(4).join(' ');
+    }
+    return a;
+  }
+  async function getPage(p) {
+    try { const c = JSON.parse(localStorage.getItem(PC + p) || 'null'); if (Array.isArray(c) && c.length) return c; } catch (e) {}
+    try {
+      const j = await (await fetch('https://api.alquran.cloud/v1/page/' + p + '/quran-uthmani')).json();
+      const a = (j.data.ayahs || []).map(x => norm([x.number, x.surah.number, x.numberInSurah, x.text]));
+      if (a.length) { try { localStorage.setItem(PC + p, JSON.stringify(a)); } catch (e) {} return a; }
+    } catch (e) {}
+    return null;
+  }
+  function mark() {
+    const bm = get(PK);
+    box.querySelectorAll('.mq-a').forEach(el => {
+      const i = +el.dataset.i;
+      el.classList.toggle('sel', i === cur); el.classList.toggle('play', i === pl);
+      el.classList.toggle('bm', !!bm && ayahs[i] && bm.g === ayahs[i][0]);
+    });
+    bar.hidden = cur < 0;
+    if (cur >= 0 && ayahs[cur]) $('mushafAyahLbl').textContent = 'سورة ' + sname(ayahs[cur][1]) + ' · آية ' + toArNum(ayahs[cur][2]);
+  }
+  function render() {
+    let h = '';
+    ayahs.forEach((a, i) => {
+      if (a[2] === 1) h += '<div class="mushaf-surah-banner">سورة ' + sname(a[1]) + '</div>' + (a[1] !== 1 && a[1] !== 9 ? '<div class="mq-basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : '');
+      h += '<span class="mq-a" data-i="' + i + '">' + applyTajweedHighlights(a[3]) + ' <span class="ayah-num">' + toArNum(a[2]) + '</span></span> ';
+    });
+    box.innerHTML = h; mark();
+  }
+  function stop() { playing = false; pl = -1; aud.pause(); if (MS) MS.playbackState = 'none'; playBtn.textContent = '▶ استماع'; mark(); }
+  async function go(p, o) {
+    o = o || {};
+    p = Math.min(MAXP, Math.max(1, Math.round(+p) || 1));
+    const my = ++tok;
+    if (!o.keepAudio) stop();
+    page = p; pin.value = p;
+    box.innerHTML = '<div class="hint-text">جاري تحميل الصفحة...</div>';
+    const a = await getPage(p);
+    if (my !== tok) return false;
+    if (!a) { box.innerHTML = '<div class="hint-text">تعذّر تحميل الصفحة. أول مرة تحتاج إنترنت، أو حمّل المصحف من الزر بالأعلى.</div>'; return false; }
+    ayahs = a; cur = -1; pl = -1; render();
+    sel.value = String(a[0][1]);
+    $('statsMushaf').innerHTML = '<span class="stat-pill">صفحة ' + toArNum(p) + ' من ' + toArNum(MAXP) + '</span>';
+    try { localStorage.setItem(LK, JSON.stringify({ p })); } catch (e) {}
+    if (o.g) { const i = a.findIndex(x => x[0] === o.g); if (i >= 0) { const el = box.querySelector('.mq-a[data-i="' + i + '"]'); el && el.scrollIntoView({ block: 'center' }); } }
+    else if (o.top) zone.scrollIntoView({ block: 'start' });
+    return true;
+  }
+  const pad = n => String(n).padStart(3, '0');
+  const srcs = a => { const r = REC.find(x => x[0] === rec.value) || REC[0], o = []; if (r[3]) o.push('https://everyayah.com/data/' + r[3] + '/' + pad(a[1]) + pad(a[2]) + '.mp3'); if (r[2]) [128, 64].forEach(b => o.push('https://cdn.islamic.network/quran/audio/' + b + '/' + r[2] + '/' + a[0] + '.mp3')); return o; };
+  const url = a => srcs(a)[br] || '';
+  const MS = 'mediaSession' in navigator ? navigator.mediaSession : null;
+  function meta(i) {
+    if (!MS || !window.MediaMetadata) return;
+    const a = ayahs[i], r = REC.find(x => x[0] === rec.value);
+    MS.metadata = new MediaMetadata({ title: 'سورة ' + sname(a[1]) + ' · آية ' + toArNum(a[2]), artist: r ? r[1] : '', album: 'تبيان · صفحة ' + toArNum(page), artwork: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
+    MS.playbackState = 'playing';
+  }
+  function playSurah(n) {
+    if (n < 1 || n > 114) return;
+    aud.pause();
+    go(START[n - 1], { keepAudio: true }).then(ok => { if (!ok) return stop(); const i = ayahs.findIndex(a => a[1] === n && a[2] === 1); playAt(i >= 0 ? i : 0); });
+  }
+  const curSurah = () => (ayahs[pl >= 0 ? pl : Math.max(cur, 0)] || [0, 1])[1];
+  if (MS) {
+    const sh = (n, f) => { try { MS.setActionHandler(n, f); } catch (e) {} };
+    sh('play', () => { if (playing) { aud.play().catch(() => {}); MS.playbackState = 'playing'; playBtn.textContent = '⏸ إيقاف'; } });
+    sh('pause', () => { aud.pause(); MS.playbackState = 'paused'; playBtn.textContent = '▶ استئناف'; });
+    sh('previoustrack', () => playSurah(curSurah() - 1));
+    sh('nexttrack', () => playSurah(curSurah() + 1));
+  }
+  function playAt(i) {
+    if (i < 0 || i >= ayahs.length) return;
+    playing = true; pl = i; cur = i; br = 0; left = +rep.value || 1;
+    aud.src = url(ayahs[i]); aud.defaultPlaybackRate = aud.playbackRate = +spd.value || 1;
+    aud.play().catch(() => {});
+    playBtn.textContent = '⏸ إيقاف'; mark(); meta(i);
+    const nx = ayahs[i + 1]; if (nx) { window._tbPre = new Audio(); window._tbPre.preload = 'auto'; window._tbPre.src = url(nx); }
+    const el = box.querySelector('.mq-a[data-i="' + i + '"]'); el && el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  aud.addEventListener('ended', async () => {
+    if (!playing) return;
+    if (--left > 0) { aud.currentTime = 0; aud.play().catch(() => {}); return; }
+    if (pl + 1 < ayahs.length) return playAt(pl + 1);
+    if (page < MAXP && await go(page + 1, { keepAudio: true })) playAt(0); else stop();
+  });
+  aud.addEventListener('error', () => {
+    if (!playing) return;
+    if (br < srcs(ayahs[pl]).length - 1) { br++; aud.src = url(ayahs[pl]); aud.play().catch(() => {}); }
+    else { stop(); showToast('تعذّر تشغيل الصوت. تأكد من الإنترنت أو جرّب قارئًا آخر'); }
+  });
+  box.addEventListener('click', e => {
+    const el = e.target.closest('.mq-a'); if (!el) return;
+    cur = +el.dataset.i; mark();
+  });
+  let tx = 0, ty = 0;
+  box.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 80 && Math.abs(dy) < 40) go(page + (dx > 0 ? 1 : -1), { top: true });
+  }, { passive: true });
+  $('mushafPrevPage').onclick = () => go(page - 1, { top: true });
+  $('mushafNextPage').onclick = () => go(page + 1, { top: true });
+  pin.onchange = () => go(pin.value);
+  sel.onchange = () => go(START[(+sel.value || 1) - 1]);
+  playBtn.onclick = () => { if (playing && aud.paused) { aud.play().catch(() => {}); playBtn.textContent = '⏸ إيقاف'; if (MS) MS.playbackState = 'playing'; } else if (playing) stop(); else playAt(cur >= 0 ? cur : 0); };
+  $('mushafAyahPlay').onclick = () => playAt(cur);
+  rec.onchange = () => { setSum(); try { localStorage.setItem('tbq_reciter', rec.value); } catch (e) {} if (playing) playAt(pl); };
+  spd.onchange = () => { aud.defaultPlaybackRate = aud.playbackRate = +spd.value || 1; };
+  $('mushafAyahMark').onclick = () => {
+    const a = ayahs[cur]; if (!a) return;
+    safeStorageSet(PK, JSON.stringify({ p: page, g: a[0], s: a[1], n: a[2] }));
+    mark(); showToast('تم حفظ علامة الوقوف: سورة ' + sname(a[1]) + ' آية ' + toArNum(a[2]));
+  };
+  $('mushafGoBookmark').onclick = () => {
+    const bm = get(PK);
+    if (bm && bm.p) return go(bm.p, { g: bm.g });
+    const old = get('tbs_none');
+    if (old && old.surahNum) return go(START[old.surahNum - 1]);
+    showToast('لا توجد علامة وقوف بعد. اضغط على آية ثم «وقفت هنا»');
+  };
+  $('mushafDownload').onclick = async () => {
+    let have = 0; for (let p = 1; p <= MAXP; p++) if (localStorage.getItem(PC + p)) have++;
+    if (have === MAXP) return showToast('المصحف محمّل بالكامل عندك');
+    showToast('جاري تحميل المصحف (مرة واحدة)...');
+    try {
+      const j = await (await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani')).json(), by = {};
+      j.data.surahs.forEach(s => s.ayahs.forEach(x => (by[x.page] = by[x.page] || []).push(norm([x.number, s.number, x.numberInSurah, x.text]))));
+      if (Object.keys(by).length < MAXP) throw 0;
+      for (const p in by) localStorage.setItem(PC + p, JSON.stringify(by[p]));
+      showToast('تم تحميل المصحف كاملًا للعمل بدون إنترنت');
+    } catch (e) { showToast('تعذّر التحميل. تأكد من الإنترنت أو من المساحة المتاحة'); }
+  };
+  const WK = 'tbs_wird_v1';
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const wd = () => Object.assign({ n: 2, p: 1, last: '', streak: 0 }, get(WK) || {});
+  const wsave = w => safeStorageSet(WK, JSON.stringify(w));
+  function wirdPaint() {
+    const w = wd(), t = iso(new Date()), y = iso(new Date(Date.now() - 864e5)), e = Math.min(MAXP, w.p + w.n - 1), done = w.last === t;
+    $('wirdN').value = String(w.n);
+    $('wirdTxt').textContent = (done ? '✓ أتممت ورد اليوم. ورد غدًا: ' : 'ورد اليوم: ') + 'صفحة ' + toArNum(w.p) + (e > w.p ? ' إلى ' + toArNum(e) : '') + (w.streak && (done || w.last === y) ? ' · متتالي: ' + toArNum(w.streak) + ' يوم' : '');
+    $('wirdSum').textContent = '📅 الورد اليومي · ' + (done ? 'تم ✓' : 'ص ' + toArNum(w.p));
+    $('wirdDone').disabled = done;
+  }
+  $('wirdN').onchange = () => { const w = wd(); w.n = +$('wirdN').value || 2; wsave(w); wirdPaint(); };
+  $('wirdSet').onclick = () => { const w = wd(); w.p = page; wsave(w); wirdPaint(); showToast('بداية الورد: صفحة ' + toArNum(page)); };
+  $('wirdGo').onclick = () => go(wd().p, { top: true });
+  $('wirdDone').onclick = () => {
+    const w = wd(), t = iso(new Date()), y = iso(new Date(Date.now() - 864e5)); if (w.last === t) return;
+    w.streak = (w.last === y ? w.streak : 0) + 1; w.last = t; w.p += w.n;
+    if (w.p > MAXP) { w.p -= MAXP; showToast('ما شاء الله، ختمت المصحف!'); } else showToast('تقبّل الله، تم ورد اليوم');
+    wsave(w); wirdPaint();
+  };
+  wirdPaint();
+  function initial() {
+    const bm = get(PK), last = (() => { try { return JSON.parse(localStorage.getItem(LK) || 'null'); } catch (e) { return null; } })();
+    const old = get('tbs_none');
+    go((last && last.p) || (bm && bm.p) || (old && old.surahNum && START[old.surahNum - 1]) || 1);
+  }
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { if (!started) { started = true; initial(); } } else if (started) stop();
+  })).observe(zone);
+})();
+
+document.addEventListener('click', e => {
+  const o = e.target.closest && e.target.closest('#stuMqOpen, #stuMqClose'); if (!o) return;
+  const ov = document.getElementById('stuMq'), open = o.id === 'stuMqOpen';
+  ov.hidden = !open; document.body.style.overflow = open ? 'hidden' : '';
+});
 (function boot(){
   const has=loadStudent(); document.title='ركن الطالب — تِبيان';
   const night=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches; if(night)document.body.classList.add('night-mode');
