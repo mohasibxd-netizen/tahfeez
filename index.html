@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v130
+  تِبيان (Tibyan) — الإصدار v131
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -112,7 +112,7 @@ html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — 
 #tbTour button.skip{background:transparent;color:var(--muted);padding:8px 10px}
 #tbTour button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* ===== حصن المسلم (v130) ===== */
+/* ===== حصن المسلم (v131) ===== */
 .hisn-quick{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
 .hisn-quick button{flex:1 1 150px;min-height:46px;font-weight:800}
 .hisn-search{width:100%;box-sizing:border-box;margin:10px 0 12px}
@@ -1155,6 +1155,19 @@ body.night-mode .water-jas{background:radial-gradient(circle,#3a2433 0 60%,trans
 .mushaf-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
 .mushaf-dot{width:10px;height:10px;border-radius:50%}
 .mushaf-page{background:var(--surface-2);border:1px solid var(--border-strong);border-radius:20px;padding:20px 16px;font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:24px;line-height:2.35;text-align:justify}
+.mq-a{cursor:pointer;border-radius:8px;padding:2px 0;-webkit-tap-highlight-color:transparent}
+.mq-a.sel{outline:2px dashed var(--primary);outline-offset:2px}
+.mq-a.play{background:var(--accent-soft)}
+.mq-a.bm::after{content:"🔖";font-size:.6em;margin-inline-start:2px}
+.mq-basm{text-align:center;margin:4px 0 10px}
+.mushaf-ayahbar{position:sticky;top:58px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding:8px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--primary)}
+.mushaf-ayahbar[hidden]{display:none}
+.mushaf-ayahbar b{flex:1 0 100%}
+.mushaf-ayahbar button{flex:1;padding:8px 12px;font-size:13px}
+.mushaf-toolbar.mq-row button{flex:1;padding:8px 6px}
+.mq-set{margin-bottom:12px}
+.mq-set summary{cursor:pointer;padding:9px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;font-weight:700}
+.mq-set .mushaf-toolbar{margin:8px 0 0}
 .mushaf-surah-banner{text-align:center;font-size:21px;font-weight:800;color:var(--primary);padding:8px 14px;margin-bottom:12px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--border)}
 .ayah-num{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;margin:0 4px;border-radius:50%;font-family:inherit;font-size:14px;font-weight:700;background:var(--gold-soft);color:var(--gold);border:1px solid rgba(224,184,104,.35);vertical-align:middle}
 .tj-ghunnah{color:#16a34a;font-weight:700}
@@ -2571,21 +2584,33 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
       <div class="stats" id="statsMushaf"></div>
     </div>
     <div class="mushaf-toolbar">
-      <select id="mushafSurah" aria-label="اختيار السورة"></select>
-      <input id="mushafSearch" class="search-box" type="search" placeholder="بحث باسم السورة أو رقمها...">
-      <button type="button" class="secondary" id="mushafPrevSurah">السابقة</button>
-      <button type="button" class="secondary" id="mushafNextSurah">التالية</button>
-      <button type="button" class="secondary" id="mushafSaveBookmark">🔖 حفظ الموضع</button>
-      <button type="button" class="secondary" id="mushafGoBookmark">الرجوع للمحفوظ</button>
+      <select id="mushafSurah" aria-label="السورة"></select>
+      <input id="mushafPageIn" type="number" min="1" max="604" inputmode="numeric" placeholder="الصفحة" aria-label="رقم الصفحة" style="flex:0 0 80px;min-width:70px">
     </div>
+    <div class="mushaf-toolbar mq-row">
+      <button type="button" class="secondary" id="mushafPrevPage">▶ السابقة</button>
+      <button type="button" class="secondary" id="mushafNextPage">التالية ◀</button>
+      <button type="button" id="mushafPlay">▶ استماع</button>
+    </div>
+    <details class="mq-set"><summary id="mushafRecSum">⚙ القارئ والتكرار والسرعة</summary>
+      <div class="mushaf-toolbar">
+        <select id="mushafReciter" aria-label="القارئ"></select>
+        <select id="mushafRepeat" aria-label="تكرار الآية" style="flex:1 1 120px"><option value="1">بدون تكرار</option><option value="3">تكرار ٣ مرات</option><option value="5">تكرار ٥ مرات</option><option value="10">تكرار ١٠ مرات</option></select>
+        <select id="mushafSpeed" aria-label="السرعة" style="flex:1 1 100px"><option value="0.75">بطيء</option><option value="1" selected>عادي</option><option value="1.25">أسرع</option></select>
+      </div>
+    </details>
+    <div class="mushaf-toolbar mq-row">
+      <button type="button" class="secondary" id="mushafGoBookmark">🔖 كمّل من حيث وقفت</button>
+      <button type="button" class="secondary" id="mushafDownload">⬇ تحميل أوفلاين</button>
+    </div>
+    <div id="mushafAyahBar" class="mushaf-ayahbar" hidden><b id="mushafAyahLbl"></b><button type="button" id="mushafAyahPlay">▶ شغّل من هنا</button><button type="button" class="secondary" id="mushafAyahMark">🔖 وقفت هنا</button></div>
     <div class="mushaf-legend" aria-label="دليل ألوان التجويد">
       <span class="mushaf-chip"><i class="mushaf-dot" style="background:#16a34a"></i>غنّة</span>
       <span class="mushaf-chip"><i class="mushaf-dot" style="background:#d97706"></i>مدّ</span>
       <span class="mushaf-chip"><i class="mushaf-dot" style="background:#2563eb"></i>قلقلة</span>
       <span class="mushaf-chip"><i class="mushaf-dot" style="background:#9333ea"></i>إخفاء / إظهار</span>
     </div>
-    <div id="mushafSurahTitle" class="mushaf-surah-banner"></div>
-    <div id="mushafContent" class="mushaf-page" dir="rtl"></div>
+        <div id="mushafContent" class="mushaf-page" dir="rtl"></div>
   </section>
 
 </main>
@@ -7278,7 +7303,7 @@ function toArNum(val) {
   return String(val).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 }
 
-/* v130: استلام ملخص الطالب بضغطة واحدة، مع منع التكرار وسقف يومي. */
+/* v131: استلام ملخص الطالب بضغطة واحدة، مع منع التكرار وسقف يومي. */
 /* v129: ركن الطالب يعمل بدون إنترنت ويُثبَّت كتطبيق، رقم واتساب المعلم داخل الرابط، والواجب داخل رسالة التذكير. */
 /* v128: ركن الطالب (student.html): واجب وموعد تسميع ورابط واتساب، وألعاب للطالب. */
 /* v127: تحويل الرقم المحلي للصيغة الدولية، والتحقق من رقم واتساب، وتنبيه عند فشل الحفظ، والتنبيهات فوق النوافذ. */
@@ -7734,75 +7759,147 @@ async function renderMushafSurah(surahNum) {
   }).join('');
 }
 
-(function initMushafSection() {
-  const sel = document.getElementById('mushafSurah');
-  const searchInp = document.getElementById('mushafSearch');
-  if (!sel) return;
-
-  function populateSurahOptions(filterText = '') {
-    const q = String(filterText || '').trim();
-    const list = ALL_114_SURAHS.filter(([num, name]) => !q || name.includes(q) || String(num) === q || toArNum(num) === q);
-    sel.innerHTML = (list.length ? list : ALL_114_SURAHS).map(([num, name]) => {
-      return '<option value="' + num + '">' + toArNum(num) + '. سورة ' + name + '</option>';
-    }).join('');
+(function initMushafPages() {
+  const zone = document.getElementById('mushafZone'), box = document.getElementById('mushafContent');
+  if (!zone || !box) return;
+  const $ = id => document.getElementById(id);
+  const PK = 'quran_platform_mushaf_pos_v2', LK = 'tbq_last_v2', PC = 'tbq_page_v1_', MAXP = 604;
+  const START = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,603,603,603,604,604,604,604];
+  const REC = [['ar.alafasy','مشاري العفاسي'],['ar.husary','الحصري'],['ar.husarymujawwad','الحصري (مجوّد)'],['ar.minshawi','المنشاوي'],['ar.abdulbasitmurattal','عبد الباسط'],['ar.hudhaify','الحذيفي'],['ar.mahermuaiqly','ماهر المعيقلي']];
+  const sel = $('mushafSurah'), pin = $('mushafPageIn'), rec = $('mushafReciter'), rep = $('mushafRepeat'), spd = $('mushafSpeed'), playBtn = $('mushafPlay'), bar = $('mushafAyahBar');
+  const get = k => { try { return JSON.parse(safeStorageGet(k) || 'null'); } catch (e) { return null; } };
+  const sname = n => (ALL_114_SURAHS.find(x => x[0] === n) || [0, ''])[1];
+  sel.innerHTML = ALL_114_SURAHS.map(([n, nm]) => '<option value="' + n + '">' + toArNum(n) + '. سورة ' + nm + '</option>').join('');
+  rec.innerHTML = REC.map(r => '<option value="' + r[0] + '">' + r[1] + '</option>').join('');
+  try { const r = localStorage.getItem('tbq_reciter'); if (r && REC.some(x => x[0] === r)) rec.value = r; } catch (e) {}
+  const setSum = () => { const r = REC.find(x => x[0] === rec.value); $('mushafRecSum').textContent = '⚙ ' + (r ? r[1] : '') + ' · التكرار والسرعة'; };
+  setSum();
+  let page = 1, ayahs = [], cur = -1, pl = -1, left = 1, tok = 0, br = 0, started = false, playing = false;
+  const aud = new Audio(); aud.preload = 'auto';
+  const DIA = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  function norm(a) {
+    if (a[2] === 1 && a[1] !== 1 && a[1] !== 9) {
+      const w = a[3].split(' ');
+      if (w.length > 4 && w[0].replace(DIA, '').replace(/ٱ/g, 'ا') === 'بسم') a[3] = w.slice(4).join(' ');
+    }
+    return a;
   }
-
-  populateSurahOptions();
-  let curSurah = 1;
-  try {
-    const bm = JSON.parse(safeStorageGet(MUSHAF_BOOKMARK_KEY) || 'null');
-    if (bm && typeof bm.surahNum === 'number' && ALL_114_SURAHS.some(x => x[0] === bm.surahNum)) {
-      curSurah = bm.surahNum;
-    }
-  } catch (e) {}
-
-  renderMushafSurah(curSurah);
-
-  searchInp?.addEventListener('input', () => {
-    populateSurahOptions(searchInp.value);
-    const firstVal = Number(sel.value);
-    if (firstVal) {
-      curSurah = firstVal;
-      renderMushafSurah(curSurah);
-    }
-  });
-
-  sel.addEventListener('change', () => {
-    curSurah = Number(sel.value) || 1;
-    renderMushafSurah(curSurah);
-  });
-
-  document.getElementById('mushafPrevSurah')?.addEventListener('click', () => {
-    const idx = ALL_114_SURAHS.findIndex(x => x[0] === curSurah);
-    const nextIdx = (idx - 1 + ALL_114_SURAHS.length) % ALL_114_SURAHS.length;
-    curSurah = ALL_114_SURAHS[nextIdx][0];
-    renderMushafSurah(curSurah);
-  });
-
-  document.getElementById('mushafNextSurah')?.addEventListener('click', () => {
-    const idx = ALL_114_SURAHS.findIndex(x => x[0] === curSurah);
-    const nextIdx = (idx + 1) % ALL_114_SURAHS.length;
-    curSurah = ALL_114_SURAHS[nextIdx][0];
-    renderMushafSurah(curSurah);
-  });
-
-  document.getElementById('mushafSaveBookmark')?.addEventListener('click', () => {
-    safeStorageSet(MUSHAF_BOOKMARK_KEY, JSON.stringify({ surahNum: curSurah }));
-    showToast('تم حفظ موضع القراءة');
-  });
-
-  document.getElementById('mushafGoBookmark')?.addEventListener('click', () => {
+  async function getPage(p) {
+    try { const c = JSON.parse(localStorage.getItem(PC + p) || 'null'); if (Array.isArray(c) && c.length) return c; } catch (e) {}
     try {
-      const bm = JSON.parse(safeStorageGet(MUSHAF_BOOKMARK_KEY) || 'null');
-      if (bm && typeof bm.surahNum === 'number') {
-        curSurah = bm.surahNum;
-        renderMushafSurah(curSurah);
-        showToast('تم الانتقال للموضع المحفوظ');
-      } else {
-        showToast('لا يوجد موضع محفوظ بعد');
-      }
+      const j = await (await fetch('https://api.alquran.cloud/v1/page/' + p + '/quran-uthmani')).json();
+      const a = (j.data.ayahs || []).map(x => norm([x.number, x.surah.number, x.numberInSurah, x.text]));
+      if (a.length) { try { localStorage.setItem(PC + p, JSON.stringify(a)); } catch (e) {} return a; }
     } catch (e) {}
+    return null;
+  }
+  function mark() {
+    const bm = get(PK);
+    box.querySelectorAll('.mq-a').forEach(el => {
+      const i = +el.dataset.i;
+      el.classList.toggle('sel', i === cur); el.classList.toggle('play', i === pl);
+      el.classList.toggle('bm', !!bm && ayahs[i] && bm.g === ayahs[i][0]);
+    });
+    bar.hidden = cur < 0;
+    if (cur >= 0 && ayahs[cur]) $('mushafAyahLbl').textContent = 'سورة ' + sname(ayahs[cur][1]) + ' · آية ' + toArNum(ayahs[cur][2]);
+  }
+  function render() {
+    let h = '';
+    ayahs.forEach((a, i) => {
+      if (a[2] === 1) h += '<div class="mushaf-surah-banner">سورة ' + sname(a[1]) + '</div>' + (a[1] !== 1 && a[1] !== 9 ? '<div class="mq-basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : '');
+      h += '<span class="mq-a" data-i="' + i + '">' + applyTajweedHighlights(a[3]) + ' <span class="ayah-num">' + toArNum(a[2]) + '</span></span> ';
+    });
+    box.innerHTML = h; mark();
+  }
+  function stop() { playing = false; pl = -1; aud.pause(); playBtn.textContent = '▶ استماع'; mark(); }
+  async function go(p, o) {
+    o = o || {};
+    p = Math.min(MAXP, Math.max(1, Math.round(+p) || 1));
+    const my = ++tok;
+    if (!o.keepAudio) stop();
+    page = p; pin.value = p;
+    box.innerHTML = '<div class="hint-text">جاري تحميل الصفحة...</div>';
+    const a = await getPage(p);
+    if (my !== tok) return false;
+    if (!a) { box.innerHTML = '<div class="hint-text">تعذّر تحميل الصفحة. أول مرة تحتاج إنترنت، أو حمّل المصحف من الزر بالأعلى.</div>'; return false; }
+    ayahs = a; cur = -1; pl = -1; render();
+    sel.value = String(a[0][1]);
+    $('statsMushaf').innerHTML = '<span class="stat-pill">صفحة ' + toArNum(p) + ' من ' + toArNum(MAXP) + '</span>';
+    try { localStorage.setItem(LK, JSON.stringify({ p })); } catch (e) {}
+    if (o.g) { const i = a.findIndex(x => x[0] === o.g); if (i >= 0) { const el = box.querySelector('.mq-a[data-i="' + i + '"]'); el && el.scrollIntoView({ block: 'center' }); } }
+    else if (o.top) zone.scrollIntoView({ block: 'start' });
+    return true;
+  }
+  const url = a => 'https://cdn.islamic.network/quran/audio/' + [128, 64, 192][br] + '/' + rec.value + '/' + a[0] + '.mp3';
+  function playAt(i) {
+    if (i < 0 || i >= ayahs.length) return;
+    playing = true; pl = i; cur = i; br = 0; left = +rep.value || 1;
+    aud.src = url(ayahs[i]); aud.defaultPlaybackRate = aud.playbackRate = +spd.value || 1;
+    aud.play().catch(() => {});
+    playBtn.textContent = '⏸ إيقاف'; mark();
+    const el = box.querySelector('.mq-a[data-i="' + i + '"]'); el && el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  aud.addEventListener('ended', async () => {
+    if (!playing) return;
+    if (--left > 0) { aud.currentTime = 0; aud.play().catch(() => {}); return; }
+    if (pl + 1 < ayahs.length) return playAt(pl + 1);
+    if (page < MAXP && await go(page + 1, { keepAudio: true })) playAt(0); else stop();
   });
+  aud.addEventListener('error', () => {
+    if (!playing) return;
+    if (br < 2) { br++; aud.src = url(ayahs[pl]); aud.play().catch(() => {}); }
+    else { stop(); showToast('تعذّر تشغيل الصوت. تأكد من الإنترنت أو جرّب قارئًا آخر'); }
+  });
+  box.addEventListener('click', e => {
+    const el = e.target.closest('.mq-a'); if (!el) return;
+    cur = +el.dataset.i; mark();
+  });
+  let tx = 0, ty = 0;
+  box.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 80 && Math.abs(dy) < 40) go(page + (dx > 0 ? 1 : -1), { top: true });
+  }, { passive: true });
+  $('mushafPrevPage').onclick = () => go(page - 1, { top: true });
+  $('mushafNextPage').onclick = () => go(page + 1, { top: true });
+  pin.onchange = () => go(pin.value);
+  sel.onchange = () => go(START[(+sel.value || 1) - 1]);
+  playBtn.onclick = () => playing ? stop() : playAt(cur >= 0 ? cur : 0);
+  $('mushafAyahPlay').onclick = () => playAt(cur);
+  rec.onchange = () => { setSum(); try { localStorage.setItem('tbq_reciter', rec.value); } catch (e) {} if (playing) playAt(pl); };
+  spd.onchange = () => { aud.defaultPlaybackRate = aud.playbackRate = +spd.value || 1; };
+  $('mushafAyahMark').onclick = () => {
+    const a = ayahs[cur]; if (!a) return;
+    safeStorageSet(PK, JSON.stringify({ p: page, g: a[0], s: a[1], n: a[2] }));
+    mark(); showToast('تم حفظ علامة الوقوف: سورة ' + sname(a[1]) + ' آية ' + toArNum(a[2]));
+  };
+  $('mushafGoBookmark').onclick = () => {
+    const bm = get(PK);
+    if (bm && bm.p) return go(bm.p, { g: bm.g });
+    const old = get('quran_platform_mushaf_bm_v1');
+    if (old && old.surahNum) return go(START[old.surahNum - 1]);
+    showToast('لا توجد علامة وقوف بعد. اضغط على آية ثم «وقفت هنا»');
+  };
+  $('mushafDownload').onclick = async () => {
+    let have = 0; for (let p = 1; p <= MAXP; p++) if (localStorage.getItem(PC + p)) have++;
+    if (have === MAXP) return showToast('المصحف محمّل بالكامل عندك');
+    showToast('جاري تحميل المصحف (مرة واحدة)...');
+    try {
+      const j = await (await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani')).json(), by = {};
+      j.data.surahs.forEach(s => s.ayahs.forEach(x => (by[x.page] = by[x.page] || []).push(norm([x.number, s.number, x.numberInSurah, x.text]))));
+      if (Object.keys(by).length < MAXP) throw 0;
+      for (const p in by) localStorage.setItem(PC + p, JSON.stringify(by[p]));
+      showToast('تم تحميل المصحف كاملًا للعمل بدون إنترنت');
+    } catch (e) { showToast('تعذّر التحميل. تأكد من الإنترنت أو من المساحة المتاحة'); }
+  };
+  function initial() {
+    const bm = get(PK), last = (() => { try { return JSON.parse(localStorage.getItem(LK) || 'null'); } catch (e) { return null; } })();
+    const old = get('quran_platform_mushaf_bm_v1');
+    go((last && last.p) || (bm && bm.p) || (old && old.surahNum && START[old.surahNum - 1]) || 1);
+  }
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { if (!started) { started = true; initial(); } } else if (started) stop();
+  })).observe(zone);
 })();
 
 // ===== مواقيت الصلاة (حساب فلكي محلي) =====
@@ -9363,7 +9460,7 @@ function pxDialog(title, bodyHTML, onOk, okLabel) {
   return ov;
 }
 
-/* v130: استلام ملخص الطالب بضغطة واحدة: النقاط تُضاف من رابط الملخص بعد موافقة المعلم، مع منع التكرار وسقف يومي. */
+/* v131: استلام ملخص الطالب بضغطة واحدة: النقاط تُضاف من رابط الملخص بعد موافقة المعلم، مع منع التكرار وسقف يومي. */
 const TB_CLAIMS_KEY = 'quran_platform_claims_v1';
 const TB_CLAIM_PER_GAME_DAY = 3;   // أقصى عدد فوز يُحتسب للعبة الواحدة في اليوم
 const TB_CLAIM_DAY_PTS = 15;       // أقصى نقاط ألعاب للطالب في اليوم
