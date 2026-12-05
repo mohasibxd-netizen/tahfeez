@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  تِبيان (Tibyan) — الإصدار v136
+  تِبيان (Tibyan) — الإصدار v146
   © 2026 Moamen Hasib — جميع الحقوق محفوظة / All Rights Reserved.
   Contact / WhatsApp: +20 101 568 9125
   هذا البرنامج ملكية خاصة. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه أو إزالة
@@ -112,7 +112,7 @@ html:not([data-tbok]) main::after{content:"© 2026 \2068 Moamen Hasib \2069 — 
 #tbTour button.skip{background:transparent;color:var(--muted);padding:8px 10px}
 #tbTour button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* ===== حصن المسلم (v136) ===== */
+/* ===== حصن المسلم (v146) ===== */
 .hisn-quick{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
 .hisn-quick button{flex:1 1 150px;min-height:46px;font-weight:800}
 .hisn-search{width:100%;box-sizing:border-box;margin:10px 0 12px}
@@ -1143,7 +1143,7 @@ body.night-mode .water-streak{background:#3a2433;color:#ffb3cd}
 .jas-svg{display:block;width:100%;height:100%;overflow:visible}
 .water-jas{width:130px;height:135px;flex:none;background:radial-gradient(circle,#FFE3EE 0 60%,transparent 61%)}
 body.night-mode .water-jas{background:radial-gradient(circle,#3a2433 0 60%,transparent 61%)}
-.jas-ico{display:inline-block;width:24px;height:24px;vertical-align:middle}
+body.night-mode .jas-ico{display:inline-block;width:24px;height:24px;vertical-align:middle}
 #btnOpenWaterModal .jas-ico{width:22px;height:22px}
 .water-modal-actions{display:flex;gap:8px;margin-top:14px}
 .water-modal-actions button{flex:1}
@@ -1935,6 +1935,66 @@ body[data-th="luxury"] .bn-quick{color:#1a1405}
 body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 body[data-th="games"] .bottom-nav{border-width:2px}
 body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{border-color:rgba(228,194,106,.35)}
+/* ثيم ياسمين: زهرة الياسمين واضحة كهوية للتصميم (الشريط العلوي + الخلفية + ركن البطاقات + معاينة الثيم) */
+body[data-th="jasmine"] .app-header,body[data-th="jasmine"].night-mode .app-header{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22112%22 height=%2256%22 viewBox=%220 0 112 56%22%3E%3Cg transform=%22translate(4 6) scale(.78)%22%3E%3Cg opacity=%220.62%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(78 14) scale(.4)%22%3E%3Cg opacity=%220.45%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,var(--hdr1) 0%,var(--hdr2) 100%);background-size:112px 56px,auto}
+body[data-th="jasmine"].night-mode .app-header{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22112%22 height=%2256%22 viewBox=%220 0 112 56%22%3E%3Cg transform=%22translate(4 6) scale(.78)%22%3E%3Cg opacity=%220.4%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(78 14) scale(.4)%22%3E%3Cg opacity=%220.28%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,var(--hdr1) 0%,var(--hdr2) 100%)}
+body[data-th="jasmine"]{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Cg transform=%22translate(6 6) scale(.95)%22%3E%3Cg opacity=%220.9%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%237fb59a%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(62 56) scale(.62)%22%3E%3Cg opacity=%220.75%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%237fb59a%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at top right,var(--ring-soft),transparent 40%);background-size:120px 120px,auto}
+body[data-th="jasmine"].night-mode{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Cg transform=%22translate(6 6) scale(.95)%22%3E%3Cg opacity=%220.07%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(62 56) scale(.62)%22%3E%3Cg opacity=%220.05%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at top right,var(--ring-soft),transparent 40%)}
+body[data-th="jasmine"] .panel{border-color:var(--border-strong);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2284%22 height=%2284%22 viewBox=%220 0 48 48%22%3E%3Cg opacity=%221%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%237fb59a%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left -16px bottom -16px;background-size:84px 84px}
+body[data-th="jasmine"].night-mode .panel{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2284%22 height=%2284%22 viewBox=%220 0 48 48%22%3E%3Cg opacity=%220.12%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/svg%3E")}
+.th-chip[data-pal="th:jasmine"] .th-sw{background:#1f5a44 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 48 48%22%3E%3Cg opacity=%221%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/svg%3E") center/74% no-repeat !important}
+.th-chip[data-pal="th:jasmine"] .th-sw i{display:none}
+/* شريط التنقل السفلي بثيم ياسمين: زر + زهرة، تبويب نشط يتفتح، وزهرتان في الركنين */
+body[data-th="jasmine"] .bn-quick{position:relative;overflow:visible;box-shadow:0 0 0 3px #fff,0 0 0 4.5px #f2c14e,0 4px 12px rgba(20,60,40,.28);margin-inline:14px}
+body[data-th="jasmine"] .bn-quick::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%234f9a74%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(20,60,40,.25));pointer-events:none}
+body[data-th="jasmine"].night-mode .bn-quick{box-shadow:0 0 0 3px #123828,0 0 0 4.5px #f2c14e,0 4px 12px rgba(0,0,0,.4)}
+body[data-th="jasmine"].night-mode .bn-quick::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23f3fbf6%22 stroke=%22%237fd0a4%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3C/svg%3E")}
+body[data-th="jasmine"] .bn-item.active svg{background:transparent;position:relative;z-index:1}
+body[data-th="jasmine"].night-mode .bn-item.active svg{color:#14402f}
+body[data-th="jasmine"] .bn-item.active::before{content:"";position:absolute;z-index:0;top:-1px;left:calc(50% - 22px);width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23fffdf3%22 stroke=%22%238fc4a8%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:jasBloom .55s cubic-bezier(.2,.9,.3,1.3) both;pointer-events:none}
+body[data-th="jasmine"].night-mode .bn-item.active::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23e9f6ee%22 stroke=%22%237fd0a4%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3C/svg%3E")}
+@keyframes jasBloom{from{transform:scale(.2) rotate(-90deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+body[data-th="jasmine"] .bottom-nav::before,body[data-th="jasmine"] .bottom-nav::after{content:"";position:absolute;top:-15px;width:38px;height:38px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%234f9a74%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(20,60,40,.25))}
+body[data-th="jasmine"] .bottom-nav::before{left:-11px;transform:rotate(12deg)}
+body[data-th="jasmine"] .bottom-nav::after{right:-11px;transform:rotate(-12deg)}
+body[data-th="jasmine"].night-mode .bottom-nav::before,body[data-th="jasmine"].night-mode .bottom-nav::after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23f3fbf6%22 stroke=%22%237fd0a4%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.6%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){body[data-th="jasmine"] .bn-item.active::before{animation:none}}
+/* ===== ياسمين في التطبيق كله — «كثافة الياسمين»: خفيف / متوسط (الافتراضي) / كامل ===== */
+.jd-row{display:none;margin:12px 4px 4px;padding-top:10px;border-top:1px dashed var(--border-strong)}
+body[data-th="jasmine"] .jd-row{display:block}
+.jd-row>span{display:block;font-weight:800;font-size:13px;color:var(--primary);margin-bottom:6px}
+.jd-btns{display:flex;gap:6px}
+.jd-btns button{flex:1 1 0;padding:8px 4px;font-size:12.5px}
+.jd-btns button[aria-checked="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.jd-hint{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.6}
+/* متوسط: عناوين البطاقات + الحالات الفارغة + الفواصل */
+body[data-th="jasmine"]:not([data-jd="light"]) .panel-top h2::before{width:21px;height:21px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%233f9a74%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E") center/contain no-repeat}
+body[data-th="jasmine"]:not([data-jd="light"]).night-mode .panel-top h2::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23e9f6ee%22 stroke=%22%237fd0a4%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E")}
+body[data-th="jasmine"]:not([data-jd="light"]) .panel-top{border-bottom:0;position:relative;padding-bottom:22px}
+body[data-th="jasmine"]:not([data-jd="light"]) .panel-top::after{content:"";position:absolute;inset-inline:0;bottom:0;height:16px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--border-strong)) left center/calc(50% - 14px) 1px no-repeat,linear-gradient(270deg,transparent,var(--border-strong)) right center/calc(50% - 14px) 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%233f9a74%22 stroke-width=%222.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E") center/15px 15px no-repeat}
+body[data-th="jasmine"]:not([data-jd="light"]).night-mode .panel-top::after{background-image:linear-gradient(90deg,transparent,var(--border-strong)),linear-gradient(270deg,transparent,var(--border-strong)),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23e9f6ee%22 stroke=%22%237fd0a4%22 stroke-width=%222.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E")}
+body[data-th="jasmine"]:not([data-jd="light"]) .tibyan-empty-state svg.tibyan-empty-icon{display:none !important}
+body[data-th="jasmine"]:not([data-jd="light"]) .tibyan-empty-state::before{content:"";display:block;width:58px;height:58px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 60%22%3E%3Cpath d=%22M30 56 C30 44 30 36 30 30%22 stroke=%22%235aa07a%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%2219%22 cy=%2248%22 rx=%229%22 ry=%224.2%22 fill=%22%239bd3b1%22 transform=%22rotate(-28 19 48)%22/%3E%3Cellipse cx=%2241%22 cy=%2246%22 rx=%229%22 ry=%224.2%22 fill=%22%239bd3b1%22 transform=%22rotate(28 41 46)%22/%3E%3Cpath d=%22M30 33 C20 28 20 12 30 3 C40 12 40 28 30 33Z%22 fill=%22%23ffffff%22 stroke=%22%233f9a74%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M30 33 C27 24 28 14 30 8%22 stroke=%22%233f9a74%22 stroke-width=%221.2%22 fill=%22none%22 opacity=%22.6%22/%3E%3C/svg%3E") center/contain no-repeat}
+body[data-th="jasmine"]:not([data-jd="light"]).night-mode .tibyan-empty-state::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 60%22%3E%3Cpath d=%22M30 56 C30 44 30 36 30 30%22 stroke=%22%237fd0a4%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%2219%22 cy=%2248%22 rx=%229%22 ry=%224.2%22 fill=%22%234f9a78%22 transform=%22rotate(-28 19 48)%22/%3E%3Cellipse cx=%2241%22 cy=%2246%22 rx=%229%22 ry=%224.2%22 fill=%22%234f9a78%22 transform=%22rotate(28 41 46)%22/%3E%3Cpath d=%22M30 33 C20 28 20 12 30 3 C40 12 40 28 30 33Z%22 fill=%22%23e9f6ee%22 stroke=%22%237fd0a4%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M30 33 C27 24 28 14 30 8%22 stroke=%22%237fd0a4%22 stroke-width=%221.2%22 fill=%22none%22 opacity=%22.6%22/%3E%3C/svg%3E")}
+/* كامل: شاشة القفل + عناوين النوافذ + لحظة الإنجاز */
+body[data-th="jasmine"][data-jd="full"] .pin-lock h2::before{content:"";display:block;width:84px;height:84px;margin:0 auto 10px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+body[data-th="jasmine"][data-jd="full"] .modal-card h3::before{content:"";display:inline-block;width:18px;height:18px;margin-inline-end:7px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%233f9a74%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E") center/contain no-repeat}
+body[data-th="jasmine"][data-jd="full"].night-mode .modal-card h3::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23e9f6ee%22 stroke=%22%237fd0a4%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E")}
+.jas-bloom{position:fixed;left:50%;top:42%;z-index:100001;width:150px;height:150px;margin:-75px 0 0 -75px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%232f7a5c%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 6px 14px rgba(20,60,40,.35));animation:jasBloomPop 1.9s ease both}
+body.night-mode .jas-bloom{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2 -2 52 52%22%3E%3Cg fill=%22%23f3fbf6%22 stroke=%22%237fd0a4%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C14 17 14 5 24 0C34 5 34 17 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%224.8%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/svg%3E")}
+@keyframes jasBloomPop{0%{transform:scale(.1) rotate(-120deg);opacity:0}30%{transform:scale(1.08) rotate(8deg);opacity:1}45%{transform:scale(1) rotate(0)}80%{opacity:1}100%{transform:scale(1.15) rotate(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.jas-bloom{animation:jasFade 1.6s ease both}@keyframes jasFade{0%,100%{opacity:0}20%,70%{opacity:1}}}
+
+
+/* الياسمين في الهيدر: شعار زهرة ياسمين + غصن ياسمين متدلّي أسفل الشريط */
+body[data-th="jasmine"] .brand-mark{background:none;border:0;width:46px;height:46px}
+body[data-th="jasmine"] .brand-mark svg{display:none}
+body[data-th="jasmine"] .brand-mark::before{content:"";width:100%;height:100%;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22 viewBox=%220 0 48 48%22%3E%3Cg opacity=%221%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%2314402f%22 stroke-width=%221.5%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%225%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 3px rgba(5,30,20,.5))}
+body[data-th="jasmine"] .app-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%2226%22 viewBox=%220 0 150 26%22%3E%3Cpath d=%22M0 4 C25 12 45 0 75 6 S125 12 150 4%22 fill=%22none%22 stroke=%22%232f7a5c%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%2218%22 cy=%2212%22 rx=%224.5%22 ry=%222.2%22 fill=%22%235aa07a%22 transform=%22rotate(35 18 12)%22/%3E%3Cellipse cx=%2252%22 cy=%226%22 rx=%224.5%22 ry=%222.2%22 fill=%22%235aa07a%22 transform=%22rotate(-30 52 6)%22/%3E%3Cellipse cx=%22100%22 cy=%2213%22 rx=%224.5%22 ry=%222.2%22 fill=%22%235aa07a%22 transform=%22rotate(30 100 13)%22/%3E%3Cellipse cx=%22128%22 cy=%228%22 rx=%224.5%22 ry=%222.2%22 fill=%22%235aa07a%22 transform=%22rotate(-25 128 8)%22/%3E%3Cg transform=%22translate(22 7) scale(.34)%22%3E%3Cg opacity=%221%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%232f7a5c%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%225%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(67 4) scale(.34)%22%3E%3Cg opacity=%221%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%232f7a5c%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%225%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(107 9) scale(.34)%22%3E%3Cg opacity=%221%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%232f7a5c%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%225%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat-x top left/150px 26px}
+body[data-th="jasmine"].night-mode .app-header::after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%2226%22 viewBox=%220 0 150 26%22%3E%3Cpath d=%22M0 4 C25 12 45 0 75 6 S125 12 150 4%22 fill=%22none%22 stroke=%22%237fd0a4%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%2218%22 cy=%2212%22 rx=%224.5%22 ry=%222.2%22 fill=%22%234f9a78%22 transform=%22rotate(35 18 12)%22/%3E%3Cellipse cx=%2252%22 cy=%226%22 rx=%224.5%22 ry=%222.2%22 fill=%22%234f9a78%22 transform=%22rotate(-30 52 6)%22/%3E%3Cellipse cx=%22100%22 cy=%2213%22 rx=%224.5%22 ry=%222.2%22 fill=%22%234f9a78%22 transform=%22rotate(30 100 13)%22/%3E%3Cellipse cx=%22128%22 cy=%228%22 rx=%224.5%22 ry=%222.2%22 fill=%22%234f9a78%22 transform=%22rotate(-25 128 8)%22/%3E%3Cg transform=%22translate(22 7) scale(.34)%22%3E%3Cg opacity=%220.95%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%239fd8b8%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%225%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(67 4) scale(.34)%22%3E%3Cg opacity=%220.95%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%239fd8b8%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%225%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(107 9) scale(.34)%22%3E%3Cg opacity=%220.95%22%3E%3Cg fill=%22%23ffffff%22 stroke=%22%239fd8b8%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(0 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(60 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(120 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(180 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(240 24 24)%22/%3E%3Cpath d=%22M24 24C15 18 15 7 24 2C33 7 33 18 24 24Z%22 transform=%22rotate(300 24 24)%22/%3E%3C/g%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%225%22 fill=%22%23f2c14e%22 stroke=%22%23d9a82f%22 stroke-width=%221%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+
+body[data-th="jasmine"] .app-header .brand-text,body[data-th="jasmine"] .app-header .brand-text *{text-shadow:0 1px 4px rgba(10,40,28,.55)}
+
 @media print{.qa-menu,.qa-back{display:none !important}}
 </style>
 </head>
@@ -1984,6 +2044,15 @@ body[data-th="luxury"] .bottom-nav,body[data-th="emeraldnight"] .bottom-nav{bord
         </div>
         <div data-pane="themes">
           <div class="th-row" id="thRow" role="radiogroup" aria-label="تصاميم التطبيق"></div>
+          <div class="jd-row" id="jdRow">
+            <span>🌼 كثافة الياسمين</span>
+            <div class="jd-btns" role="radiogroup" aria-label="كثافة الياسمين">
+              <button type="button" class="secondary" data-jd="light" role="radio">خفيف</button>
+              <button type="button" class="secondary" data-jd="medium" role="radio">متوسط</button>
+              <button type="button" class="secondary" data-jd="full" role="radio">كامل</button>
+            </div>
+            <small class="jd-hint" id="jdHint"></small>
+          </div>
           <details class="pal-more">
             <summary>ألوان بسيطة ولون مخصص</summary>
             <div class="pal-row" id="palRow" role="radiogroup" aria-label="ثيمات الألوان"></div>
@@ -3084,6 +3153,7 @@ function refreshStudentsDatalist() {
   const dl = document.getElementById('studentsList');
   if (!dl) return;
   const names = new Set();
+  const hiddenDl = new Set(readHiddenRosterNames());
   readRows('appt').forEach(r => {
     const n = normalizeStudentName(r[0]);
     if (n) names.add(n);
@@ -3100,12 +3170,13 @@ function refreshStudentsDatalist() {
     const n = normalizeStudentName(x.name);
     if (n) names.add(n);
   });
-  dl.innerHTML = [...names].map(n => `<option value="${escapeHTML(n)}"></option>`).join('');
+  dl.innerHTML = [...names].filter(n => !hiddenDl.has(studentKey(n))).map(n => `<option value="${escapeHTML(n)}"></option>`).join('');
 }
 
 function pullStudentsFromAppt() {
+  const hiddenPull = new Set(readHiddenRosterNames());
   const apptNames = [...new Set(
-    readRows('appt').map(r => normalizeStudentName(r[0])).filter(Boolean)
+    readRows('appt').map(r => normalizeStudentName(r[0])).filter(n => n && !hiddenPull.has(studentKey(n)))
   )];
   if (!apptNames.length) {
     showToast('سجّل اسم طالب في المواعيد أولًا');
@@ -4746,9 +4817,20 @@ function restoreStudentFromBackup(b) {
     roster.push(b.rosterItem);
     writeRosterStudents(roster);
   }
-  unhideRosterStudent(b.name);
+  if (!b.wasHidden) unhideRosterStudent(b.name);
+  if ((b.groups || []).length) {
+    const gl = readGroups();
+    b.groups.forEach(sg => {
+      const g = gl.find(x => x.id === sg.id);
+      if (g) { if (!isInGroup(g, b.name)) g.members.push(b.name); }
+      else gl.push(sg);
+    });
+    writeGroups(gl);
+  }
   (b.apptRows || []).forEach(v => addRow('appt', v, false));
+  (b.planRows || []).forEach(v => addRow('plan', v, false));
   if ((b.apptRows || []).length) saveData('appt');
+  if ((b.planRows || []).length) saveData('plan');
 }
 
 async function restoreTrashItem(id) {
@@ -4781,33 +4863,101 @@ async function emptyTrash() {
   writeTrash([]); renderTrash(); showToast('تم تفريغ المحذوفات');
 }
 
-function removeStudentFromRoster(studentName) {
+function planRowHasResult(v) {
+  // صف تسميع «فيه نتيجة» = اتسجل فيه حالة/إتقان/تقييم/ملاحظات (يعني سجل تاريخي مش مجرد صف مجهّز)
+  return [4, 5, 6, 7, 9].some(i => String(v[i] || '').trim());
+}
+
+/* يشيل الطالب من كل مكان مرتبط بيه: الكشف + الجدول الأسبوعي + المجموعات + المواعيد + التسميع.
+   keepHistory=true: يسيب صفوف التسميع/المواعيد القديمة اللي فيها نتيجة (سجل تاريخي) ويشيل الباقي. */
+function purgeStudentEverywhere(clean, keepHistory) {
+  const key = studentKey(clean);
+  const todayISO = getTodayISO();
+  const backup = {
+    name: clean, rosterItem: null, mapEntry: null, wasHidden: false,
+    apptRows: [], planRows: [], groups: []
+  };
+
+  // الكشف
+  const roster = readRosterStudents();
+  backup.rosterItem = roster.find(x => studentKey(x.name) === key) || null;
+  writeRosterStudents(roster.filter(x => studentKey(x.name) !== key));
+
+  // الجدول الأسبوعي (ده اللي كان بيرجّع الطالب في تسميع اليوم تلقائيًا)
+  const mapObj = readWeeklyScheduleMap();
+  if (mapObj[key]) backup.mapEntry = mapObj[key];
+  delete mapObj[key];
+  writeWeeklyScheduleMap(mapObj);
+
+  // المجموعات
+  try {
+    const groups = readGroups();
+    let changed = false;
+    groups.forEach(g => {
+      if (isInGroup(g, clean)) {
+        backup.groups.push(JSON.parse(JSON.stringify(g)));
+        g.members = g.members.filter(m => studentKey(m) !== key);
+        changed = true;
+      }
+    });
+    if (changed) writeGroups(groups.filter(g => g.members.length));
+  } catch (e) {}
+
+  // الإخفاء
+  const hidden = readHiddenRosterNames();
+  backup.wasHidden = hidden.includes(key);
+  if (!backup.wasHidden) { hidden.push(key); writeHiddenRosterNames(hidden); }
+
+  // المواعيد
+  [...getTable('appt').tBodies[0].rows].forEach(tr => {
+    const vals = getRowControls(tr).map(c => c.value);
+    if (studentKey(vals[0]) !== key) return;
+    const upcoming = ['مؤكد', 'بانتظار التأكيد', ''].includes(vals[7] || '') && (!vals[4] || vals[4] >= todayISO);
+    if (!keepHistory || upcoming) { backup.apptRows.push(vals); tr.remove(); }
+  });
+
+  // التسميع
+  [...getTable('plan').tBodies[0].rows].forEach(tr => {
+    const vals = getRowControls(tr).map(c => c.value);
+    if (studentKey(vals[0]) !== key) return;
+    if (!keepHistory || !planRowHasResult(vals)) { backup.planRows.push(vals); tr.remove(); }
+  });
+
+  saveData('appt');
+  saveData('plan');
+  return backup;
+}
+
+async function removeStudentFromRoster(studentName) {
   const clean = normalizeStudentName(studentName);
   if (!clean) return;
   const key = studentKey(clean);
+  const hasHistory = readRows('plan').some(r => studentKey(r[0]) === key && planRowHasResult(r)) ||
+    readRows('appt').some(r => studentKey(r[0]) === key && !['مؤكد', 'بانتظار التأكيد', ''].includes(r[7] || ''));
 
-  const oldRoster = readRosterStudents();
-  const trashId = addToTrash('student', clean, {
-    name: clean,
-    rosterItem: oldRoster.find(item => studentKey(item.name) === key) || null,
-    mapEntry: readWeeklyScheduleMap()[key] || null,
-    apptRows: []
-  });
-  const updatedRoster = oldRoster.filter(
-    item => studentKey(item.name) !== key
-  );
-  writeRosterStudents(updatedRoster);
-  try { removeStudentFromAllGroups(clean); } catch (e) {}
-
-  const hidden = readHiddenRosterNames();
-  if (!hidden.includes(key)) {
-    hidden.push(key);
-    writeHiddenRosterNames(hidden);
+  let keepHistory = true;
+  if (hasHistory) {
+    const choice = await tbDialog({
+      message: 'حذف «' + clean + '» من كشف الطلاب؟\nهيتشال تلقائيًا من الجدول الأسبوعي والمجموعات والمواعيد القادمة وتسميع اليوم.\nتحب تفضل سجلات التسميع والحضور القديمة محفوظة؟',
+      cancel: null,
+      buttons: [
+        { label: 'حذف وأبقي السجل القديم', value: 'keep' },
+        { label: 'حذف كل شيء عنه', cls: 'danger', value: 'all' },
+        { label: 'إلغاء', cls: 'secondary', value: null }
+      ]
+    });
+    if (!choice) return;
+    keepHistory = choice === 'keep';
+  } else if (!(await tbConfirm('حذف «' + clean + '» من كشف الطلاب والتسميع والمواعيد؟', 'حذف'))) {
+    return;
   }
+
+  const backup = purgeStudentEverywhere(clean, keepHistory);
+  const trashId = addToTrash('student', clean, backup);
 
   refreshAllViews();
   showActionPill('↩ تراجع عن حذف «' + clean + '»', () => { const t = readTrash().find(x => x.id === trashId); if (t) { restoreStudentFromBackup(t.payload); dropTrash(trashId); refreshAllViews(); showToast('تم استرجاع الطالب'); } });
-  showToast(`تمت إزالة «${clean}» من كشف الطلاب (موجود في المحذوفات)`);
+  showToast(`تمت إزالة «${clean}» من الكشف والتسميع والمواعيد (موجود في المحذوفات)`);
 }
 
 function readRosterStudents() {
@@ -5538,6 +5688,7 @@ function renderHisnSection() {
   });
 
   if (p.done >= p.total && !hisnShowDone) {
+    try { setTimeout(tbJasBloom, 60); } catch (e) {}
     list.innerHTML = '<div class="hisn-complete"><div class="hisn-complete-ico">🤍</div><h3>ما شاء الله، أتممت ' + escapeHTML(ch.title) + '</h3><p>تقبّل الله منك.</p><div class="hisn-complete-btns"><button type="button" id="hisnBackBtn2">العودة للأبواب</button><button type="button" class="secondary" id="hisnAgainBtn">إعادة الباب</button></div></div>';
     document.getElementById('hisnBackBtn2')?.addEventListener('click', () => hisnOpen(null));
     document.getElementById('hisnAgainBtn')?.addEventListener('click', () => hisnResetChapter(ch.id));
@@ -5897,9 +6048,10 @@ function autoPullPlanToday() {
   if (!names.size) return 0;
   const have = new Set(readRows('plan').filter(r => r[1] === today).map(r => studentKey(r[0])).filter(Boolean));
   const removed = new Set(readAutoPlanRemoved()[today] || []);
+  const hiddenKeys = new Set(readHiddenRosterNames());
   let added = 0;
   tbBatch(() => names.forEach((n, k) => {
-    if (have.has(k) || removed.has(k)) return;
+    if (have.has(k) || removed.has(k) || hiddenKeys.has(k)) return;
     addRow('plan', [n, today, 'أساسي', '', '', '', '', '', getStudentAbsenceCount(n), ''], false);
     added++;
   }));
@@ -6788,7 +6940,10 @@ const THEMES = {
     sw:['#7a1f3d','#b98a4a','#fbf3f1']},
   mushaf:{name:'أخضر مصحف',h:140,s:48,dark:false,shape:{r:'20px',rs:'12px'},
     day:{'--primary':'#1f6b3a','--primary-2':'#2a8a4d','--accent':'#3aa662','--accent-soft':'#e8f5ec','--gold':'#b8923a','--gold-soft':'#f6efd9','--bg':'#f2f6ef','--surface':'#ffffff','--surface-2':'#f7faf5','--border':'#dce8d8','--border-strong':'#c3d6bd','--text':'#17291e','--muted':'#60786a','--th-bg':'#e4efe0','--th-text':'#1a5a31','--row-alt':'#f7faf5','--btn2-bg':'#e8f0e4','--btn2-border':'#cfdfc9','--hdr1':'#1a5c33','--hdr2':'#2b8449','--hero2':'#339356','--toast-bg':'#14301f'},
-    sw:['#1f6b3a','#b8923a','#f2f6ef']}
+    sw:['#1f6b3a','#b8923a','#f2f6ef']},
+  jasmine:{name:'ياسمين',h:152,s:40,dark:false,shape:{r:'24px',rs:'14px'},
+    day:{'--primary':'#1f5a44','--primary-2':'#2f7a5c','--accent':'#3f9a74','--accent-soft':'#eaf5ee','--gold':'#d9a82f','--gold-soft':'#fbf1d2','--bg':'#fbfaf3','--surface':'#ffffff','--surface-2':'#f8f6ec','--border':'#e8e4d2','--border-strong':'#d6d0b6','--text':'#1d2b24','--muted':'#66766c','--th-bg':'#eef3e6','--th-text':'#1f5a44','--row-alt':'#faf8ee','--btn2-bg':'#eff2e4','--btn2-border':'#d9ddc5','--hdr1':'#1b4d3a','--hdr2':'#2c7556','--hero2':'#34845f','--toast-bg':'#17372b'},
+    sw:['#1f5a44','#d9a82f','#fbfaf3']}
 };
 function applyThemePack(id){
   const T=THEMES[id]; if(!T){ clearPalette(); return; }
@@ -7308,7 +7463,7 @@ function toArNum(val) {
   return String(val).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 }
 
-/* v136: استلام ملخص الطالب بضغطة واحدة، مع منع التكرار وسقف يومي. */
+/* v146: استلام ملخص الطالب بضغطة واحدة، مع منع التكرار وسقف يومي. */
 /* v129: ركن الطالب يعمل بدون إنترنت ويُثبَّت كتطبيق، رقم واتساب المعلم داخل الرابط، والواجب داخل رسالة التذكير. */
 /* v128: ركن الطالب (student.html): واجب وموعد تسميع ورابط واتساب، وألعاب للطالب. */
 /* v127: تحويل الرقم المحلي للصيغة الدولية، والتحقق من رقم واتساب، وتنبيه عند فشل الحفظ، والتنبيهات فوق النوافذ. */
@@ -7549,6 +7704,7 @@ function recordWaterDrink(iconEl) {
   updateWaterBadge(n);
   const goal = waterCfg().goal;
   waterCelebrate(n >= goal);
+  if (n >= goal) { try { tbJasBloom(); } catch (e) {} }
   if (n >= goal) {
     showToast(waterCheerMsg(n, goal));
   } else {
@@ -8410,6 +8566,24 @@ function mergeStudents(a, b) {
   roster = roster.filter(x => !(had && studentKey(x.name) === ka));
   roster.forEach(x => { if (studentKey(x.name) === ka) x.name = nb; });
   writeRosterStudents(roster);
+  // الجدول الأسبوعي والمجموعات: لو فضلوا بالاسم الخاطئ هيرجّعوه في تسميع اليوم تلقائيًا
+  const wk = readWeeklyScheduleMap();
+  if (wk[ka]) {
+    const kb = studentKey(nb);
+    if (!wk[kb]) wk[kb] = { ...wk[ka], name: nb };
+    delete wk[ka];
+    writeWeeklyScheduleMap(wk);
+  }
+  try {
+    const gl = readGroups();
+    gl.forEach(g => {
+      const had2 = (g.members || []).some(m => studentKey(m) === studentKey(nb));
+      g.members = (g.members || []).filter(m => studentKey(m) !== ka || !had2).map(m => studentKey(m) === ka ? nb : m);
+    });
+    writeGroups(gl);
+  } catch (e) {}
+  const hd = readHiddenRosterNames().filter(x => x !== ka);
+  writeHiddenRosterNames(hd);
   loadKind('appt'); loadKind('plan'); refreshAllViews();
 }
 function openMonthlyReport() {
@@ -9515,7 +9689,7 @@ function pxDialog(title, bodyHTML, onOk, okLabel) {
   return ov;
 }
 
-/* v136: استلام ملخص الطالب بضغطة واحدة: النقاط تُضاف من رابط الملخص بعد موافقة المعلم، مع منع التكرار وسقف يومي. */
+/* v146: استلام ملخص الطالب بضغطة واحدة: النقاط تُضاف من رابط الملخص بعد موافقة المعلم، مع منع التكرار وسقف يومي. */
 const TB_CLAIMS_KEY = 'quran_platform_claims_v1';
 const TB_CLAIM_PER_GAME_DAY = 3;   // أقصى عدد فوز يُحتسب للعبة الواحدة في اليوم
 const TB_CLAIM_DAY_PTS = 15;       // أقصى نقاط ألعاب للطالب في اليوم
@@ -10904,6 +11078,35 @@ function tbSnd(kind) {
   check();
   try { Object.defineProperty(window, '__tbOwn', { value: Object.freeze({ ok: () => healthy('main') && healthy('sheet'), about }), writable: false, configurable: false }); } catch (e) {}
   try { console.log('%c' + LINE1 + '\n' + SAL, 'font:700 13px Tajawal,sans-serif;color:#972b52'); } catch (e) {}
+})();
+</script>
+<script>
+/* ===== v146: كثافة الياسمين + لحظة الإنجاز (ثيم ياسمين فقط) ===== */
+(function () {
+  const KEY = 'quran_platform_jd_v1', HINTS = {
+    light: 'الهيدر والشريط السفلي فقط.',
+    medium: 'الهيدر والشريط السفلي + عناوين البطاقات والحالات الفارغة والفواصل.',
+    full: 'كل ما سبق + شاشة القفل وعناوين النوافذ وزهرة تتفتح عند الإنجاز.'
+  };
+  const get = () => { const v = safeStorageGet(KEY); return HINTS[v] ? v : 'medium'; };
+  function paint() {
+    const v = get();
+    document.body.setAttribute('data-jd', v);
+    document.querySelectorAll('#jdRow [data-jd]').forEach(b => b.setAttribute('aria-checked', b.dataset.jd === v ? 'true' : 'false'));
+    const h = document.getElementById('jdHint'); if (h) h.textContent = HINTS[v];
+  }
+  document.querySelectorAll('#jdRow [data-jd]').forEach(b => b.addEventListener('click', () => { safeStorageSet(KEY, b.dataset.jd); paint(); }));
+  paint();
+  let last = 0;
+  window.tbJasBloom = function () {
+    const b = document.body;
+    if (b.getAttribute('data-th') !== 'jasmine' || b.getAttribute('data-jd') !== 'full') return;
+    const now = Date.now(); if (now - last < 4000) return; last = now;
+    const el = document.createElement('div'); el.className = 'jas-bloom'; el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el); setTimeout(() => el.remove(), 2000);
+  };
+  const wd = document.getElementById('wirdDone');
+  if (wd) wd.addEventListener('click', () => setTimeout(window.tbJasBloom, 80));
 })();
 </script>
 </body>

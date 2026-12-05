@@ -2818,7 +2818,10 @@ function gmDuelRes(ok) {
 })();
 gmStuBar=function(){return '';};
 /* ===== الحد اليومي للفوز: يُحفظ بمعرّف الطالب + تاريخ اليوم، فلا يتصفّر بفتح الرابط من جديد ولا بإرسال الملخص ===== */
-const GM_DAILY_MAX = 5; /* غيّر الرقم هنا لتحديد الحد اليومي */
+const GM_DAILY_MAX = 7; /* أقصى عدد ألعاب فائزة في اليوم */
+const GM_POINTS_MAX = 5; /* النقاط تُحتسب على أول هذا العدد فقط، والباقي تدريب */
+const gmNoPts = new WeakSet();
+const gmIsPractice = o => gmCounted.has(o) ? gmNoPts.has(o) : gmDayCount() >= GM_POINTS_MAX;
 const gmCounted = new WeakSet();
 function gmToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function gmDayKey(){return 'daily:'+(STU.i||STU.name||'me')+':'+gmToday();}
@@ -2831,7 +2834,7 @@ function gmPruneDaily(){try{const t=gmToday();for(let i=localStorage.length-1;i>
   const _v=pxGamesView;
   pxGamesView=function(){
     const h=_v.apply(this,arguments);
-    return (pxG.mode==='hub'&&gmLimitHit())?'<div class="px-card px-center"><b>'+gmLimitMsg()+'</b></div>'+h:h;
+    return pxG.mode==='hub'?'<div class="px-card px-center"><b>'+(gmLimitHit()?gmLimitMsg():'فوزك اليوم: '+toArNum(gmDayCount())+' من '+toArNum(GM_DAILY_MAX))+'</b><div class="px-sub">النقاط تُحتسب على أول '+toArNum(GM_POINTS_MAX)+' فوز فقط، وما بعدها تدريب بدون نقاط</div></div>'+h:h;
   };
   const _go=gmGo;
   gmGo=function(m){
@@ -2839,7 +2842,7 @@ function gmPruneDaily(){try{const t=gmToday();for(let i=localStorage.length-1;i>
     return _go.apply(this,arguments);
   };
 })();
-gmAwardBtn=function(stu,why){const cur=pxG[pxG.mode];if(gmLimitHit()&&!(cur&&typeof cur==='object'&&gmCounted.has(cur)))return '<div class="px-note" style="text-align:center;font-weight:700">'+gmLimitMsg()+'</div>';return '<div id="gmAward" class="px-note" data-why="'+escapeHTML(why)+'" style="text-align:center;font-weight:700">تم تسجيل فوزك. يمكنك إرسال ملخص إنجازاتك إلى معلمك من زر «إرسال الملخص» في الأعلى</div>';};
+gmAwardBtn=function(stu,why){const cur=pxG[pxG.mode],ok=cur&&typeof cur==='object';if(gmLimitHit()&&!(ok&&gmCounted.has(cur)))return '<div class="px-note" style="text-align:center;font-weight:700">'+gmLimitMsg()+'</div>';const pr=ok&&gmIsPractice(cur);return '<div id="gmAward" class="px-note" data-why="'+escapeHTML(why)+'" style="text-align:center;font-weight:700">'+(pr?'فوز تدريبي: لا تُحتسب له نقاط، فالنقاط على أول '+toArNum(GM_POINTS_MAX)+' فوز في اليوم':'تم تسجيل فوزك. يمكنك إرسال ملخص إنجازاتك إلى معلمك من زر «إرسال الملخص» في الأعلى')+'</div>';};
 function gmAward(){}
 /* ===== سجل الفوز: ملخص واحد للمعلم بدل رسالة لكل لعبة ===== */
 const WINS_KEY='wins';
@@ -2858,7 +2861,7 @@ function renderWins(){
     _rp.apply(this,arguments);
     try{
       const a=document.getElementById('gmAward');
-      if(a){const o=pxG[pxG.mode]; if(o&&typeof o==='object'&&!seen.has(o)){seen.add(o);gmDayInc();const w=readWins();w.push({g:a.dataset.why||'لعبة',d:new Date().toISOString().slice(0,10)});writeWins(w);}}
+      if(a){const o=pxG[pxG.mode]; if(o&&typeof o==='object'&&!seen.has(o)){const n=gmDayCount();seen.add(o);gmDayInc();if(n<GM_POINTS_MAX){const w=readWins();w.push({g:a.dataset.why||'لعبة',d:new Date().toISOString().slice(0,10)});writeWins(w);}else gmNoPts.add(o);}}
       renderWins();
     }catch(e){}
   };
